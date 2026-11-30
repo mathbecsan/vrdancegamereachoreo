@@ -59,7 +59,7 @@ namespace Reachoreo
         public float CountInLeft => countIn;
         public float DanceTime => danceTime;
         public float Progress01 => section == null ? 0f : Mathf.Clamp01((danceTime - section.start) / Mathf.Max(0.01f, section.end - section.start));
-        public bool BodyTracked => body != null && body.IsInitialized && body.IsDataValid;
+        public bool BodyTracked => (body != null && body.IsInitialized && body.IsDataValid) || DemoDancer.Active != null;   // the demo stand-in counts as a tracked body
 
         /// <summary>Plain-language body tracking status for the ready check (and the headset log).</summary>
         public string TrackingStatus
@@ -645,6 +645,7 @@ namespace Reachoreo
 
         public Transform Bone(string id)
         {
+            if (DemoDancer.Active != null && !(body != null && body.IsDataValid)) return DemoDancer.Active.Bone(id);
             if (body == null || body.Bones == null) return null;
             var want = (OVRSkeleton.BoneId)Enum.Parse(typeof(OVRSkeleton.BoneId), id);
             foreach (var b in body.Bones) if (b.Id == want) return b.Transform;

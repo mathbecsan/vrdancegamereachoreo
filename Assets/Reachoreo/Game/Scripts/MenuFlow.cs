@@ -242,7 +242,14 @@ namespace Reachoreo
             // A real Reachy that needs attention (no motor power, software not running) shows here, not only in Settings.
             var robotAlert = UiKit.Text(left, "", 19, UiKit.Warn); UiKit.Size(robotAlert, h: 84);
             robotAlert.enableAutoSizing = true; robotAlert.fontSizeMin = 13; robotAlert.fontSizeMax = 19;
-            s.refresh.Add(() => { var p = director.link != null ? director.link.Problem() : null; robotAlert.text = p == null ? "" : "Robot check. " + p; });
+            s.refresh.Add(() =>
+            {
+                var p = director.link != null ? director.link.Problem() : null;
+#if UNITY_EDITOR
+                if (PresentationRun.Running) p = null;   // recording the presentation without the robots plugged in
+#endif
+                robotAlert.text = p == null ? "" : "Robot check. " + p;
+            });
 
             // Two big ways to play; How to play and Settings below; Line me up and Exit as icons.
             var buttons = UiKit.VStack(row, "Buttons", 14, 10, TextAnchor.MiddleCenter); UiKit.Size(buttons, flexW: 1, flexH: 1);
@@ -1355,8 +1362,11 @@ namespace Reachoreo
         }
 
         // The headset's system menu or taking the headset off pauses the dance.
+        // (Headset only: in the Unity editor, clicking another window isn't taking the headset off.)
+#if !UNITY_EDITOR
         void OnApplicationPause(bool paused) { if (paused && director != null && Dancing) PauseGame(); }
         void OnApplicationFocus(bool focus) { if (!focus && director != null && Dancing) PauseGame(); }
+#endif
 
         static ButtonControl MenuButton()
         {
