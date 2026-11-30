@@ -184,6 +184,10 @@ namespace Reachoreo
             UiKit.Size(UiKit.Text(left, "Reachoreo", 92, UiKit.Ink, true), h: 110);
             UiKit.Size(UiKit.Text(left, "Dance with two Reachy Minis, in real places at Stanford.", 26, UiKit.Mute), h: 70);
             UiKit.Size(UiKit.Text(left, "Follow the coach in front of you, watch yourself in the mirror, and keep in sync with the robots beside you.", 21, UiKit.Mute), h: 80);
+            // A real Reachy that needs attention (no motor power, software not running) shows here, not only in Settings.
+            var robotAlert = UiKit.Text(left, "", 19, UiKit.Warn); UiKit.Size(robotAlert, h: 84);
+            robotAlert.enableAutoSizing = true; robotAlert.fontSizeMin = 13; robotAlert.fontSizeMax = 19;
+            s.refresh.Add(() => { var p = director.link != null ? director.link.Problem() : null; robotAlert.text = p == null ? "" : "Robot check. " + p; });
 
             var buttons = UiKit.VStack(row, "Buttons", 14, 10, TextAnchor.MiddleCenter); UiKit.Size(buttons, flexW: 1, flexH: 1);
             UiKit.Button(buttons, "Start dancing", () => { if (GameSession.Calibrated) Go("songs"); else { history.Push("main"); StartCalibration("songs"); } }, UiKit.Style.Primary, -1, 72, 28);

@@ -48,7 +48,8 @@ namespace Reachoreo
             [NonSerialized] public int expressionSerial;
             public string ApiBase => $"http://{host}:{port}/api";
             [NonSerialized] public string health = "";   // the robot software's own state, in plain words
-            [NonSerialized] public bool motorsOk;
+            [NonSerialized] public bool motorsOk, simulated, noPower, reachable;
+            [NonSerialized] public float nextAutoRestart;
             [NonSerialized] public float nextHealth;
         }
 
@@ -97,6 +98,9 @@ namespace Reachoreo
 
         void LateUpdate()
         {
+            // The robots' health is checked even with "Send moves" off, so Settings and the main menu can show it.
+            foreach (var r in Robots)
+                if (Time.unscaledTime >= r.nextHealth) { r.nextHealth = Time.unscaledTime + 3f; StartCoroutine(Health(r)); }
             if (!Enabled)
             {
                 foreach (var r in Robots) if (r.ws != null) { Close(r); r.status = "off"; }
@@ -105,7 +109,6 @@ namespace Reachoreo
             foreach (var r in Robots)
             {
                 if (!r.connected && !r.connecting && Time.unscaledTime >= r.retryAt && r.rig != null && r.rig.isActiveAndEnabled) Connect(r);
-                if (Time.unscaledTime >= r.nextHealth) { r.nextHealth = Time.unscaledTime + 3f; StartCoroutine(Health(r)); }
             }
 
             timer += Time.unscaledDeltaTime;
@@ -141,7 +144,19 @@ namespace Reachoreo
             StartCoroutine(Post(r, "/daemon/restart", "", "restart", (ok, _) => { if (!ok) StartCoroutine(Post(r, "/daemon/start?wake_up=true", "", "start", null)); r.nextHealth = Time.unscaledTime + 4f; }));
         }
 
-        [Serializable] class DaemonStatus { public string state, error; }
+        [Serializable] class DaemonStatus { public string state, error; public bool simulation_enabled, mockup_sim_enabled; }
+
+        [Tooltip("When a real robot's motors lose power, restart its software every this many seconds, so it wakes up by itself once the power is back.")]
+        public float autoRestartEvery = 20f;
+
+        /// <summary>A real Reachy (not a simulator) with a problem the player should see on the main menu, or null.</summary>
+        public string Problem()
+        {
+            if (!Enabled) return null;
+            foreach (var r in Robots)
+                if (r.reachable && !r.simulated && !r.motorsOk) return $"{r.name}: {r.health}";
+            return null;
+        }
 
         /// <summary>Every few seconds: is the robot's software running, and does it reach its motors?</summary>
         System.Collections.IEnumerator Health(Robot r)
@@ -150,15 +165,26 @@ namespace Reachoreo
             {
                 req.timeout = 2;
                 yield return req.SendWebRequest();
-                if (req.result != UnityWebRequest.Result.Success) { r.health = "its software isn't running on the Mac"; r.motorsOk = false; yield break; }
+                if (req.result != UnityWebRequest.Result.Success) { r.health = "its software isn't running on the Mac (run Start Reachoreo on the Mac)"; r.motorsOk = false; r.reachable = false; yield break; }
                 var st = JsonUtility.FromJson<DaemonStatus>(req.downloadHandler.text);
                 string err = st != null ? st.error ?? "" : "";
+                r.reachable = true;
+                r.simulated = st != null && (st.simulation_enabled || st.mockup_sim_enabled);
                 r.motorsOk = st != null && st.state == "running";
-                r.health = r.motorsOk ? "awake and ready"
-                         : err.Contains("motor", StringComparison.OrdinalIgnoreCase) || err.Contains("power", StringComparison.OrdinalIgnoreCase)
-                           ? "its motors have no power: check its power adapter, then Restart"
+                r.noPower = !r.motorsOk && (err.Contains("motor", StringComparison.OrdinalIgnoreCase) || err.Contains("power", StringComparison.OrdinalIgnoreCase));
+                r.health = r.simulated ? (r.motorsOk ? "a simulated robot on the Mac (not a real Reachy)" : "the simulator isn't running")
+                         : r.motorsOk ? "awake and ready"
+                         : r.noPower ? "its motors have no power: check its power adapter (it restarts by itself when the power is back)"
                          : st != null && st.state == "stopped" ? "asleep (software stopped): press Restart"
                          : st != null ? $"{st.state}{(string.IsNullOrEmpty(err) ? "" : ": " + err)}" : "unknown";
+                // Power cut: keep restarting its software (it looks for its motors again), so it wakes up by itself
+                // once the adapter is back on.
+                if (Enabled && r.noPower && !r.simulated && autoRestartEvery > 0f && Time.unscaledTime >= r.nextAutoRestart)
+                {
+                    r.nextAutoRestart = Time.unscaledTime + autoRestartEvery;
+                    Debug.Log($"Reachoreo: {r.name} has no motor power, restarting its software to look for them again");
+                    Restart(r);
+                }
             }
         }
 
