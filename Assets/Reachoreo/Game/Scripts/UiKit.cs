@@ -244,8 +244,11 @@ namespace Reachoreo
 
         public static void SetSelected(Button b, bool on, Color? onColor = null)
         {
+            var c = on ? (onColor ?? Coral) : Card;
+            var fx = b.GetComponent<ButtonFx>();
+            if (fx != null) { fx.Tint(c); return; }
             var img = b.targetGraphic as Image;
-            if (img != null) img.color = on ? (onColor ?? Coral) : Card;
+            if (img != null) img.color = c;
         }
 
         public static Slider Slider(Transform parent, float value, Action<float> onChange)

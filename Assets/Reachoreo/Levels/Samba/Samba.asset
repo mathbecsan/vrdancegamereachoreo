@@ -46,5 +46,11 @@ MonoBehaviour:
   - {fileID: -203655887218126122, guid: db97144e5963b4472bbe4b1295f1d45a, type: 3}
   - {fileID: -203655887218126122, guid: b9ac7bf2bd0ab4750a005ef046feaa11, type: 3}
   - {fileID: -203655887218126122, guid: e922942b176c24d588b91d1abfe49351, type: 3}
+  - {fileID: -203655887218126122, guid: 96165d45403ce46a0957f87be01463f2, type: 3}
+  - {fileID: -203655887218126122, guid: c340406ac301342bda93c6513ff130b1, type: 3}
+  - {fileID: -203655887218126122, guid: 4120be18abf7e446e8c6651035a663a5, type: 3}
+  - {fileID: -203655887218126122, guid: 6648fdcc6314b4d05b84d83b74e7aefc, type: 3}
+  - {fileID: -203655887218126122, guid: 98356031dd3a84c0abcb3350f39d6514, type: 3}
+  - {fileID: -203655887218126122, guid: 69a33c3e421b84c60b2b490273bd441d, type: 3}
   barsPerMove: 8
   cueStyle: 1

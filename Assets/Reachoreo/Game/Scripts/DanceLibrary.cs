@@ -90,11 +90,12 @@ namespace Reachoreo
         // Filters shown on the song screen, and the styles each one covers.
         public static readonly (string label, string[] styles)[] Groups =
         {
-            ("Latin", new[] { "salsa", "cumbia", "bachata", "marinera", "merengue", "reggaeton", "samba", "tango", "bossa-nova", "latin" }),
-            ("Pop", new[] { "pop", "pop-rock", "rock" }),
-            ("Electronic", new[] { "electronic", "edm", "house", "techno", "robot-electro", "synthwave" }),
+            ("Latin", new[] { "salsa", "cumbia", "bachata", "marinera", "merengue", "reggaeton", "samba", "tango", "bossa-nova", "rumba", "mambo", "cha-cha", "latin" }),
+            ("Pop & rock", new[] { "pop", "pop-rock", "rock", "indie" }),
+            ("Electronic", new[] { "electronic", "electronic ballet", "electronic-ballet", "electro", "edm", "house", "techno", "robot-electro", "synthwave", "dance" }),
             ("Hip-hop", new[] { "hip-hop", "urban", "rap", "trap" }),
-            ("Funk & disco", new[] { "funk", "disco", "soul", "jazz" }),
+            ("Funk & disco", new[] { "funk", "disco", "soul", "boogie" }),
+            ("Swing & jazz", new[] { "jazz", "swing", "charleston", "big-band" }),
             ("World", new[] { "afrobeat", "west-african", "reggae", "ska", "celtic", "folk", "world", "bollywood" }),
         };
 

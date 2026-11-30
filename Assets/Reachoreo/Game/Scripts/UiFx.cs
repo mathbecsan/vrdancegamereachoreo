@@ -149,6 +149,17 @@ namespace Reachoreo
 
         bool Live => sel == null || sel.IsInteractable();
 
+        Image tintImg; Color tintTarget; bool tinting;
+
+        /// <summary>Glide the button's colour to 'c' (selected / not selected) instead of snapping.</summary>
+        public void Tint(Color c)
+        {
+            if (tintImg == null) tintImg = sel != null ? sel.targetGraphic as Image : GetComponent<Image>();
+            if (tintImg == null) return;
+            if (!isActiveAndEnabled) { tintImg.color = c; tinting = false; return; }
+            tintTarget = c; tinting = true;
+        }
+
         public void OnPointerEnter(PointerEventData e)
         {
             if (!Live) return;
@@ -211,6 +222,12 @@ namespace Reachoreo
                 if (k >= 1f) { appearT = -1f; if (group != null) group.alpha = 1f; }
             }
             transform.localScale = new Vector3(s, s, 1f);
+
+            if (tinting && tintImg != null)
+            {
+                tintImg.color = Color.Lerp(tintImg.color, tintTarget, 1f - Mathf.Exp(-dt * 14f));
+                if (Mathf.Abs(tintImg.color.r - tintTarget.r) + Mathf.Abs(tintImg.color.g - tintTarget.g) + Mathf.Abs(tintImg.color.b - tintTarget.b) < 0.004f) { tintImg.color = tintTarget; tinting = false; }
+            }
 
             if (bar != null)
             {
@@ -282,6 +299,76 @@ namespace Reachoreo
                 s.rt.anchoredPosition = s.cur + new Vector2(Mathf.Sin(t * 0.21f + s.phase) * 8f, Mathf.Cos(t * 0.17f + s.phase) * 6f);
                 s.rt.localRotation = Quaternion.Euler(0f, 0f, s.rot + t * s.rotSpeed);
             }
+        }
+    }
+
+    /// <summary>A heart drawn from two circles and a turned square; red when on, a faint outline-grey when off,
+    /// with a little pop when it changes.</summary>
+    public class HeartIcon : MonoBehaviour
+    {
+        Image[] parts;
+        bool on, first = true;
+        float pop;
+        public Color onColor = new Color(0.90f, 0.29f, 0.22f, 1f), offColor = new Color(0.96f, 0.93f, 0.86f, 0.28f);
+
+        public static HeartIcon Make(Transform parent, float size)
+        {
+            var root = UiKit.Box(parent, "Heart"); root.sizeDelta = new Vector2(size, size);
+            var h = root.gameObject.AddComponent<HeartIcon>();
+            Image Part(Sprite sp, Vector2 sz, Vector2 pos, float angle)
+            {
+                var r = UiKit.Box(root, "Part"); r.anchorMin = r.anchorMax = new Vector2(0.5f, 0.5f);
+                r.sizeDelta = sz; r.anchoredPosition = pos; r.localRotation = Quaternion.Euler(0, 0, angle);
+                var i = r.gameObject.AddComponent<Image>(); i.sprite = sp; i.raycastTarget = false;
+                return i;
+            }
+            float c = size * 0.56f;
+            h.parts = new[]
+            {
+                Part(null, new Vector2(c, c), new Vector2(0f, -size * 0.12f), 45f),
+                Part(UiKit.Circle, new Vector2(c, c), new Vector2(-size * 0.2f, size * 0.08f), 0f),
+                Part(UiKit.Circle, new Vector2(c, c), new Vector2(size * 0.2f, size * 0.08f), 0f),
+            };
+            h.Set(false);
+            return h;
+        }
+
+        public void Set(bool value)
+        {
+            if (!first && value != on) pop = 1f;
+            first = false; on = value;
+            foreach (var p in parts) p.color = on ? onColor : offColor;
+        }
+
+        void Update()
+        {
+            if (pop <= 0f) return;
+            pop = Mathf.Max(0f, pop - Time.unscaledDeltaTime * 4f);
+            transform.localScale = Vector3.one * (1f + 0.45f * Mathf.Sin(pop * Mathf.PI) * pop);
+        }
+    }
+
+    /// <summary>Glides to sit beside a target (the selected filter, the chosen tab): a marker that moves, never jumps.</summary>
+    public class UiMarker : MonoBehaviour
+    {
+        public RectTransform target;
+        public Vector2 offset;
+        RectTransform rt;
+        bool placed;
+
+        void Awake() { rt = (RectTransform)transform; }
+
+        void LateUpdate()
+        {
+            if (target == null || !target.gameObject.activeInHierarchy) return;
+            var parent = (RectTransform)rt.parent;
+            Vector3 local = parent.InverseTransformPoint(target.TransformPoint(target.rect.center));
+            var want = new Vector2(local.x, local.y) + offset;
+            float h = target.rect.height * 0.7f;
+            if (!placed) { rt.anchoredPosition = want; rt.sizeDelta = new Vector2(rt.sizeDelta.x, h); placed = true; return; }
+            float k = 1f - Mathf.Exp(-Mathf.Min(Time.unscaledDeltaTime, 0.05f) * 16f);
+            rt.anchoredPosition = Vector2.Lerp(rt.anchoredPosition, want, k);
+            rt.sizeDelta = new Vector2(rt.sizeDelta.x, Mathf.Lerp(rt.sizeDelta.y, h, k));
         }
     }
 }

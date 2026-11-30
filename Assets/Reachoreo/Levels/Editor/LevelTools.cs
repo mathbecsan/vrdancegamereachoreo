@@ -147,7 +147,11 @@ namespace Reachoreo.Levels.EditorTools
                     while (cycle > 0f && cycle < wantBase * 0.6f) cycle *= 2f;
                 }
                 foreach (var (mv, clip, mirror) in MoveMaker.Make(character, spec.baseGroove, spec.baseGrooveBeats, moves, map.bpm, dir + "/Moves.generated", spec.baseGrooveWeight, cycle))
-                    cands.Add(new Candidate { name = mv.name, clip = clip, mirror = mirror, energy = mv.energy, accent = mv.accentStart });
+                {
+                    // How arm-led the made move really is, measured like the Mixamo clips (so verses and choruses choose fairly).
+                    Measure(character, clip, out _, out _, out _, out float genArms);
+                    cands.Add(new Candidate { name = mv.name, clip = clip, mirror = mirror, energy = mv.energy, accent = mv.accentStart, arms = genArms });
+                }
             }
             foreach (var c in spec.mixamoClips.Where(c => c != null))
             {

@@ -27,3 +27,5 @@ MonoBehaviour:
     mirrored: {fileID: 11400000, guid: b45f4fe3f01e04a11940ddeecff9a4d2, type: 2}
   - choreo: {fileID: 11400000, guid: 558b6e64aebff4a6b81f2ddbbd376674, type: 2}
     mirrored: {fileID: 11400000, guid: 7c6907909c34c4c3d826ee5f50d22d69, type: 2}
+  - choreo: {fileID: 11400000, guid: f309db54595aa4dad871e2db5fa0d2a4, type: 2}
+    mirrored: {fileID: 11400000, guid: 8c79217bffddd4eab8aea5f836191340, type: 2}

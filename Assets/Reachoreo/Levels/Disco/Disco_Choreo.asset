@@ -23,18 +23,18 @@ MonoBehaviour:
   crossfade: 0.45
   segments:
   - section: intro
-    clip: {fileID: 7400000, guid: aec5a075ff21d4612a1d6863211b0da4, type: 2}
+    clip: {fileID: -203655887218126122, guid: cdda273c5e33641daa79c27cef212154, type: 3}
     start: 0
     end: 8.347971
-    clipOffset: 0
-    speed: 1
-    mirrored: 0
-  - section: intro
-    clip: {fileID: -203655887218126122, guid: cdda273c5e33641daa79c27cef212154, type: 3}
-    start: 8.347971
-    end: 16.695942
     clipOffset: 0.5833334
     speed: 0.9263889
+    mirrored: 0
+  - section: intro
+    clip: {fileID: -203655887218126122, guid: f9a8e6db9963644d9897877bcbd063c6, type: 3}
+    start: 8.347971
+    end: 16.695942
+    clipOffset: 0.23333335
+    speed: 0.9902778
     mirrored: 0
   - section: verse
     clip: {fileID: -203655887218126122, guid: 21fe218d0a9d84e839fd74bdb6ac4358, type: 3}
@@ -58,18 +58,18 @@ MonoBehaviour:
     speed: 1
     mirrored: 0
   - section: break
-    clip: {fileID: -203655887218126122, guid: f9a8e6db9963644d9897877bcbd063c6, type: 3}
+    clip: {fileID: -203655887218126122, guid: fb1dcea2fe8a34ce3898098a99acfc91, type: 3}
     start: 33.39094
     end: 41.73894
-    clipOffset: 0.23333335
-    speed: 0.9902778
-    mirrored: 0
-  - section: break
-    clip: {fileID: -203655887218126122, guid: fb1dcea2fe8a34ce3898098a99acfc91, type: 3}
-    start: 41.73894
-    end: 47.999985
     clipOffset: 0.38333336
     speed: 1.0701389
+    mirrored: 0
+  - section: break
+    clip: {fileID: -203655887218126122, guid: f9a8e6db9963644d9897877bcbd063c6, type: 3}
+    start: 41.73894
+    end: 47.999985
+    clipOffset: 0.23333335
+    speed: 0.9902778
     mirrored: 0
   - section: break
     clip: {fileID: -203655887218126122, guid: 3848390b964e642d6a2249739c6fffee, type: 3}
@@ -142,18 +142,18 @@ MonoBehaviour:
     speed: 1
     mirrored: 0
   - section: break
-    clip: {fileID: -203655887218126122, guid: f9a8e6db9963644d9897877bcbd063c6, type: 3}
+    clip: {fileID: -203655887218126122, guid: fb1dcea2fe8a34ce3898098a99acfc91, type: 3}
     start: 100.17394
     end: 108.52194
-    clipOffset: 0.23333335
-    speed: 0.9902778
-    mirrored: 0
-  - section: break
-    clip: {fileID: -203655887218126122, guid: fb1dcea2fe8a34ce3898098a99acfc91, type: 3}
-    start: 108.52194
-    end: 114.78298
     clipOffset: 0.38333336
     speed: 1.0701389
+    mirrored: 0
+  - section: break
+    clip: {fileID: -203655887218126122, guid: f9a8e6db9963644d9897877bcbd063c6, type: 3}
+    start: 108.52194
+    end: 114.78298
+    clipOffset: 0.23333335
+    speed: 0.9902778
     mirrored: 0
   - section: break
     clip: {fileID: -203655887218126122, guid: 3848390b964e642d6a2249739c6fffee, type: 3}
@@ -205,11 +205,11 @@ MonoBehaviour:
     speed: 1.2138889
     mirrored: 0
   - section: verse
-    clip: {fileID: -203655887218126122, guid: ba4802c283aaa4fdab4b8af849a27712, type: 3}
+    clip: {fileID: 7400000, guid: 5e4155f70b8784f398a1af68b31f931f, type: 2}
     start: 158.60895
     end: 164.87
-    clipOffset: 0.26666668
-    speed: 0.71875006
+    clipOffset: 0
+    speed: 1
     mirrored: 0
   - section: verse
     clip: {fileID: -203655887218126122, guid: 3848390b964e642d6a2249739c6fffee, type: 3}
@@ -219,18 +219,18 @@ MonoBehaviour:
     speed: 1
     mirrored: 0
   - section: break
-    clip: {fileID: 7400000, guid: 86b2243e64f7646dcb59868b735a3b16, type: 2}
+    clip: {fileID: -203655887218126122, guid: ba4802c283aaa4fdab4b8af849a27712, type: 3}
     start: 166.95695
     end: 175.30444
-    clipOffset: 0
-    speed: 1
+    clipOffset: 0.26666668
+    speed: 0.71875006
     mirrored: 0
   - section: break
-    clip: {fileID: -203655887218126122, guid: f9a8e6db9963644d9897877bcbd063c6, type: 3}
+    clip: {fileID: -203655887218126122, guid: cdda273c5e33641daa79c27cef212154, type: 3}
     start: 175.30444
     end: 181.56499
-    clipOffset: 0.23333335
-    speed: 0.9902778
+    clipOffset: 0.5833334
+    speed: 0.9263889
     mirrored: 0
   - section: break
     clip: {fileID: -203655887218126122, guid: eab6200be8ea04ca3ad65b528c7917aa, type: 3}

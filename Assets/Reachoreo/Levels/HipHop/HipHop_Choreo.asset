@@ -191,7 +191,7 @@ MonoBehaviour:
     speed: 1
     mirrored: 0
   - section: outro
-    clip: {fileID: 7400000, guid: 10cdca614c2b249c3853dc541095bcad, type: 2}
+    clip: {fileID: 7400000, guid: 3093e01003a834c0d9862f43a677d5d7, type: 2}
     start: 215.99995
     end: 9999
     clipOffset: 0

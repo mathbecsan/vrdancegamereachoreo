@@ -117,10 +117,10 @@ namespace Reachoreo
             Transition(from, sc.root, navDir == 0 ? 1 : navDir, id);
             if (wasHidden) OpenMenu();
             navDir = 0;
-            navBack.gameObject.SetActive(sc.back && history.Count > 0);
-            navHome.gameObject.SetActive(sc.home);
-            navSettings.gameObject.SetActive(sc.settings && id != "settings");
-            navContinue.gameObject.SetActive(sc.continueLabel != null);
+            NavShow(navBack, sc.back && history.Count > 0);
+            NavShow(navHome, sc.home);
+            NavShow(navSettings, sc.settings && id != "settings");
+            NavShow(navContinue, sc.continueLabel != null);
             if (sc.continueLabel != null) UiKit.SetLabel(navContinue, sc.continueLabel);
             Refresh();
 
@@ -129,6 +129,14 @@ namespace Reachoreo
             else if ((id == "songs" || id == "config" || id == "pre") && GameSession.Song != null &&
                      (director.state != PerformanceDirector.State.Preview || director.song != GameSession.Song))
                 director.Preview(GameSession.Song);
+        }
+
+        /// <summary>A nav button that wasn't there pops in, rather than appearing at once.</summary>
+        static void NavShow(Button b, bool on)
+        {
+            bool was = b.gameObject.activeSelf;
+            b.gameObject.SetActive(on);
+            if (on && !was) b.GetComponent<ButtonFx>()?.Appear(0.12f);
         }
 
         void Refresh()
@@ -227,7 +235,8 @@ namespace Reachoreo
             s.back = false; s.home = false; s.settings = false;
             var row = UiKit.HStack(s.root, "Main", 40); UiKit.Stretch(row);
             var left = UiKit.VStack(row, "Title", 10, 10, TextAnchor.MiddleLeft); UiKit.Size(left, 430, flexH: 1);
-            UiKit.Size(UiKit.Text(left, "Reachoreo", 92, UiKit.Ink, true), h: 110);
+            var bigTitle = UiKit.Text(left, "Reachoreo", 92, UiKit.Ink, true); UiKit.Size(bigTitle, h: 110);
+            mainTitle = bigTitle;
             UiKit.Size(UiKit.Text(left, "Dance with two Reachy Minis, in real places at Stanford.", 26, UiKit.Mute), h: 70);
             UiKit.Size(UiKit.Text(left, "Dance with the coach, or freestyle: keep moving, invent your own moves, and make the Reachys dance with you.", 21, UiKit.Mute), h: 80);
             // A real Reachy that needs attention (no motor power, software not running) shows here, not only in Settings.
@@ -344,47 +353,85 @@ namespace Reachoreo
             var row = UiKit.HStack(s.root, "Songs", 18); UiKit.Stretch(row);
             row.GetComponent<HorizontalLayoutGroup>().childAlignment = TextAnchor.UpperLeft;
 
-            var filters = UiKit.VStack(row, "Filters", 5); UiKit.Size(filters, 210, flexW: 0, flexH: 1);
+            // Left: All, Favorites, then one filter per genre that has songs.
+            var filters = UiKit.VStack(row, "Filters", 6); UiKit.Size(filters, 196, flexW: 0, flexH: 1);
             var filterButtons = new List<(Button, string)>();
-            var labels = new List<string> { "All songs", "My songs" };
-            foreach (var (label, _) in DanceLibrary.Groups) labels.Add(label);
-            labels.Add("New levels");
-            labels.Add("Favorites");
+            var labels = new List<string> { "All songs", "Favorites" };
+            foreach (var (label, _) in DanceLibrary.Groups)
+                if (DanceLibrary.All.Exists(d => d.StyleGroup == label)) labels.Add(label);
+            if (DanceLibrary.All.Exists(d => d.StyleGroup == "Other")) labels.Add("Other");
+            Heading(filters, "Genres");
             foreach (var f in labels)
             {
                 var name = f;
-                var b = UiKit.Button(filters, f, () => { filter = name; songPage = 0; Refresh(); }, UiKit.Style.Secondary, -1, 36, 17);
+                int n = name == "All songs" ? DanceLibrary.All.Count : name == "Favorites" ? -1 : DanceLibrary.All.FindAll(d => d.StyleGroup == name).Count;
+                var b = UiKit.Button(filters, n >= 0 ? $"{f}  <color=#9a9890>{n}</color>" : f, () => { filter = name; songPage = 0; Refresh(); }, UiKit.Style.Secondary, -1, 38, 17);
+                var lbl = b.transform.Find("Label").GetComponent<TextMeshProUGUI>(); lbl.alignment = TextAlignmentOptions.MidlineLeft;
+                ((RectTransform)lbl.transform).offsetMin = new Vector2(name == "Favorites" ? 40 : 16, 0);
+                if (name == "Favorites")
+                {
+                    var h = HeartIcon.Make(b.transform, 20); var hr = (RectTransform)h.transform;
+                    hr.anchorMin = hr.anchorMax = new Vector2(0f, 0.5f); hr.anchoredPosition = new Vector2(22, 0);
+                    h.Set(true);
+                }
                 filterButtons.Add((b, f));
             }
-            s.refresh.Add(() => { foreach (var (b, f) in filterButtons) UiKit.SetSelected(b, f == filter); });
+            // A yellow marker glides to the chosen filter.
+            var marker = UiKit.Box(filters, "Marker"); marker.gameObject.AddComponent<LayoutElement>().ignoreLayout = true;
+            marker.anchorMin = marker.anchorMax = new Vector2(0.5f, 0.5f); marker.sizeDelta = new Vector2(6, 26);
+            marker.gameObject.AddComponent<Image>().color = UiKit.Warn;
+            var mk = marker.gameObject.AddComponent<UiMarker>(); mk.offset = new Vector2(-104, 0);
+            s.refresh.Add(() =>
+            {
+                foreach (var (b, f) in filterButtons)
+                {
+                    UiKit.SetSelected(b, f == filter, new Color(0.30f, 0.20f, 0.18f, 1f));
+                    if (f == filter) mk.target = (RectTransform)b.transform;
+                }
+            });
 
-            // Songs a page at a time (4 cards): a VR pointer pages more surely than it scrolls.
+            // Middle: the songs, six at a time (a VR pointer pages more surely than it scrolls).
             var middleCol = UiKit.VStack(row, "Grid Column", 8); UiKit.Size(middleCol, flexW: 1, flexH: 1);
             var middle = UiKit.Box(middleCol, "Grid Area"); UiKit.Size(middle, flexW: 1, flexH: 1);
             songGrid = UiKit.Box(middle, "Grid"); UiKit.Stretch(songGrid);
             var grid = songGrid.gameObject.AddComponent<GridLayoutGroup>();
-            grid.cellSize = new Vector2(250, 214); grid.spacing = new Vector2(14, 10);
+            grid.cellSize = new Vector2(170, 214); grid.spacing = new Vector2(10, 12);
+            grid.constraint = GridLayoutGroup.Constraint.FixedColumnCount; grid.constraintCount = 3;
             songEmpty = UiKit.Text(middle, "", 22, UiKit.Mute, false, TextAlignmentOptions.Center); UiKit.Stretch((RectTransform)songEmpty.transform, 30);
             var pager = UiKit.HStack(middleCol, "Pages", 10, 0, TextAnchor.MiddleCenter); UiKit.Size(pager, h: 40, flexW: 1);
-            var prev = UiKit.Button(pager, "< Previous", () => { songPage = Mathf.Max(0, songPage - 1); Refresh(); }, UiKit.Style.Secondary, 150, 38, 17);
-            songPageText = UiKit.Text(pager, "", 17, UiKit.Mute, false, TextAlignmentOptions.Center); UiKit.Size(songPageText, flexW: 1, h: 38);
-            var next = UiKit.Button(pager, "Next >", () => { songPage++; Refresh(); }, UiKit.Style.Secondary, 150, 38, 17);
-            s.refresh.Add(() => { prev.interactable = songPage > 0; next.interactable = songPage < songPages - 1; pager.gameObject.SetActive(songPages > 1); });
+            var prev = UiKit.Button(pager, "< Previous", () => { songPage = Mathf.Max(0, songPage - 1); Refresh(); }, UiKit.Style.Secondary, 140, 38, 17);
+            songPageText = UiKit.Text(pager, "", 16, UiKit.Mute, false, TextAlignmentOptions.Center); UiKit.Size(songPageText, flexW: 1, h: 38);
+            var next = UiKit.Button(pager, "Next >", () => { songPage++; Refresh(); }, UiKit.Style.Secondary, 140, 38, 17);
+            s.refresh.Add(() =>
+            {
+                prev.interactable = songPage > 0; next.interactable = songPage < songPages - 1;
+                prev.gameObject.SetActive(songPages > 1); next.gameObject.SetActive(songPages > 1);
+            });
             foreach (var d in DanceLibrary.All) songCards.Add((SongCard(songGrid, d), d));
             s.refresh.Add(RefreshSongGrid);
 
-            var info = UiKit.Panel(row, "Info", UiKit.CardDim, 18, 8); UiKit.Size(info, 290, flexW: 0, flexH: 1);
-            var title = UiKit.Text(info, "", 27, UiKit.Ink, true); UiKit.Size(title, h: 70);
-            var artist = UiKit.Text(info, "", 20, UiKit.Mute); UiKit.Size(artist, h: 28);
-            var facts = UiKit.Text(info, "", 19, UiKit.Ink); UiKit.Size(facts, h: 90);
-            var preview = UiKit.Text(info, "", 18, UiKit.Mute); UiKit.Size(preview, h: 120);
+            // Right: the chosen song, and how to dance it.
+            var info = UiKit.Panel(row, "Info", UiKit.CardDim, 18, 6); UiKit.Size(info, 280, flexW: 0, flexH: 1);
+            var titleRow = UiKit.HStack(info, "Title row", 8); UiKit.Size(titleRow, h: 64);
+            var title = UiKit.Text(titleRow, "", 26, UiKit.Ink, true, TextAlignmentOptions.TopLeft); UiKit.Size(title, flexW: 1, h: 64);
+            title.enableAutoSizing = true; title.fontSizeMin = 18; title.fontSizeMax = 26;
+            var favBtn = UiKit.Button(titleRow, "", () => { var d = GameSession.Song; GameSession.SetFavorite(d, !GameSession.IsFavorite(d)); Refresh(); }, UiKit.Style.Quiet, 44, 44);
+            favBtn.GetComponent<ButtonFx>().accent = false;
+            var favHeart = HeartIcon.Make(favBtn.transform, 26); ((RectTransform)favHeart.transform).anchoredPosition = Vector2.zero;
+            ((RectTransform)favHeart.transform).anchorMin = ((RectTransform)favHeart.transform).anchorMax = new Vector2(0.5f, 0.5f);
+            var artist = UiKit.Text(info, "", 19, UiKit.Mute); UiKit.Size(artist, h: 26);
+            artist.textWrappingMode = TextWrappingModes.NoWrap; artist.overflowMode = TextOverflowModes.Ellipsis;
+            var tags = UiKit.HStack(info, "Tags", 6); UiKit.Size(tags, h: 26);
+            var genreTag = Tag(tags, "", UiKit.Teal); var levelTag = Tag(tags, "", UiKit.Coral);
+            var facts = UiKit.Text(info, "", 16, UiKit.Ink); UiKit.Size(facts, h: 66);
+            facts.textWrappingMode = TextWrappingModes.NoWrap; facts.overflowMode = TextOverflowModes.Ellipsis;
+            var preview = UiKit.Text(info, "", 16, UiKit.Mute); UiKit.Size(preview, h: 78);
+            preview.enableAutoSizing = true; preview.fontSizeMin = 12; preview.fontSizeMax = 16;
             UiKit.Spacer(info, true);
             // Start right from the song (with the last options): one press, no more screens.
-            var playCoach = UiKit.Button(info, "Dance with the coach", () => StartFromSong(false), UiKit.Style.Primary, -1, 60, 22);
-            var playFree = UiKit.Button(info, "Freestyle with Reachy", () => StartFromSong(true), UiKit.Style.Primary, -1, 60, 22);
-            var small = UiKit.HStack(info, "Options and favorite", 8, 0, TextAnchor.MiddleCenter); UiKit.Size(small, h: 44, flexW: 1);
-            UiKit.Button(small, "Options", () => Go("config"), UiKit.Style.Quiet, -1, 44, 17);
-            var fav = UiKit.Button(small, "Save to favorites", () => { var d = GameSession.Song; GameSession.SetFavorite(d, !GameSession.IsFavorite(d)); Refresh(); }, UiKit.Style.Quiet, -1, 44, 17);
+            var playCoach = UiKit.Button(info, "Dance with the coach", () => StartFromSong(false), UiKit.Style.Primary, -1, 56, 20);
+            var playFree = UiKit.Button(info, "Freestyle with Reachy", () => StartFromSong(true), UiKit.Style.Primary, -1, 56, 20);
+            UiKit.Button(info, "Options", () => Go("config"), UiKit.Style.Quiet, -1, 40, 17);
             s.refresh.Add(() =>
             {
                 // The way you came in goes first.
@@ -393,19 +440,47 @@ namespace Reachoreo
                 (free ? playFree : playCoach).transform.SetSiblingIndex(i0);
                 (free ? playCoach : playFree).transform.SetSiblingIndex(i0 + 1);
             });
+            DanceInfo shownSong = null;
             s.refresh.Add(() =>
             {
                 var d = GameSession.Song;
                 info.gameObject.SetActive(d != null);
                 if (d == null) return;
+                if (d != shownSong)
+                {
+                    // A new song: the panel's contents fade and settle in.
+                    if (shownSong != null) StartCoroutine(UiAnim.PopIn(info, 0.22f, 0.97f));
+                    shownSong = d;
+                }
                 title.text = d.title; artist.text = d.artist;
-                facts.text = $"{d.styleLabel}  ·  {d.bpm:0} BPM\nDuration {Clock(d.durationSec)}\nDifficulty: {d.DifficultyLabel} {Dots(d.difficulty)}";
+                SetTag(genreTag, d.StyleGroup == "Other" ? d.styleLabel : d.StyleGroup);
+                SetTag(levelTag, d.personal ? "Your song" : IsLevel(d) ? "Coach level" : "");
+                facts.text = $"{d.styleLabel}\n{d.bpm:0} BPM  ·  {Clock(d.durationSec)}\nDifficulty: {d.DifficultyLabel} {Dots(d.difficulty)}";
                 preview.text = "The Reachys and the coach are previewing the choreography (" + d.PhraseAt(d.previewStart) + ")." +
                                (!d.hasMusicFile ? "\nMusic: click track at the dance's tempo." : d.songLoading ? "\nLoading the song..." : "") +
-                               (d.personal ? "\nYour song: it stays on this headset." : d.Credit != null ? "\nMusic: " + d.Credit : "");
-                UiKit.SetLabel(fav, GameSession.IsFavorite(d) ? "In favorites" : "Favorite");
-                UiKit.SetSelected(fav, GameSession.IsFavorite(d), UiKit.Teal);
+                               (d.personal ? "\nYour song: it stays on this device." : d.Credit != null ? "\nMusic: " + d.Credit : "");
+                favHeart.Set(GameSession.IsFavorite(d));
             });
+        }
+
+        static bool IsLevel(DanceInfo d) => d.data != null && d.data.tags != null && System.Array.IndexOf(d.data.tags, "new level") >= 0;
+
+        /// <summary>A small coloured label (genre, "Your song").</summary>
+        static TextMeshProUGUI Tag(Transform parent, string text, Color c)
+        {
+            var box = UiKit.Box(parent, "Tag"); UiKit.Fill(box, c, false);
+            var fit = box.gameObject.AddComponent<HorizontalLayoutGroup>(); fit.padding = new RectOffset(8, 8, 2, 2);
+            fit.childControlWidth = fit.childControlHeight = true; fit.childForceExpandWidth = fit.childForceExpandHeight = false;
+            var t = UiKit.Text(box, text.ToUpperInvariant(), 13, UiKit.Ink, true, TextAlignmentOptions.Center);
+            t.textWrappingMode = TextWrappingModes.NoWrap;
+            UiKit.Size(box, h: 24);
+            return t;
+        }
+
+        static void SetTag(TextMeshProUGUI t, string text)
+        {
+            t.text = text.ToUpperInvariant();
+            t.transform.parent.gameObject.SetActive(!string.IsNullOrEmpty(text));
         }
 
         Button SongCard(Transform parent, DanceInfo d)
@@ -413,19 +488,44 @@ namespace Reachoreo
             Button card = null;
             card = UiKit.Button(parent, "", () => { GameSession.Song = d; GameSession.Section = 0; director.Preview(d); Refresh(); });
             card.transform.Find("Label").gameObject.SetActive(false);
-            var col = UiKit.VStack(card.transform, "Card", 6, 12); UiKit.Stretch(col);
-            var tile = UiKit.Box(col, "Art"); UiKit.Size(tile, h: 120); UiKit.Fill(tile, d.color);
-            var initial = UiKit.Text(tile, d.title.Substring(0, 1), 64, new Color(1, 1, 1, 0.85f), true, TextAlignmentOptions.Center); UiKit.Stretch((RectTransform)initial.transform);
-            var tag = UiKit.Text(tile, d.styleLabel.ToUpperInvariant(), 14, new Color(1, 1, 1, 0.8f), true, TextAlignmentOptions.BottomLeft); UiKit.Stretch((RectTransform)tag.transform, 10);
-            var cardTitle = UiKit.Text(col, d.title, 24, UiKit.Ink, true); UiKit.Size(cardTitle, h: 30);
+            card.GetComponent<ButtonFx>().hoverScale = 1.03f;
+            var col = UiKit.VStack(card.transform, "Card", 4, 10); UiKit.Stretch(col);
+            // The art: the song's colour, its initial, a Bauhaus shape for its genre, its style.
+            var tile = UiKit.Box(col, "Art"); UiKit.Size(tile, h: 104); UiKit.Fill(tile, d.color);
+            var tileMask = tile.gameObject.AddComponent<RectMask2D>();
+            var shape = d.StyleGroup == "Latin" ? UiKit.Circle : d.StyleGroup == "Electronic" || d.StyleGroup == "Hip-hop" ? UiKit.Triangle : null;
+            UiKit.Deco(tile, shape, new Color(1, 1, 1, 0.13f), new Vector2(120, 120), new Vector2(46, -22), shape == null ? 18f : 0f);
+            var initial = UiKit.Text(tile, d.title.Substring(0, 1), 58, new Color(1, 1, 1, 0.9f), true, TextAlignmentOptions.Center); UiKit.Stretch((RectTransform)initial.transform);
+            var tag = UiKit.Text(tile, d.styleLabel.ToUpperInvariant(), 11, new Color(1, 1, 1, 0.85f), true, TextAlignmentOptions.BottomLeft); UiKit.Stretch((RectTransform)tag.transform, 8);
+            tag.textWrappingMode = TextWrappingModes.NoWrap; tag.overflowMode = TextOverflowModes.Ellipsis;
+            ((RectTransform)tag.transform).offsetMax = new Vector2(-40, -8);
+            if (d.personal)
+            {
+                var mine = UiKit.Text(tile, "YOURS", 11, UiKit.Ink, true, TextAlignmentOptions.TopLeft); UiKit.Stretch((RectTransform)mine.transform, 8);
+            }
+            // The heart: one press to keep it in Favorites (it doesn't select the card).
+            var heartBtn = UiKit.Button(tile, "", () => { GameSession.SetFavorite(d, !GameSession.IsFavorite(d)); Refresh(); }, UiKit.Style.Quiet, 40, 40);
+            var hb = (RectTransform)heartBtn.transform; heartBtn.GetComponent<LayoutElement>().ignoreLayout = true;
+            hb.anchorMin = hb.anchorMax = new Vector2(1f, 0f); hb.pivot = new Vector2(1f, 0f); hb.anchoredPosition = new Vector2(-4, 4); hb.sizeDelta = new Vector2(40, 40);
+            ((Image)heartBtn.targetGraphic).color = new Color(0, 0, 0, 0.25f);
+            heartBtn.GetComponent<ButtonFx>().accent = false; heartBtn.GetComponent<ButtonFx>().hoverScale = 1.15f;
+            var heart = HeartIcon.Make(heartBtn.transform, 22); var hr = (RectTransform)heart.transform;
+            hr.anchorMin = hr.anchorMax = new Vector2(0.5f, 0.5f); hr.anchoredPosition = Vector2.zero;
+            cardHearts[card] = heart;
+
+            var cardTitle = UiKit.Text(col, d.title, 19, UiKit.Ink, true); UiKit.Size(cardTitle, h: 26);
             cardTitle.textWrappingMode = TextWrappingModes.NoWrap; cardTitle.overflowMode = TextOverflowModes.Ellipsis;
-            UiKit.Size(UiKit.Text(col, d.artist, 17, UiKit.Mute), h: 22);
-            UiKit.Size(UiKit.Text(col, $"{d.bpm:0} BPM · {Clock(d.durationSec)} · {d.DifficultyLabel}", 16, UiKit.Mute), h: 22);
+            var who = UiKit.Text(col, d.artist, 15, UiKit.Mute); UiKit.Size(who, h: 20);
+            who.textWrappingMode = TextWrappingModes.NoWrap; who.overflowMode = TextOverflowModes.Ellipsis;
+            var meta = UiKit.Text(col, $"{d.bpm:0} BPM · {Clock(d.durationSec)} · {d.DifficultyLabel}", 13, UiKit.Mute); UiKit.Size(meta, h: 18);
+            meta.textWrappingMode = TextWrappingModes.NoWrap; meta.overflowMode = TextOverflowModes.Ellipsis;
             return card;
         }
 
+        readonly Dictionary<Button, HeartIcon> cardHearts = new Dictionary<Button, HeartIcon>();
+
         int songPage, songPages = 1;
-        const int SongsPerPage = 4;
+        const int SongsPerPage = 6;
         TextMeshProUGUI songPageText;
         string songGridKey;
 
@@ -435,14 +535,15 @@ namespace Reachoreo
             foreach (var (_, d) in songCards) if (SongMatches(d)) total++;
             songPages = Mathf.Max(1, Mathf.CeilToInt(total / (float)SongsPerPage));
             songPage = Mathf.Clamp(songPage, 0, songPages - 1);
-            if (songPageText != null) songPageText.text = $"Page {songPage + 1} of {songPages}  ·  {total} songs";
+            if (songPageText != null) songPageText.text = songPages > 1 ? $"Page {songPage + 1} of {songPages}" : total == 1 ? "1 song" : $"{total} songs";
             foreach (var (card, d) in songCards)
             {
                 bool match = SongMatches(d);
                 bool onPage = match && index / SongsPerPage == songPage;
                 if (match) index++;
                 card.gameObject.SetActive(onPage);
-                UiKit.SetSelected(card, d == GameSession.Song, new Color(0.34f, 0.22f, 0.19f, 1f));
+                UiKit.SetSelected(card, d == GameSession.Song, new Color(0.30f, 0.20f, 0.18f, 1f));
+                if (cardHearts.TryGetValue(card, out var h)) h.Set(GameSession.IsFavorite(d));
                 if (onPage) shown++;
             }
             // A new page or filter: its cards pop in one after another.
@@ -452,23 +553,15 @@ namespace Reachoreo
                 if (songGridKey != null && menu.gameObject.activeSelf) UiSounds.Play(UiSounds.Kind.Whoosh, 0.4f);
                 songGridKey = key;
                 int i = 0;
-                foreach (var (card, _) in songCards) if (card.gameObject.activeSelf) card.GetComponent<ButtonFx>()?.Appear(0.02f + 0.05f * i++);
+                foreach (var (card, _) in songCards) if (card.gameObject.activeSelf) card.GetComponent<ButtonFx>()?.Appear(0.02f + 0.045f * i++);
             }
             songEmpty.text = shown > 0 ? "" : filter == "Favorites"
-                ? "No favorites yet. Select a song and press \"Save to favorites\"."
-                : filter == "My songs" ? "No songs of your own yet.\nMake a dance from your song in the Reachoreo app and send it to the headset: it will appear here and stay private."
+                ? "No favorites yet.\nPress the heart on a song to keep it here."
                 : "No " + filter.ToLowerInvariant() + " dances yet.\nMore songs are coming to the library.";
         }
 
-        bool SongMatches(DanceInfo d)
-        {
-            {
-                bool match = filter == "All songs" || (filter == "My songs" && d.personal) || (filter == "Favorites" && GameSession.IsFavorite(d)) ||
-                             (filter == "New levels" && d.data != null && d.data.tags != null && System.Array.IndexOf(d.data.tags, "new level") >= 0) ||
-                             d.StyleGroup == filter;
-                return match;
-            }
-        }
+        bool SongMatches(DanceInfo d) =>
+            filter == "All songs" || (filter == "Favorites" && GameSession.IsFavorite(d)) || d.StyleGroup == filter;
 
         // ---------- 03 Dance configuration ----------
         void BuildConfig()
@@ -1060,15 +1153,27 @@ namespace Reachoreo
             animOut = from;
             screenAnim = StartCoroutine(DoTransition(from, to, dir));
             if (decor != null) decor.SetScreen(id);
+            if (id == "main" && mainTitle != null) StartCoroutine(TypeIn(mainTitle, 0.05f));
             if (from != null) UiSounds.Play(UiSounds.Kind.Whoosh, 0.6f);
             int i = 0;
             foreach (var fx in to.GetComponentsInChildren<ButtonFx>(false)) fx.Appear(0.07f + Mathf.Min(i++, 14) * 0.024f);
         }
 
+        TextMeshProUGUI mainTitle;
+
+        /// <summary>Letters appear one by one (a typed-in title).</summary>
+        static System.Collections.IEnumerator TypeIn(TextMeshProUGUI t, float perLetter)
+        {
+            t.ForceMeshUpdate();
+            int n = t.textInfo.characterCount;
+            for (int i = 0; i <= n; i++) { t.maxVisibleCharacters = i; yield return new WaitForSecondsRealtime(perLetter); }
+            t.maxVisibleCharacters = 99999;
+        }
+
         static void ResetScreen(RectTransform r)
         {
             var g = UiAnim.Group(r); g.alpha = 1f; g.blocksRaycasts = true; g.interactable = true;
-            r.anchoredPosition = Vector2.zero;
+            r.anchoredPosition = Vector2.zero; r.localScale = Vector3.one;
         }
 
         System.Collections.IEnumerator DoTransition(RectTransform from, RectTransform to, int dir)
@@ -1082,6 +1187,7 @@ namespace Reachoreo
                 float k = e / T;
                 gt.alpha = UiAnim.OutCubic(k * 1.25f);
                 to.anchoredPosition = new Vector2(dir * 80f * (1f - UiAnim.OutCubic(k)), 0f);
+                to.localScale = Vector3.one * Mathf.Lerp(0.985f, 1f, UiAnim.OutCubic(k));
                 if (from != null)
                 {
                     float ko = Mathf.Clamp01(k / 0.6f);
