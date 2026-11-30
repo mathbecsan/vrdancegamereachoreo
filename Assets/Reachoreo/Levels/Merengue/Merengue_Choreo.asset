@@ -1,0 +1,229 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 92d62369d8e5b4f828faefd1b31e64f7, type: 3}
+  m_Name: Merengue_Choreo
+  m_EditorClassIdentifier: Assembly-CSharp::Reachoreo.Levels.MixamoChoreo
+  danceId: notanico-merengue
+  title: Notanico Merengue
+  character: {fileID: 919132149155446097, guid: c6fbff5a68379430d86721ce1f7bdc80, type: 3}
+  tint: 1
+  bodyColor: {r: 0.86, g: 0.26, b: 0.2, a: 1}
+  jointColor: {r: 0.96, g: 0.76, b: 0.22, a: 1}
+  bpm: 120
+  firstDownbeat: 1.4992291
+  crossfade: 0.45
+  segments:
+  - section: intro
+    clip: {fileID: 7400000, guid: 6b348ede8076c449481a194260b12a7f, type: 2}
+    start: 0
+    end: 15.999771
+    clipOffset: 0
+    speed: 1
+    mirrored: 0
+  - section: verse
+    clip: {fileID: 7400000, guid: a1b6bebf1a2e346e193e6b9aff400d4b, type: 2}
+    start: 15.999771
+    end: 31.999771
+    clipOffset: 0
+    speed: 1
+    mirrored: 0
+  - section: verse
+    clip: {fileID: 7400000, guid: 3aa3a0011487c46b09fc04e9e4c89989, type: 2}
+    start: 31.999771
+    end: 47.99977
+    clipOffset: 0
+    speed: 1
+    mirrored: 0
+  - section: verse
+    clip: {fileID: 7400000, guid: 2e9557640fb9f4a958f1b0f55aade463, type: 2}
+    start: 47.99977
+    end: 63.99977
+    clipOffset: 0
+    speed: 1
+    mirrored: 0
+  - section: chorus
+    clip: {fileID: 7400000, guid: 946ea079cacbf4b029b80f7aefbdb3a1, type: 2}
+    start: 63.99977
+    end: 77.99977
+    clipOffset: 0
+    speed: 1
+    mirrored: 0
+  - section: chorus
+    clip: {fileID: 7400000, guid: c331d07dac9974bdfb1358289e149c7c, type: 2}
+    start: 77.99977
+    end: 79.99977
+    clipOffset: 0
+    speed: 1
+    mirrored: 0
+  - section: break
+    clip: {fileID: 7400000, guid: 6b348ede8076c449481a194260b12a7f, type: 2}
+    start: 79.99977
+    end: 95.99977
+    clipOffset: 0
+    speed: 1
+    mirrored: 0
+  - section: chorus
+    clip: {fileID: 7400000, guid: 946ea079cacbf4b029b80f7aefbdb3a1, type: 2}
+    start: 95.99977
+    end: 109.99977
+    clipOffset: 0
+    speed: 1
+    mirrored: 0
+  - section: chorus
+    clip: {fileID: 7400000, guid: c331d07dac9974bdfb1358289e149c7c, type: 2}
+    start: 109.99977
+    end: 111.99977
+    clipOffset: 0
+    speed: 1
+    mirrored: 0
+  - section: verse
+    clip: {fileID: 7400000, guid: a1b6bebf1a2e346e193e6b9aff400d4b, type: 2}
+    start: 111.99977
+    end: 127.99976
+    clipOffset: 0
+    speed: 1
+    mirrored: 0
+  - section: verse
+    clip: {fileID: 7400000, guid: 3aa3a0011487c46b09fc04e9e4c89989, type: 2}
+    start: 127.99976
+    end: 143.99977
+    clipOffset: 0
+    speed: 1
+    mirrored: 0
+  - section: chorus
+    clip: {fileID: 7400000, guid: 946ea079cacbf4b029b80f7aefbdb3a1, type: 2}
+    start: 143.99977
+    end: 157.99977
+    clipOffset: 0
+    speed: 1
+    mirrored: 0
+  - section: chorus
+    clip: {fileID: 7400000, guid: c331d07dac9974bdfb1358289e149c7c, type: 2}
+    start: 157.99977
+    end: 159.99977
+    clipOffset: 0
+    speed: 1
+    mirrored: 0
+  - section: chorus
+    clip: {fileID: 7400000, guid: 946ea079cacbf4b029b80f7aefbdb3a1, type: 2}
+    start: 159.99977
+    end: 173.99977
+    clipOffset: 0
+    speed: 1
+    mirrored: 0
+  - section: chorus
+    clip: {fileID: 7400000, guid: c331d07dac9974bdfb1358289e149c7c, type: 2}
+    start: 173.99977
+    end: 175.99977
+    clipOffset: 0
+    speed: 1
+    mirrored: 0
+  - section: outro
+    clip: {fileID: 7400000, guid: 6b348ede8076c449481a194260b12a7f, type: 2}
+    start: 175.99977
+    end: 9999
+    clipOffset: 0
+    speed: 1
+    mirrored: 0
+  cues:
+  - time: 0
+    robots: 0
+    expression: welcoming1
+    why: intro 1
+  - time: 8
+    robots: 1
+    expression: attentive1
+    why: intro 1, answer
+  - time: 15.999771
+    robots: 1
+    expression: cheerful1
+    why: verse 1
+  - time: 23.999771
+    robots: 0
+    expression: curious1
+    why: verse 1, answer
+  - time: 31.999771
+    robots: 0
+    expression: yes1
+    why: verse 2
+  - time: 39.99977
+    robots: 1
+    expression: grateful1
+    why: verse 2, answer
+  - time: 47.99977
+    robots: 1
+    expression: cheerful1
+    why: verse 3
+  - time: 55.99977
+    robots: 0
+    expression: curious1
+    why: verse 3, answer
+  - time: 63.99977
+    robots: 2
+    expression: enthusiastic1
+    why: chorus 1
+  - time: 71.99977
+    robots: 0
+    expression: laughing1
+    why: chorus 1, answer
+  - time: 79.99977
+    robots: 1
+    expression: attentive2
+    why: break 1
+  - time: 87.99977
+    robots: 0
+    expression: serenity1
+    why: break 1, answer
+  - time: 95.99977
+    robots: 2
+    expression: enthusiastic2
+    why: chorus 2
+  - time: 103.99977
+    robots: 0
+    expression: electric1
+    why: chorus 2, answer
+  - time: 111.99977
+    robots: 1
+    expression: yes1
+    why: verse 4
+  - time: 119.99977
+    robots: 0
+    expression: grateful1
+    why: verse 4, answer
+  - time: 127.99976
+    robots: 0
+    expression: cheerful1
+    why: verse 5
+  - time: 135.99976
+    robots: 1
+    expression: curious1
+    why: verse 5, answer
+  - time: 143.99977
+    robots: 2
+    expression: enthusiastic1
+    why: chorus 3
+  - time: 151.99977
+    robots: 0
+    expression: laughing1
+    why: chorus 3, answer
+  - time: 159.99977
+    robots: 2
+    expression: enthusiastic2
+    why: chorus 4
+  - time: 167.99977
+    robots: 0
+    expression: electric1
+    why: chorus 4, answer
+  - time: 175.99977
+    robots: 2
+    expression: success1
+    why: outro 1

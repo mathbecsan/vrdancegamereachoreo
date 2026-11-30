@@ -24,7 +24,9 @@ listening() { lsof -nP -iTCP:"$1" -sTCP:LISTEN >/dev/null 2>&1; }
 start() {  # name port serial-or-sim
   local name=$1 port=$2 src=$3
   if listening "$port"; then echo "  $name: already running on port $port"; return; fi
-  local args=(--fastapi-port "$port" --fastapi-host 0.0.0.0 --no-media --no-preload-datasets --headless)
+  # Real robots start with media on, so the game can play their sounds (controller sticks); NO_MEDIA=1 turns it off.
+  local args=(--fastapi-port "$port" --fastapi-host 0.0.0.0 --no-preload-datasets --headless)
+  if [[ $src == sim || -n ${NO_MEDIA:-} ]]; then args+=(--no-media); fi
   if [[ $src == sim ]]; then args+=(--mockup-sim); elif [[ -e $src ]]; then args+=(-p "$src"); else echo "  $name: not plugged in ($src not found), skipped"; return; fi
   nohup "$DAEMON" "${args[@]}" >"$LOGS/vr_daemon_$port.log" 2>&1 &
   echo $! >"$LOGS/vr_daemon_$port.pid"

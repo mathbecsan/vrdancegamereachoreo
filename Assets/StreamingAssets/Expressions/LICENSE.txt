@@ -1,0 +1,7 @@
+Reachy Mini Emotions Library by Pollen Robotics, Apache License 2.0
+https://huggingface.co/datasets/pollen-robotics/reachy-mini-emotions-library
+Full licence text: LICENSE-Apache-2.0.txt (next to this file)
+
+Changes for Reachoreo (Tools/export_emotions.py): motion resampled from 50 to 25 fps and converted
+from 4x4 head matrices to roll/pitch/yaw/height; small sideways head shifts dropped; sounds
+re-encoded from Opus to Vorbis (24 kHz).

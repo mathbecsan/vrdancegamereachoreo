@@ -1,0 +1,244 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 92d62369d8e5b4f828faefd1b31e64f7, type: 3}
+  m_Name: Samba_Choreo
+  m_EditorClassIdentifier: Assembly-CSharp::Reachoreo.Levels.MixamoChoreo
+  danceId: lagoa-samba
+  title: Lagoa
+  character: {fileID: 919132149155446097, guid: c6fbff5a68379430d86721ce1f7bdc80, type: 3}
+  tint: 1
+  bodyColor: {r: 0.1, g: 0.6, b: 0.32, a: 1}
+  jointColor: {r: 1, g: 0.85, b: 0.12, a: 1}
+  bpm: 109
+  firstDownbeat: 1.1009175
+  crossfade: 0.45
+  segments:
+  - section: intro
+    clip: {fileID: 7400000, guid: 98b52e1a10b8546f7899dc4a63e1d4dc, type: 2}
+    start: 0.00008249283
+    end: 17.615082
+    clipOffset: 0
+    speed: 1
+    mirrored: 0
+  - section: break
+    clip: {fileID: 7400000, guid: 9fc110e29b3c345ff96aaa8d247f3acf, type: 2}
+    start: 17.615082
+    end: 35.229084
+    clipOffset: 0
+    speed: 1
+    mirrored: 0
+  - section: verse
+    clip: {fileID: 7400000, guid: eae9e5b56948040d29e43cdc1980d806, type: 2}
+    start: 35.229084
+    end: 52.84408
+    clipOffset: 0
+    speed: 1
+    mirrored: 0
+  - section: verse
+    clip: {fileID: 7400000, guid: b6ee7a3ccd69d470b82f4807eb6fa3f1, type: 2}
+    start: 52.84408
+    end: 70.45908
+    clipOffset: 0
+    speed: 1
+    mirrored: 0
+  - section: chorus
+    clip: {fileID: 7400000, guid: 7ef6eefe6ac054e3782ca19e4779e76b, type: 2}
+    start: 70.45908
+    end: 85.871254
+    clipOffset: 0
+    speed: 1
+    mirrored: 0
+  - section: chorus
+    clip: {fileID: 7400000, guid: 4825cf22f02d2464c9b5bb77fde21cd2, type: 2}
+    start: 85.871254
+    end: 88.07309
+    clipOffset: 0
+    speed: 1
+    mirrored: 0
+  - section: verse
+    clip: {fileID: -203655887218126122, guid: cd3557d4eff1b465bbd82ed1050ed70d, type: 3}
+    start: 88.07309
+    end: 105.68809
+    clipOffset: 0.25
+    speed: 1.09
+    mirrored: 0
+  - section: chorus
+    clip: {fileID: 7400000, guid: 7ef6eefe6ac054e3782ca19e4779e76b, type: 2}
+    start: 105.68809
+    end: 121.10125
+    clipOffset: 0
+    speed: 1
+    mirrored: 0
+  - section: chorus
+    clip: {fileID: 7400000, guid: 4825cf22f02d2464c9b5bb77fde21cd2, type: 2}
+    start: 121.10125
+    end: 123.303085
+    clipOffset: 0
+    speed: 1
+    mirrored: 0
+  - section: chorus
+    clip: {fileID: 7400000, guid: 7ef6eefe6ac054e3782ca19e4779e76b, type: 2}
+    start: 123.303085
+    end: 138.71526
+    clipOffset: 0
+    speed: 1
+    mirrored: 0
+  - section: chorus
+    clip: {fileID: 7400000, guid: 4825cf22f02d2464c9b5bb77fde21cd2, type: 2}
+    start: 138.71526
+    end: 140.91708
+    clipOffset: 0
+    speed: 1
+    mirrored: 0
+  - section: break
+    clip: {fileID: 7400000, guid: 98b52e1a10b8546f7899dc4a63e1d4dc, type: 2}
+    start: 140.91708
+    end: 158.53207
+    clipOffset: 0
+    speed: 1
+    mirrored: 0
+  - section: verse
+    clip: {fileID: 7400000, guid: eae9e5b56948040d29e43cdc1980d806, type: 2}
+    start: 158.53207
+    end: 176.14708
+    clipOffset: 0
+    speed: 1
+    mirrored: 0
+  - section: chorus
+    clip: {fileID: 7400000, guid: 7ef6eefe6ac054e3782ca19e4779e76b, type: 2}
+    start: 176.14708
+    end: 191.55925
+    clipOffset: 0
+    speed: 1
+    mirrored: 0
+  - section: chorus
+    clip: {fileID: 7400000, guid: 4825cf22f02d2464c9b5bb77fde21cd2, type: 2}
+    start: 191.55925
+    end: 193.76108
+    clipOffset: 0
+    speed: 1
+    mirrored: 0
+  - section: verse
+    clip: {fileID: 7400000, guid: 9fc110e29b3c345ff96aaa8d247f3acf, type: 2}
+    start: 193.76108
+    end: 211.37608
+    clipOffset: 0
+    speed: 1
+    mirrored: 0
+  - section: outro
+    clip: {fileID: 7400000, guid: 98b52e1a10b8546f7899dc4a63e1d4dc, type: 2}
+    start: 211.37608
+    end: 9999
+    clipOffset: 0
+    speed: 1
+    mirrored: 0
+  cues:
+  - time: 0.00008249283
+    robots: 0
+    expression: welcoming1
+    why: intro 1
+  - time: 8.807423
+    robots: 1
+    expression: attentive1
+    why: intro 1, answer
+  - time: 17.615082
+    robots: 1
+    expression: attentive2
+    why: break 1
+  - time: 26.42242
+    robots: 0
+    expression: serenity1
+    why: break 1, answer
+  - time: 35.229084
+    robots: 0
+    expression: cheerful1
+    why: verse 1
+  - time: 44.036423
+    robots: 1
+    expression: curious1
+    why: verse 1, answer
+  - time: 52.84408
+    robots: 1
+    expression: yes1
+    why: verse 2
+  - time: 61.65142
+    robots: 0
+    expression: grateful1
+    why: verse 2, answer
+  - time: 70.45908
+    robots: 2
+    expression: enthusiastic1
+    why: chorus 1
+  - time: 79.266426
+    robots: 0
+    expression: laughing1
+    why: chorus 1, answer
+  - time: 88.07309
+    robots: 1
+    expression: cheerful1
+    why: verse 3
+  - time: 96.88043
+    robots: 0
+    expression: curious1
+    why: verse 3, answer
+  - time: 105.68809
+    robots: 2
+    expression: enthusiastic2
+    why: chorus 2
+  - time: 114.49543
+    robots: 0
+    expression: electric1
+    why: chorus 2, answer
+  - time: 123.303085
+    robots: 2
+    expression: enthusiastic1
+    why: chorus 3
+  - time: 132.11043
+    robots: 0
+    expression: laughing1
+    why: chorus 3, answer
+  - time: 140.91708
+    robots: 0
+    expression: attentive2
+    why: break 2
+  - time: 149.72443
+    robots: 1
+    expression: serenity1
+    why: break 2, answer
+  - time: 158.53207
+    robots: 1
+    expression: yes1
+    why: verse 4
+  - time: 167.33942
+    robots: 0
+    expression: grateful1
+    why: verse 4, answer
+  - time: 176.14708
+    robots: 2
+    expression: enthusiastic2
+    why: chorus 4
+  - time: 184.95442
+    robots: 0
+    expression: electric1
+    why: chorus 4, answer
+  - time: 193.76108
+    robots: 1
+    expression: cheerful1
+    why: verse 5
+  - time: 202.56842
+    robots: 0
+    expression: curious1
+    why: verse 5, answer
+  - time: 211.37608
+    robots: 2
+    expression: success1
+    why: outro 1

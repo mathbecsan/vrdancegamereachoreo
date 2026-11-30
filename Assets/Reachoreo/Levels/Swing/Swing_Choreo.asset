@@ -1,0 +1,196 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 92d62369d8e5b4f828faefd1b31e64f7, type: 3}
+  m_Name: Swing_Choreo
+  m_EditorClassIdentifier: Assembly-CSharp::Reachoreo.Levels.MixamoChoreo
+  danceId: zazie-swing
+  title: Zazie
+  character: {fileID: 919132149155446097, guid: c6fbff5a68379430d86721ce1f7bdc80, type: 3}
+  tint: 1
+  bodyColor: {r: 0.16, g: 0.22, b: 0.48, a: 1}
+  jointColor: {r: 0.95, g: 0.9, b: 0.8, a: 1}
+  bpm: 90
+  firstDownbeat: 0.6559637
+  crossfade: 0.45
+  segments:
+  - section: intro
+    clip: {fileID: 7400000, guid: 06b6a8971a6174596ab69652dc667420, type: 2}
+    start: 0.00003629923
+    end: 21.333036
+    clipOffset: 0
+    speed: 1
+    mirrored: 0
+  - section: chorus
+    clip: {fileID: 7400000, guid: 4166412e417b346b0bb91e44c4fdbc37, type: 2}
+    start: 21.333036
+    end: 40.00037
+    clipOffset: 0
+    speed: 1
+    mirrored: 0
+  - section: chorus
+    clip: {fileID: 7400000, guid: 692bee42bf5894d32a6b4fbcd707d405, type: 2}
+    start: 40.00037
+    end: 42.667038
+    clipOffset: 0
+    speed: 1
+    mirrored: 0
+  - section: verse
+    clip: {fileID: 7400000, guid: 032b304e8420c4479b1531e70ab221a0, type: 2}
+    start: 42.667038
+    end: 64.00004
+    clipOffset: 0
+    speed: 1
+    mirrored: 0
+  - section: break
+    clip: {fileID: 7400000, guid: 06b6a8971a6174596ab69652dc667420, type: 2}
+    start: 64.00004
+    end: 85.33304
+    clipOffset: 0
+    speed: 1
+    mirrored: 0
+  - section: verse
+    clip: {fileID: 7400000, guid: 372908a5b17ec4dc7a62ddb7bc4e4e4f, type: 2}
+    start: 85.33304
+    end: 106.66704
+    clipOffset: 0
+    speed: 1
+    mirrored: 0
+  - section: break
+    clip: {fileID: 7400000, guid: 032b304e8420c4479b1531e70ab221a0, type: 2}
+    start: 106.66704
+    end: 128.00005
+    clipOffset: 0
+    speed: 1
+    mirrored: 0
+  - section: chorus
+    clip: {fileID: 7400000, guid: 4166412e417b346b0bb91e44c4fdbc37, type: 2}
+    start: 128.00005
+    end: 146.66637
+    clipOffset: 0
+    speed: 1
+    mirrored: 0
+  - section: chorus
+    clip: {fileID: 7400000, guid: 692bee42bf5894d32a6b4fbcd707d405, type: 2}
+    start: 146.66637
+    end: 149.33304
+    clipOffset: 0
+    speed: 1
+    mirrored: 0
+  - section: verse
+    clip: {fileID: 7400000, guid: 372908a5b17ec4dc7a62ddb7bc4e4e4f, type: 2}
+    start: 149.33304
+    end: 170.66704
+    clipOffset: 0
+    speed: 1
+    mirrored: 0
+  - section: break
+    clip: {fileID: 7400000, guid: 06b6a8971a6174596ab69652dc667420, type: 2}
+    start: 170.66704
+    end: 192.00005
+    clipOffset: 0
+    speed: 1
+    mirrored: 0
+  - section: chorus
+    clip: {fileID: 7400000, guid: 4166412e417b346b0bb91e44c4fdbc37, type: 2}
+    start: 192.00005
+    end: 210.07137
+    clipOffset: 0
+    speed: 1
+    mirrored: 0
+  - section: chorus
+    clip: {fileID: 7400000, guid: 692bee42bf5894d32a6b4fbcd707d405, type: 2}
+    start: 210.07137
+    end: 9999
+    clipOffset: 0
+    speed: 1
+    mirrored: 0
+  cues:
+  - time: 0.00003629923
+    robots: 0
+    expression: curious1
+    why: intro 1
+  - time: 10.666703
+    robots: 1
+    expression: attentive1
+    why: intro 1, answer
+  - time: 21.333036
+    robots: 2
+    expression: enthusiastic1
+    why: chorus 1
+  - time: 31.999702
+    robots: 0
+    expression: electric1
+    why: chorus 1, answer
+  - time: 42.667038
+    robots: 0
+    expression: inquiring1
+    why: verse 1
+  - time: 53.333706
+    robots: 1
+    expression: inquiring2
+    why: verse 1, answer
+  - time: 64.00004
+    robots: 1
+    expression: cheerful1
+    why: break 1
+  - time: 74.6667
+    robots: 0
+    expression: cheerful1
+    why: break 1, answer
+  - time: 85.33304
+    robots: 0
+    expression: curious1
+    why: verse 2
+  - time: 95.9997
+    robots: 1
+    expression: inquiring1
+    why: verse 2, answer
+  - time: 106.66704
+    robots: 1
+    expression: cheerful1
+    why: break 2
+  - time: 117.3337
+    robots: 0
+    expression: cheerful1
+    why: break 2, answer
+  - time: 128.00005
+    robots: 2
+    expression: laughing1
+    why: chorus 2
+  - time: 138.66672
+    robots: 0
+    expression: cheerful1
+    why: chorus 2, answer
+  - time: 149.33304
+    robots: 1
+    expression: inquiring2
+    why: verse 3
+  - time: 159.99971
+    robots: 0
+    expression: curious1
+    why: verse 3, answer
+  - time: 170.66704
+    robots: 0
+    expression: cheerful1
+    why: break 3
+  - time: 181.33371
+    robots: 1
+    expression: cheerful1
+    why: break 3, answer
+  - time: 192.00005
+    robots: 2
+    expression: enthusiastic1
+    why: chorus 3
+  - time: 202.66672
+    robots: 0
+    expression: electric1
+    why: chorus 3, answer

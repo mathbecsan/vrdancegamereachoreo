@@ -82,6 +82,12 @@ namespace Reachoreo
             music.playOnAwake = false; music.loop = false; music.spatialBlend = 0f;
             link = GetComponent<ReachyLink>() ?? gameObject.AddComponent<ReachyLink>();
             follow = GetComponent<FollowMe>() ?? gameObject.AddComponent<FollowMe>();
+            if (GetComponent<PlayerAnchor>() == null) gameObject.AddComponent<PlayerAnchor>();   // stand on the mark, facing the mirror
+            if (GetComponent<InputModes>() == null) gameObject.AddComponent<InputModes>();       // hands and controllers, interchangeable
+            if (GetComponent<ExpressionPlayer>() == null) gameObject.AddComponent<ExpressionPlayer>();   // Pollen emotions library
+            if (GetComponent<RobotCamView>() == null) gameObject.AddComponent<RobotCamView>();   // what the Reachy sees (B / Y)
+            if (GetComponent<RobotReactions>() == null) gameObject.AddComponent<RobotReactions>();   // they react to your dancing
+            if (GetComponent<RobotExpressions>() == null) gameObject.AddComponent<RobotExpressions>();   // sticks: sounds and expressions
             // The real robots get each move a little early (their motor delay) while a dance plays.
             link.poseSource = (side, early) =>
                 state == State.Playing || state == State.Preview || state == State.FreeDance || state == State.CountIn
@@ -111,7 +117,7 @@ namespace Reachoreo
         /// <summary>Follow me: the chosen Reachys copy your head and hands; the music plays if the song has one.</summary>
         public void StartFollowMe()
         {
-            var d = GameSession.Song ?? (DanceLibrary.All.Count > 0 ? DanceLibrary.All[0] : null);
+            var d = SongForFreeMoves();
             if (d == null) { Debug.LogWarning("Reachoreo: Follow me could not start: no dances loaded yet"); return; }
             Use(d); section = null;
             Time.timeScale = 1f; StopAudio();
@@ -181,7 +187,7 @@ namespace Reachoreo
 
         public void StartFreeDance()
         {
-            var d = GameSession.Song ?? (DanceLibrary.All.Count > 0 ? DanceLibrary.All[0] : null);
+            var d = SongForFreeMoves();
             if (d == null) return;
             StopFollow();
             Use(d); section = null;
@@ -232,6 +238,16 @@ namespace Reachoreo
             song = d;
         }
 
+        /// <summary>Follow me and Free dance: the song you picked if it has music, else the first one that has music
+        /// (a dance without a song file only has a click track), else whatever there is.</summary>
+        DanceInfo SongForFreeMoves()
+        {
+            var pick = GameSession.Song;
+            if (pick != null && pick.hasMusicFile) return pick;
+            var withMusic = DanceLibrary.All.Find(x => x.hasMusicFile);
+            return withMusic ?? pick ?? (DanceLibrary.All.Count > 0 ? DanceLibrary.All[0] : null);
+        }
+
         IEnumerator WhenSongReady(DanceInfo d, Action then)
         {
             yield return DanceLibrary.LoadSong(d);
@@ -241,8 +257,9 @@ namespace Reachoreo
 
         void PlayMusicAt(float t)
         {
-            if (song.songClip == null) { PlayClick(Bpm); return; }
+            if (song.songClip == null) { Debug.LogWarning($"Reachoreo: no song file for {song.title}, playing the click track"); PlayClick(Bpm); return; }
             click.Stop();
+            Debug.Log($"Reachoreo: music {song.title} from {t:0.0} s, game music volume {GameSession.MusicVolume:0.00}" + (GameSession.MusicVolume < 0.05f ? " (turned all the way down in Settings!)" : ""));
             music.clip = song.songClip;
             music.volume = GameSession.MusicVolume;
             music.time = Mathf.Clamp(t + Downbeat, 0f, song.songClip.length - 0.05f);

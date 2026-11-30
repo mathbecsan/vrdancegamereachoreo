@@ -142,7 +142,7 @@ namespace Reachoreo
             {
                 var rightHand = UnityEngine.InputSystem.InputSystem.GetDevice<UnityEngine.InputSystem.XR.XRController>(UnityEngine.InputSystem.CommonUsages.RightHand);
                 var a = rightHand != null ? rightHand.TryGetChildControl<UnityEngine.InputSystem.Controls.ButtonControl>("primaryButton") : null;
-                if (a != null && a.wasPressedThisFrame)
+                if (a != null && a.wasPressedThisFrame && !InputModes.ButtonClickedUi)   // A on a menu button clicks it instead
                     SetFacing(facing == Facing.BackToYou ? Facing.FacingYou : Facing.BackToYou);
             }
 

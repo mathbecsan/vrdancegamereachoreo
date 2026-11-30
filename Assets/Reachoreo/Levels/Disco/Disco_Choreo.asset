@@ -1,0 +1,263 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 92d62369d8e5b4f828faefd1b31e64f7, type: 3}
+  m_Name: Disco_Choreo
+  m_EditorClassIdentifier: Assembly-CSharp::Reachoreo.Levels.MixamoChoreo
+  danceId: disco-con-tutti
+  title: Disco con Tutti
+  character: {fileID: 919132149155446097, guid: c6fbff5a68379430d86721ce1f7bdc80, type: 3}
+  tint: 1
+  bodyColor: {r: 0.56, g: 0.22, b: 0.76, a: 1}
+  jointColor: {r: 0.86, g: 0.86, b: 0.9, a: 1}
+  bpm: 115
+  firstDownbeat: 2.0760565
+  crossfade: 0.45
+  segments:
+  - section: intro
+    clip: {fileID: 7400000, guid: aec5a075ff21d4612a1d6863211b0da4, type: 2}
+    start: 0
+    end: 16.695942
+    clipOffset: 0
+    speed: 1
+    mirrored: 0
+  - section: verse
+    clip: {fileID: -203655887218126122, guid: 7ca92b24499094c2f87a7f1a7a99636a, type: 3}
+    start: 16.695942
+    end: 33.39094
+    clipOffset: 0.23333335
+    speed: 1.0222223
+    mirrored: 0
+  - section: break
+    clip: {fileID: 7400000, guid: 86b2243e64f7646dcb59868b735a3b16, type: 2}
+    start: 33.39094
+    end: 50.08694
+    clipOffset: 0
+    speed: 1
+    mirrored: 0
+  - section: verse
+    clip: {fileID: 7400000, guid: 5e4155f70b8784f398a1af68b31f931f, type: 2}
+    start: 50.08694
+    end: 66.78294
+    clipOffset: 0
+    speed: 1
+    mirrored: 0
+  - section: verse
+    clip: {fileID: -203655887218126122, guid: 448e3eac3b1a444b88255f7f55aa704a, type: 3}
+    start: 66.78294
+    end: 83.47794
+    clipOffset: 1.35
+    speed: 1.1659722
+    mirrored: 0
+  - section: verse
+    clip: {fileID: -203655887218126122, guid: 7ca92b24499094c2f87a7f1a7a99636a, type: 3}
+    start: 83.47794
+    end: 100.17394
+    clipOffset: 0.23333335
+    speed: 1.0222223
+    mirrored: 0
+  - section: break
+    clip: {fileID: 7400000, guid: aec5a075ff21d4612a1d6863211b0da4, type: 2}
+    start: 100.17394
+    end: 116.86994
+    clipOffset: 0
+    speed: 1
+    mirrored: 0
+  - section: chorus
+    clip: {fileID: 7400000, guid: b59a79e9a31e6409d819f29f653f9b50, type: 2}
+    start: 116.86994
+    end: 131.478
+    clipOffset: 0
+    speed: 1
+    mirrored: 0
+  - section: chorus
+    clip: {fileID: 7400000, guid: 22b39c950ad434919b413b95741c959d, type: 2}
+    start: 131.478
+    end: 133.56496
+    clipOffset: 0
+    speed: 1
+    mirrored: 0
+  - section: verse
+    clip: {fileID: 7400000, guid: 86b2243e64f7646dcb59868b735a3b16, type: 2}
+    start: 133.56496
+    end: 150.26096
+    clipOffset: 0
+    speed: 1
+    mirrored: 0
+  - section: verse
+    clip: {fileID: 7400000, guid: 5e4155f70b8784f398a1af68b31f931f, type: 2}
+    start: 150.26096
+    end: 166.95695
+    clipOffset: 0
+    speed: 1
+    mirrored: 0
+  - section: break
+    clip: {fileID: 7400000, guid: aec5a075ff21d4612a1d6863211b0da4, type: 2}
+    start: 166.95695
+    end: 183.65195
+    clipOffset: 0
+    speed: 1
+    mirrored: 0
+  - section: chorus
+    clip: {fileID: 7400000, guid: b59a79e9a31e6409d819f29f653f9b50, type: 2}
+    start: 183.65195
+    end: 198.26099
+    clipOffset: 0
+    speed: 1
+    mirrored: 0
+  - section: chorus
+    clip: {fileID: 7400000, guid: 22b39c950ad434919b413b95741c959d, type: 2}
+    start: 198.26099
+    end: 200.34795
+    clipOffset: 0
+    speed: 1
+    mirrored: 0
+  - section: chorus
+    clip: {fileID: 7400000, guid: b59a79e9a31e6409d819f29f653f9b50, type: 2}
+    start: 200.34795
+    end: 214.95699
+    clipOffset: 0
+    speed: 1
+    mirrored: 0
+  - section: chorus
+    clip: {fileID: 7400000, guid: 22b39c950ad434919b413b95741c959d, type: 2}
+    start: 214.95699
+    end: 217.04395
+    clipOffset: 0
+    speed: 1
+    mirrored: 0
+  - section: chorus
+    clip: {fileID: 7400000, guid: b59a79e9a31e6409d819f29f653f9b50, type: 2}
+    start: 217.04395
+    end: 232.189
+    clipOffset: 0
+    speed: 1
+    mirrored: 0
+  - section: chorus
+    clip: {fileID: 7400000, guid: 22b39c950ad434919b413b95741c959d, type: 2}
+    start: 232.189
+    end: 9999
+    clipOffset: 0
+    speed: 1
+    mirrored: 0
+  cues:
+  - time: 0
+    robots: 0
+    expression: attentive1
+    why: intro 1
+  - time: 8.347826
+    robots: 1
+    expression: yes1
+    why: intro 1, answer
+  - time: 16.695942
+    robots: 1
+    expression: yes1
+    why: verse 1
+  - time: 25.043768
+    robots: 0
+    expression: inquiring1
+    why: verse 1, answer
+  - time: 33.39094
+    robots: 0
+    expression: thoughtful1
+    why: break 1
+  - time: 41.73877
+    robots: 1
+    expression: serenity1
+    why: break 1, answer
+  - time: 50.08694
+    robots: 1
+    expression: proud1
+    why: verse 2
+  - time: 58.43477
+    robots: 0
+    expression: attentive2
+    why: verse 2, answer
+  - time: 66.78294
+    robots: 0
+    expression: yes1
+    why: verse 3
+  - time: 75.13077
+    robots: 1
+    expression: inquiring1
+    why: verse 3, answer
+  - time: 83.47794
+    robots: 1
+    expression: proud1
+    why: verse 4
+  - time: 91.82577
+    robots: 0
+    expression: attentive2
+    why: verse 4, answer
+  - time: 100.17394
+    robots: 0
+    expression: thoughtful1
+    why: break 2
+  - time: 108.52177
+    robots: 1
+    expression: serenity1
+    why: break 2, answer
+  - time: 116.86994
+    robots: 2
+    expression: electric1
+    why: chorus 1
+  - time: 125.217766
+    robots: 0
+    expression: proud2
+    why: chorus 1, answer
+  - time: 133.56496
+    robots: 0
+    expression: yes1
+    why: verse 5
+  - time: 141.91278
+    robots: 1
+    expression: inquiring1
+    why: verse 5, answer
+  - time: 150.26096
+    robots: 1
+    expression: proud1
+    why: verse 6
+  - time: 158.60878
+    robots: 0
+    expression: attentive2
+    why: verse 6, answer
+  - time: 166.95695
+    robots: 0
+    expression: thoughtful1
+    why: break 3
+  - time: 175.30478
+    robots: 1
+    expression: serenity1
+    why: break 3, answer
+  - time: 183.65195
+    robots: 2
+    expression: enthusiastic2
+    why: chorus 2
+  - time: 191.99977
+    robots: 0
+    expression: laughing2
+    why: chorus 2, answer
+  - time: 200.34795
+    robots: 2
+    expression: electric1
+    why: chorus 3
+  - time: 208.69577
+    robots: 0
+    expression: proud2
+    why: chorus 3, answer
+  - time: 217.04395
+    robots: 2
+    expression: enthusiastic2
+    why: chorus 4
+  - time: 225.39177
+    robots: 0
+    expression: laughing2
+    why: chorus 4, answer

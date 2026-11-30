@@ -155,7 +155,7 @@ namespace Reachoreo
             UiKit.Spacer(nav);
             navContinue = UiKit.Button(nav, "Continue", () => { var s = screens[current]; s.onContinue?.Invoke(); }, UiKit.Style.Primary, 260);
 
-            BuildMain(); BuildSongs(); BuildConfig(); BuildPre(); BuildHowTo(); BuildSettings(); BuildSummary(); BuildPlaces(); BuildCalibration();
+            BuildMain(); BuildExpressions(); BuildSongs(); BuildConfig(); BuildPre(); BuildHowTo(); BuildSettings(); BuildSummary(); BuildPlaces(); BuildCalibration();
             BuildExitConfirm();
         }
 
@@ -187,12 +187,84 @@ namespace Reachoreo
 
             var buttons = UiKit.VStack(row, "Buttons", 14, 10, TextAnchor.MiddleCenter); UiKit.Size(buttons, flexW: 1, flexH: 1);
             UiKit.Button(buttons, "Start dancing", () => { if (GameSession.Calibrated) Go("songs"); else { history.Push("main"); StartCalibration("songs"); } }, UiKit.Style.Primary, -1, 72, 28);
-            UiKit.Button(buttons, "Free dance", StartFreeDance, UiKit.Style.Secondary, -1, 58, 24);
-            UiKit.Button(buttons, "Follow me: lead the Reachys", StartFollowMe, UiKit.Style.Secondary, -1, 58, 22);
-            UiKit.Button(buttons, "Places", () => Go("places"), UiKit.Style.Secondary, -1, 58, 24);
-            UiKit.Button(buttons, "How to play", () => Go("howto"), UiKit.Style.Secondary, -1, 58, 24);
+            // The levels with their own coach and Reachy cues (Reachoreo > Levels): the song list, on their filter.
+            UiKit.Button(buttons, "New levels", () => { filter = "New levels"; songPage = 0; if (GameSession.Calibrated) Go("songs"); else { history.Push("main"); StartCalibration("songs"); } }, UiKit.Style.Secondary, -1, 58, 24);
+            var moves = UiKit.HStack(buttons, "Free dance and follow me", 14, 0, TextAnchor.MiddleCenter); UiKit.Size(moves, h: 58, flexW: 1);
+            UiKit.Button(moves, "Free dance", StartFreeDance, UiKit.Style.Secondary, -1, 58, 22);
+            UiKit.Button(moves, "Follow me", StartFollowMe, UiKit.Style.Secondary, -1, 58, 22);
+            UiKit.Button(buttons, "Reachy expressions", () => Go("expressions"), UiKit.Style.Secondary, -1, 58, 24);
+            var two = UiKit.HStack(buttons, "Places and how to", 14, 0, TextAnchor.MiddleCenter); UiKit.Size(two, h: 58, flexW: 1);
+            UiKit.Button(two, "Places", () => Go("places"), UiKit.Style.Secondary, -1, 58, 22);
+            UiKit.Button(two, "How to play", () => Go("howto"), UiKit.Style.Secondary, -1, 58, 22);
             UiKit.Button(buttons, "Settings", () => Go("settings"), UiKit.Style.Secondary, -1, 58, 24);
-            UiKit.Button(buttons, "Exit", () => exitConfirm.gameObject.SetActive(true), UiKit.Style.Quiet, -1, 60, 24);
+            var last = UiKit.HStack(buttons, "Line up and exit", 14, 0, TextAnchor.MiddleCenter); UiKit.Size(last, h: 60, flexW: 1);
+            UiKit.Button(last, "Line me up", () => { var a = director.GetComponent<PlayerAnchor>(); if (a != null) a.Realign(); }, UiKit.Style.Quiet, -1, 60, 22);
+            UiKit.Button(last, "Exit", () => exitConfirm.gameObject.SetActive(true), UiKit.Style.Quiet, -1, 60, 24);
+        }
+
+        // ---------- Reachy expressions (Pollen emotions library) ----------
+        string exprMood = "Happy";
+        int exprTarget = 2;   // 0 A, 1 B, 2 Both
+        RectTransform exprGrid;
+        string exprMoodBuilt;
+        int exprCount;
+
+        void BuildExpressions()
+        {
+            var s = NewScreen("expressions", "Reachy expressions");
+            var row = UiKit.HStack(s.root, "Expressions", 18); UiKit.Stretch(row);
+            row.GetComponent<HorizontalLayoutGroup>().childAlignment = TextAnchor.UpperLeft;
+
+            var moods = UiKit.VStack(row, "Moods", 8); UiKit.Size(moods, 190, flexW: 0, flexH: 1);
+            var moodButtons = new List<(Button, string)>();
+            foreach (var m in new[] { "Happy", "Calm", "Sad", "Surprised", "Grumpy", "Dance", "Sleep" })
+            {
+                var mood = m;
+                moodButtons.Add((UiKit.Button(moods, m, () => { exprMood = mood; Refresh(); }, UiKit.Style.Secondary, -1, 50, 21), m));
+            }
+            s.refresh.Add(() => { foreach (var (b, m) in moodButtons) UiKit.SetSelected(b, m == exprMood); });
+
+            var middle = UiKit.Box(row, "Grid Area"); UiKit.Size(middle, flexW: 1, flexH: 1);
+            exprGrid = UiKit.Box(middle, "Grid"); UiKit.Stretch(exprGrid);
+            var grid = exprGrid.gameObject.AddComponent<GridLayoutGroup>();
+            grid.cellSize = new Vector2(172, 46); grid.spacing = new Vector2(10, 9);
+
+            var info = UiKit.Panel(row, "Info", UiKit.CardDim, 18, 8); UiKit.Size(info, 300, flexW: 0, flexH: 1);
+            var title = UiKit.Text(info, "Pick an expression", 26, UiKit.Ink, true); UiKit.Size(title, h: 40);
+            var facts = UiKit.Text(info, "", 18, UiKit.Mute); UiKit.Size(facts, h: 28);
+            var desc = UiKit.Text(info, "Each one is a recorded move with its own sound, from Pollen Robotics' emotions library. A real Reachy that's connected plays it too.", 18, UiKit.Ink); UiKit.Size(desc, h: 150);
+            UiKit.Spacer(info, true);
+            Choice(s, info, "On", new[] { "A", "B", "Both" }, () => exprTarget, v => exprTarget = v, 44);
+            UiKit.Button(info, "Stop", () => director.GetComponent<ExpressionPlayer>()?.StopAll(), UiKit.Style.Quiet, -1, 50, 20);
+            s.refresh.Add(() =>
+            {
+                var e = ExpressionPlayer.Last;
+                if (e == null) return;
+                title.text = e.title; facts.text = $"{e.mood} · {e.duration:0.0} s" + (e.sound ? " · with sound" : "");
+                desc.text = e.description;
+            });
+            s.refresh.Add(RefreshExpressionGrid);
+            ExpressionPlayer.Started += OnExpressionStarted;
+        }
+
+        void OnExpressionStarted(ExpressionInfo _) { if (this != null && current == "expressions") Refresh(); }
+        void OnDestroy() { ExpressionPlayer.Started -= OnExpressionStarted; }
+
+        void RefreshExpressionGrid()
+        {
+            if (exprGrid == null || !ExpressionLibrary.Loaded) return;
+            if (exprMoodBuilt == exprMood && exprCount == ExpressionLibrary.All.Count) return;
+            exprMoodBuilt = exprMood; exprCount = ExpressionLibrary.All.Count;
+            for (int i = exprGrid.childCount - 1; i >= 0; i--) Destroy(exprGrid.GetChild(i).gameObject);
+            foreach (var e in ExpressionLibrary.InMood(exprMood))
+            {
+                var name = e.name;
+                UiKit.Button(exprGrid, e.title, () =>
+                {
+                    var p = director.GetComponent<ExpressionPlayer>();
+                    if (p != null) p.Play(name, (ExpressionPlayer.Target)exprTarget);
+                }, UiKit.Style.Secondary, -1, 46, 17);
+            }
         }
 
         // ---------- 02 Song selection ----------
@@ -204,24 +276,32 @@ namespace Reachoreo
             var row = UiKit.HStack(s.root, "Songs", 18); UiKit.Stretch(row);
             row.GetComponent<HorizontalLayoutGroup>().childAlignment = TextAnchor.UpperLeft;
 
-            var filters = UiKit.VStack(row, "Filters", 8); UiKit.Size(filters, 210, flexW: 0, flexH: 1);
+            var filters = UiKit.VStack(row, "Filters", 5); UiKit.Size(filters, 210, flexW: 0, flexH: 1);
             var filterButtons = new List<(Button, string)>();
             var labels = new List<string> { "All songs", "My songs" };
             foreach (var (label, _) in DanceLibrary.Groups) labels.Add(label);
+            labels.Add("New levels");
             labels.Add("Favorites");
             foreach (var f in labels)
             {
                 var name = f;
-                var b = UiKit.Button(filters, f, () => { filter = name; Refresh(); }, UiKit.Style.Secondary, -1, 46, 20);
+                var b = UiKit.Button(filters, f, () => { filter = name; songPage = 0; Refresh(); }, UiKit.Style.Secondary, -1, 36, 17);
                 filterButtons.Add((b, f));
             }
             s.refresh.Add(() => { foreach (var (b, f) in filterButtons) UiKit.SetSelected(b, f == filter); });
 
-            var middle = UiKit.Box(row, "Grid Area"); UiKit.Size(middle, flexW: 1, flexH: 1);
+            // Songs a page at a time (4 cards): a VR pointer pages more surely than it scrolls.
+            var middleCol = UiKit.VStack(row, "Grid Column", 8); UiKit.Size(middleCol, flexW: 1, flexH: 1);
+            var middle = UiKit.Box(middleCol, "Grid Area"); UiKit.Size(middle, flexW: 1, flexH: 1);
             songGrid = UiKit.Box(middle, "Grid"); UiKit.Stretch(songGrid);
             var grid = songGrid.gameObject.AddComponent<GridLayoutGroup>();
-            grid.cellSize = new Vector2(250, 270); grid.spacing = new Vector2(14, 14);
+            grid.cellSize = new Vector2(250, 214); grid.spacing = new Vector2(14, 10);
             songEmpty = UiKit.Text(middle, "", 22, UiKit.Mute, false, TextAlignmentOptions.Center); UiKit.Stretch((RectTransform)songEmpty.transform, 30);
+            var pager = UiKit.HStack(middleCol, "Pages", 10, 0, TextAnchor.MiddleCenter); UiKit.Size(pager, h: 40, flexW: 1);
+            var prev = UiKit.Button(pager, "< Previous", () => { songPage = Mathf.Max(0, songPage - 1); Refresh(); }, UiKit.Style.Secondary, 150, 38, 17);
+            songPageText = UiKit.Text(pager, "", 17, UiKit.Mute, false, TextAlignmentOptions.Center); UiKit.Size(songPageText, flexW: 1, h: 38);
+            var next = UiKit.Button(pager, "Next >", () => { songPage++; Refresh(); }, UiKit.Style.Secondary, 150, 38, 17);
+            s.refresh.Add(() => { prev.interactable = songPage > 0; next.interactable = songPage < songPages - 1; pager.gameObject.SetActive(songPages > 1); });
             foreach (var d in DanceLibrary.All) songCards.Add((SongCard(songGrid, d), d));
             s.refresh.Add(RefreshSongGrid);
 
@@ -263,21 +343,40 @@ namespace Reachoreo
             return card;
         }
 
+        int songPage, songPages = 1;
+        const int SongsPerPage = 4;
+        TextMeshProUGUI songPageText;
+
         void RefreshSongGrid()
         {
-            int shown = 0;
+            int shown = 0, index = 0, total = 0;
+            foreach (var (_, d) in songCards) if (SongMatches(d)) total++;
+            songPages = Mathf.Max(1, Mathf.CeilToInt(total / (float)SongsPerPage));
+            songPage = Mathf.Clamp(songPage, 0, songPages - 1);
+            if (songPageText != null) songPageText.text = $"Page {songPage + 1} of {songPages}  ·  {total} songs";
             foreach (var (card, d) in songCards)
             {
-                bool match = filter == "All songs" || (filter == "My songs" && d.personal) || (filter == "Favorites" && GameSession.IsFavorite(d)) ||
-                             d.StyleGroup == filter;
-                card.gameObject.SetActive(match);
+                bool match = SongMatches(d);
+                bool onPage = match && index / SongsPerPage == songPage;
+                if (match) index++;
+                card.gameObject.SetActive(onPage);
                 UiKit.SetSelected(card, d == GameSession.Song, new Color(0.34f, 0.22f, 0.19f, 1f));
-                if (match) shown++;
+                if (onPage) shown++;
             }
             songEmpty.text = shown > 0 ? "" : filter == "Favorites"
                 ? "No favorites yet. Select a song and press \"Save to favorites\"."
                 : filter == "My songs" ? "No songs of your own yet.\nMake a dance from your song in the Reachoreo app and send it to the headset: it will appear here and stay private."
                 : "No " + filter.ToLowerInvariant() + " dances yet.\nMore songs are coming to the library.";
+        }
+
+        bool SongMatches(DanceInfo d)
+        {
+            {
+                bool match = filter == "All songs" || (filter == "My songs" && d.personal) || (filter == "Favorites" && GameSession.IsFavorite(d)) ||
+                             (filter == "New levels" && d.data != null && d.data.tags != null && System.Array.IndexOf(d.data.tags, "new level") >= 0) ||
+                             d.StyleGroup == filter;
+                return match;
+            }
         }
 
         // ---------- 03 Dance configuration ----------
@@ -464,19 +563,31 @@ namespace Reachoreo
             Heading(c2, "Real Reachy Minis");
             Toggle(s, c2, "Send moves", () => ReachyLink.Enabled, v => ReachyLink.Enabled = v);
             Choice(s, c2, "Follow me", new[] { "A", "B", "Both" }, () => GameSession.Leader, v => { GameSession.Leader = v; GameSession.Save(); }, 120);
-            var robotStatus = UiKit.Text(c2, "", 16, UiKit.Ink); UiKit.Size(robotStatus, h: 92);
+            var robotStatus = UiKit.Text(c2, "", 15, UiKit.Ink); UiKit.Size(robotStatus, h: 78);
+            robotStatus.enableAutoSizing = true; robotStatus.fontSizeMin = 11; robotStatus.fontSizeMax = 15;
             s.refresh.Add(() =>
             {
                 var l = director.link;
+                string Line(ReachyLink.Robot r) => r.name + ": " + (r.connected ? (string.IsNullOrEmpty(r.health) ? "connected" : r.health) : r.status);
                 robotStatus.text = l == null ? "" : !ReachyLink.Enabled ? "Off. Turn on to make your real Reachys move with the game." :
-                    $"Reachy A: {l.a.status}\nReachy B: {l.b.status}\nPlug the headset into the Mac and run Tools/reachy_link.sh.";
+                    $"{Line(l.a)}\n{Line(l.b)}\nPlug the headset into the Mac and run Tools/reachy_link.sh.";
             });
+            // Each robot: wake up, rest, or restart its software (after a power cut it looks for its motors again).
+            foreach (var side in new[] { 0, 1 })
+            {
+                int k = side;
+                var row2 = UiKit.Row(c2, k == 0 ? "Reachy A" : "Reachy B", 84);
+                ReachyLink.Robot R() => k == 0 ? director.link.a : director.link.b;
+                UiKit.Button(row2, "Wake up", () => { if (director.link != null) director.link.Wake(R()); }, UiKit.Style.Secondary, -1, 42, 16);
+                UiKit.Button(row2, "Sleep", () => { if (director.link != null) director.link.Sleep(R()); }, UiKit.Style.Secondary, -1, 42, 16);
+                UiKit.Button(row2, "Restart", () => { if (director.link != null) director.link.Restart(R()); }, UiKit.Style.Quiet, -1, 42, 16);
+            }
             s.live = true;
             Heading(c2, "About");
             UiKit.Size(UiKit.Text(c2,
                 "Reachoreo VR, early build.\n\n" +
                 "Reachy Mini 3D model and rig by Clement Plays, published by Pollen Robotics (Apache-2.0).\n\n" +
-                "Coach, avatar and rooms: made for Reachoreo.\n" + MusicCredits(), 14, UiKit.Ink), h: 150);
+                "Coach, avatar and rooms: made for Reachoreo.\n" + MusicCredits(), 13, UiKit.Ink), h: 96);
         }
 
         // ---------- Calibration (required before dancing) ----------
@@ -570,11 +681,23 @@ namespace Reachoreo
             }
             else
             {
-                bool level = Mathf.Abs(ual.y) < 0.35f && Mathf.Abs(uar.y) < 0.35f;
-                bool straight = Vector3.Dot(ual, fal) > 0.85f && Vector3.Dot(uar, far) > 0.85f;
-                bool apart = Vector3.Dot(ual, uar) < -0.6f;
-                ok = level && straight && apart;
-                calStatus.text = ok ? "Hold it..." : !apart || !level ? "Arms straight out to the sides, at shoulder height" : "Straighten your elbows";
+                // Two ways to pass, so it works with hands and with controllers (with controllers in your hands the
+                // headset only estimates your elbows, so "straight elbows" alone can fail on a perfectly good T):
+                //  1. arm segments: upper arms level and opposite, elbows fairly straight;
+                //  2. hands: both near shoulder height and far apart (at least 80 % of your height, or 1.1 m).
+                bool level = Mathf.Abs(ual.y) < 0.45f && Mathf.Abs(uar.y) < 0.45f;
+                bool straight = Vector3.Dot(ual, fal) > 0.7f && Vector3.Dot(uar, far) > 0.7f;
+                bool apart = Vector3.Dot(ual, uar) < -0.5f;
+                float shoulderY = (sl.position.y + sr.position.y) * 0.5f;
+                Vector3 across = wr.position - wl.position; across.y = 0f;
+                bool handsLevel = Mathf.Abs(wl.position.y - shoulderY) < 0.25f && Mathf.Abs(wr.position.y - shoulderY) < 0.25f;
+                bool handsWide = across.magnitude > (calHeight > 1f ? 0.8f * calHeight : 1.1f);
+                ok = (level && straight && apart) || (handsLevel && handsWide);
+                calStatus.text = ok ? "Hold it..."
+                               : !handsLevel && !level ? "Lift both arms to shoulder height"
+                               : !handsWide && !apart ? "Stretch your arms out wide, to the sides"
+                               : "Straighten your arms";
+                if (Time.frameCount % 90 == 0) Debug.Log($"Reachoreo: T-pose check: arms level {level} straight {straight} apart {apart}; hands level {handsLevel} wide {handsWide} ({across.magnitude:0.00} m)");
                 if (ok) calSpan = ((pl != null ? pl.position : wl.position) - (pr != null ? pr.position : wr.position)).magnitude + (pl != null ? 0.12f : 0.2f);
             }
             calDot.color = ok ? UiKit.Good : UiKit.Warn;
@@ -679,6 +802,7 @@ namespace Reachoreo
             var col = UiKit.VStack(hud.transform, "Layout", 8, 18); UiKit.Stretch(col);
             var top = UiKit.HStack(col, "Top", 10); UiKit.Size(top, h: 30);
             hudPhrase = UiKit.Text(top, "", 19, UiKit.Mute, false, TextAlignmentOptions.MidlineLeft); UiKit.Size(hudPhrase, flexW: 1, h: 30);
+            hudPhrase.enableAutoSizing = true; hudPhrase.fontSizeMin = 13; hudPhrase.fontSizeMax = 19;
             hudTime = UiKit.Text(top, "", 19, UiKit.Mute, false, TextAlignmentOptions.MidlineRight); UiKit.Size(hudTime, 160, 30);
             var track = UiKit.Box(col, "Progress"); UiKit.Size(track, h: 10); UiKit.Fill(track, UiKit.CardDim);
             hudFill = UiKit.Box(track, "Fill"); hudFill.anchorMin = Vector2.zero; hudFill.anchorMax = new Vector2(0, 1); hudFill.offsetMin = hudFill.offsetMax = Vector2.zero;
@@ -749,8 +873,11 @@ namespace Reachoreo
 
             if (free)
             {
-                hudPhrase.text = director.Following ? "Follow me: the Reachys copy your head and hands" + (ReachyLink.Enabled ? " (real robots too)" : "")
-                               : "Free dance: " + (director.song != null ? director.song.title : "") + " · move however you like";
+                bool justActed = Time.unscaledTime - RobotExpressions.LastActionTime < 3f;
+                string buttons = "A happy · B surprised · X calm · Y dance · right stick in: Reachy's eyes";
+                hudPhrase.text = justActed ? RobotExpressions.LastAction
+                               : director.Following ? (Time.unscaledTime % 12f < 4f ? "Follow me: the Reachys copy you" + (ReachyLink.Enabled ? " (real robots too)" : "") : buttons)
+                               : (Time.unscaledTime % 12f < 4f ? "Free dance: " + (director.song != null ? director.song.title : "") + " · move however you like" : buttons);
                 hudTime.text = Clock(director.Elapsed);
                 hudFill.anchorMax = new Vector2(0, 1);
                 hudBig.text = paused ? "Paused" : "";

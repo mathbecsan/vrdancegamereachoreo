@@ -1,0 +1,42 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 12081ca435e07481685033e0f5d0a6c0, type: 3}
+  m_Name: HipHop
+  m_EditorClassIdentifier: Assembly-CSharp-Editor::Reachoreo.Levels.EditorTools.LevelSpec
+  danceId: vicious-hip-hop
+  title: Vicious
+  artist: Kevin MacLeod
+  style: hip-hop
+  difficulty: 2
+  localFolder: HipHop
+  songSource: 
+  shipWithGame: 1
+  licenseName: CC BY 4.0
+  licenseUrl: https://creativecommons.org/licenses/by/4.0/
+  licenseCredit: '"Vicious" Kevin MacLeod (incompetech.com). Licensed under Creative
+    Commons: By Attribution 4.0 License'
+  character: {fileID: 919132149155446097, guid: c6fbff5a68379430d86721ce1f7bdc80, type: 3}
+  tintCoach: 1
+  coachColor: {r: 0.14, g: 0.56, b: 0.62, a: 1}
+  coachJointColor: {r: 0.1, g: 0.1, b: 0.12, a: 1}
+  moveSet: 2
+  baseGroove: {fileID: -203655887218126122, guid: 51057273d401f439985dce4c832a9698, type: 3}
+  baseGrooveBeats: 2
+  baseGrooveWeight: 1
+  mixamoClips:
+  - {fileID: -203655887218126122, guid: 51057273d401f439985dce4c832a9698, type: 3}
+  - {fileID: -203655887218126122, guid: 73e1bf5f0fa36433fbf1e6e0a6876572, type: 3}
+  - {fileID: -203655887218126122, guid: 99d8e0c7fcd264a78998a056d2a20fd6, type: 3}
+  - {fileID: -203655887218126122, guid: 893076e8df2284d1fa2363b4896124b9, type: 3}
+  - {fileID: -203655887218126122, guid: dbdca8be13a594b99a207a330c8c1d68, type: 3}
+  barsPerMove: 8
+  cueStyle: 2

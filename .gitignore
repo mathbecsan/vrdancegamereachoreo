@@ -43,3 +43,15 @@ crashlytics-build.properties
 
 # Personal dances (your own songs) never go in the project: they live on the headset only.
 /Assets/StreamingAssets/Dances/**/song.*
+
+# One Way or Another (Mixamo) level: Mixamo's raw files can't be shared (Adobe terms), and the song is personal.
+/Assets/Reachoreo/Levels/Mixamo/
+/Assets/Reachoreo/Levels/Mixamo.meta
+# Moves made by Reachoreo's move maker on a Mixamo base groove: rebuilt by Reachoreo > Levels.
+/Assets/Reachoreo/Levels/*/Moves.generated/
+/Assets/Reachoreo/Levels/*/Moves.generated.meta
+/Levels.local/
+
+# Screenshots from testing, Python caches
+/Captures/
+__pycache__/

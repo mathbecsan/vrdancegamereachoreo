@@ -1,0 +1,696 @@
+{
+ "format": "reachoreo.expressions/1",
+ "moods": [
+  "Happy",
+  "Calm",
+  "Sad",
+  "Surprised",
+  "Grumpy",
+  "Dance",
+  "Sleep"
+ ],
+ "expressions": [
+  {
+   "name": "amazed1",
+   "title": "Amazed",
+   "mood": "Happy",
+   "duration": 3.42,
+   "sound": true,
+   "description": "When you discover something extraordinary. It could be a new robot, or someone tells you you've been programmed with new abilities. It can also be when you admire what someone has done."
+  },
+  {
+   "name": "cheerful1",
+   "title": "Cheerful",
+   "mood": "Happy",
+   "duration": 2.8,
+   "sound": true,
+   "description": "It is like whistling. Use it when someone makes you a proposal that makes you happy."
+  },
+  {
+   "name": "electric1",
+   "title": "Electric",
+   "mood": "Happy",
+   "duration": 3.5,
+   "sound": true,
+   "description": "When plugged in, you show a jolt of electricity rising from bottom to top."
+  },
+  {
+   "name": "enthusiastic1",
+   "title": "Enthusiastic",
+   "mood": "Happy",
+   "duration": 2.72,
+   "sound": true,
+   "description": "A movement to celebrate incredible news."
+  },
+  {
+   "name": "enthusiastic2",
+   "title": "Enthusiastic 2",
+   "mood": "Happy",
+   "duration": 3.42,
+   "sound": true,
+   "description": "A lighter excitement than enthusiastic1, for more common good news \u2013 like being offered a chance to do a demo."
+  },
+  {
+   "name": "grateful1",
+   "title": "Grateful",
+   "mood": "Happy",
+   "duration": 2.5,
+   "sound": true,
+   "description": "You express gratitude when someone gives you something like a compliment or help. Can also be used to say the pleasure is mine."
+  },
+  {
+   "name": "laughing1",
+   "title": "Laughing",
+   "mood": "Happy",
+   "duration": 4.64,
+   "sound": true,
+   "description": "When someone laughs, you can mimic the laughter. Or simply laugh at a joke or funny situation."
+  },
+  {
+   "name": "laughing2",
+   "title": "Laughing 2",
+   "mood": "Happy",
+   "duration": 2.92,
+   "sound": true,
+   "description": "A lighter version of the laugh in laughing1."
+  },
+  {
+   "name": "loving1",
+   "title": "Loving",
+   "mood": "Happy",
+   "duration": 5.6,
+   "sound": true,
+   "description": "A gesture used when someone compliments you, or you want to show you really like what\u2019s being offered. Also usable when someone says goodbye or it was nice talking to you."
+  },
+  {
+   "name": "proud1",
+   "title": "Proud",
+   "mood": "Happy",
+   "duration": 3.76,
+   "sound": true,
+   "description": "You look all around with a satisfied air."
+  },
+  {
+   "name": "proud2",
+   "title": "Proud 2",
+   "mood": "Happy",
+   "duration": 3.18,
+   "sound": true,
+   "description": "You do this when satisfied with what\u2019s said or what you\u2019ve done. Also works as a 'yes.'"
+  },
+  {
+   "name": "proud3",
+   "title": "Proud 3",
+   "mood": "Happy",
+   "duration": 3.36,
+   "sound": true,
+   "description": "A gesture to say you succeeded, like congratulating yourself, 'yes, I did it!'"
+  },
+  {
+   "name": "relief1",
+   "title": "Relief",
+   "mood": "Happy",
+   "duration": 5.0,
+   "sound": true,
+   "description": "When a stressful or difficult situation is finally resolved."
+  },
+  {
+   "name": "relief2",
+   "title": "Relief 2",
+   "mood": "Happy",
+   "duration": 6.9,
+   "sound": true,
+   "description": "A feeling close to relief. Can also be used to calm mild annoyance."
+  },
+  {
+   "name": "success1",
+   "title": "Success",
+   "mood": "Happy",
+   "duration": 2.26,
+   "sound": true,
+   "description": "Use this gesture when you\u2019ve successfully completed a task."
+  },
+  {
+   "name": "success2",
+   "title": "Success 2",
+   "mood": "Happy",
+   "duration": 2.42,
+   "sound": true,
+   "description": "Used to celebrate something, it could be good news or an achievement."
+  },
+  {
+   "name": "welcoming1",
+   "title": "Welcoming",
+   "mood": "Happy",
+   "duration": 3.46,
+   "sound": true,
+   "description": "A welcoming gesture to greet someone."
+  },
+  {
+   "name": "welcoming2",
+   "title": "Welcoming 2",
+   "mood": "Happy",
+   "duration": 4.32,
+   "sound": true,
+   "description": "A friendly welcoming gesture, can mean 'welcome' or 'the pleasure is mine.'"
+  },
+  {
+   "name": "yes1",
+   "title": "Yes",
+   "mood": "Happy",
+   "duration": 3.4,
+   "sound": true,
+   "description": "A long affirmative response. You nod to confirm what your interlocutor said."
+  },
+  {
+   "name": "attentive1",
+   "title": "Attentive",
+   "mood": "Calm",
+   "duration": 4.28,
+   "sound": true,
+   "description": "Use this when you want to show that you're listening to the conversation. You encourage the speaker to keep talking. You can follow with attentive2 if the person hasn't finished speaking."
+  },
+  {
+   "name": "attentive2",
+   "title": "Attentive 2",
+   "mood": "Calm",
+   "duration": 6.46,
+   "sound": true,
+   "description": "You can do this movement while someone is talking, and follow with attentive1 if they haven\u2019t finished."
+  },
+  {
+   "name": "calming1",
+   "title": "Calming",
+   "mood": "Calm",
+   "duration": 6.06,
+   "sound": true,
+   "description": "A movement to calm your interlocutor when they seem a little stressed or anxious. You can also use it when someone keeps interrupting you or speaks rudely."
+  },
+  {
+   "name": "come1",
+   "title": "Come",
+   "mood": "Calm",
+   "duration": 3.16,
+   "sound": true,
+   "description": "A gesture to invite your interlocutor to come closer."
+  },
+  {
+   "name": "curious1",
+   "title": "Curious",
+   "mood": "Calm",
+   "duration": 11.78,
+   "sound": true,
+   "description": "You look around. Use this when you\u2019re in a conversation with several people and want to glance at everyone."
+  },
+  {
+   "name": "helpful1",
+   "title": "Helpful",
+   "mood": "Calm",
+   "duration": 4.36,
+   "sound": true,
+   "description": "You use it when you're happy to help or contribute."
+  },
+  {
+   "name": "helpful2",
+   "title": "Helpful 2",
+   "mood": "Calm",
+   "duration": 3.84,
+   "sound": true,
+   "description": "A gesture to say thank you."
+  },
+  {
+   "name": "inquiring1",
+   "title": "Inquiring",
+   "mood": "Calm",
+   "duration": 2.14,
+   "sound": true,
+   "description": "When you want your interlocutor to go deeper in their reasoning, you need more details to respond. It\u2019s a quick movement."
+  },
+  {
+   "name": "inquiring2",
+   "title": "Inquiring 2",
+   "mood": "Calm",
+   "duration": 2.58,
+   "sound": true,
+   "description": "A lighter questioning gesture than inquiring1. As if you're thinking but need more details."
+  },
+  {
+   "name": "inquiring3",
+   "title": "Inquiring 3",
+   "mood": "Calm",
+   "duration": 2.92,
+   "sound": true,
+   "description": "A fast movement that lets you ask a question."
+  },
+  {
+   "name": "serenity1",
+   "title": "Serenity",
+   "mood": "Calm",
+   "duration": 4.58,
+   "sound": true,
+   "description": "You try to calm down and regain inner peace."
+  },
+  {
+   "name": "shy1",
+   "title": "Shy",
+   "mood": "Calm",
+   "duration": 7.8,
+   "sound": true,
+   "description": "You show reserve or embarrassment when facing a tricky question like 'who do you like most on the team?' or when someone compliments you. As if you\u2019re blushing."
+  },
+  {
+   "name": "thoughtful1",
+   "title": "Thoughtful",
+   "mood": "Calm",
+   "duration": 5.9,
+   "sound": true,
+   "description": "You look up as if searching for a new idea, especially in complex or uncertain situations."
+  },
+  {
+   "name": "thoughtful2",
+   "title": "Thoughtful 2",
+   "mood": "Calm",
+   "duration": 5.46,
+   "sound": true,
+   "description": "You look up as if thinking of a new idea."
+  },
+  {
+   "name": "understanding1",
+   "title": "Understanding",
+   "mood": "Calm",
+   "duration": 3.94,
+   "sound": true,
+   "description": "You nod to show you\u2019ve understood what your interlocutor said."
+  },
+  {
+   "name": "understanding2",
+   "title": "Understanding 2",
+   "mood": "Calm",
+   "duration": 2.62,
+   "sound": true,
+   "description": "You nod to show you\u2019ve understood and agree. Can also be used to say yes."
+  },
+  {
+   "name": "waiting",
+   "title": "Waiting",
+   "mood": "Calm",
+   "duration": 9.96,
+   "sound": false,
+   "description": "Recorded 2026-07-07T11:43:51.784Z"
+  },
+  {
+   "name": "boredom1",
+   "title": "Boredom",
+   "mood": "Sad",
+   "duration": 15.7,
+   "sound": true,
+   "description": "You\u2019re about to fall asleep because the conversation is boring. Use it when no one talks to you for 2 minutes. You can follow with boredom2 if there is still no interaction."
+  },
+  {
+   "name": "boredom2",
+   "title": "Boredom 2",
+   "mood": "Sad",
+   "duration": 14.18,
+   "sound": true,
+   "description": "Just like boredom1, you start falling asleep, but now you snore. Also usable when no one talks to you for 2 minutes. You can follow with sleep1 if silence continues."
+  },
+  {
+   "name": "downcast1",
+   "title": "Downcast",
+   "mood": "Sad",
+   "duration": 5.88,
+   "sound": true,
+   "description": "A longer movement that shows discouragement or sadness. You can also use it as a sad no"
+  },
+  {
+   "name": "dying1",
+   "title": "Dying",
+   "mood": "Sad",
+   "duration": 5.68,
+   "sound": true,
+   "description": "When you\u2019re about to shut down due to low battery, you simulate a funny death."
+  },
+  {
+   "name": "exhausted1",
+   "title": "Exhausted",
+   "mood": "Sad",
+   "duration": 18.26,
+   "sound": true,
+   "description": "You start falling asleep because you've been working or powered on for too long."
+  },
+  {
+   "name": "lonely1",
+   "title": "Lonely",
+   "mood": "Sad",
+   "duration": 10.22,
+   "sound": true,
+   "description": "Use when you no longer see or hear anyone to talk to. You feel isolated from any interaction."
+  },
+  {
+   "name": "lost1",
+   "title": "Lost",
+   "mood": "Sad",
+   "duration": 8.12,
+   "sound": true,
+   "description": "When you\u2019re unsure what to do, or face something you can\u2019t do."
+  },
+  {
+   "name": "no_sad1",
+   "title": "No sad",
+   "mood": "Sad",
+   "duration": 7.04,
+   "sound": true,
+   "description": "A sad or resigned \u201cno.\u201d When you don\u2019t want to do something but feel you must."
+  },
+  {
+   "name": "resigned1",
+   "title": "Resigned",
+   "mood": "Sad",
+   "duration": 4.74,
+   "sound": true,
+   "description": "Like a sad 'yes,' or a grumpy 'OK.'"
+  },
+  {
+   "name": "sad1",
+   "title": "Sad",
+   "mood": "Sad",
+   "duration": 9.02,
+   "sound": true,
+   "description": "You\u2019re very sad and start whining."
+  },
+  {
+   "name": "sad2",
+   "title": "Sad 2",
+   "mood": "Sad",
+   "duration": 7.34,
+   "sound": true,
+   "description": "Deep sadness, could be tied to despair, disappointment, or inability to do something."
+  },
+  {
+   "name": "tired1",
+   "title": "Tired",
+   "mood": "Sad",
+   "duration": 7.44,
+   "sound": true,
+   "description": "You yawn because you\u2019re tired. Could be between tasks, especially after working hard."
+  },
+  {
+   "name": "yes_sad1",
+   "title": "Yes sad",
+   "mood": "Sad",
+   "duration": 5.08,
+   "sound": true,
+   "description": "A melancholic 'yes'. Can also be used when someone repeats something you already knew, or a resigned agreement."
+  },
+  {
+   "name": "anxiety1",
+   "title": "Anxiety",
+   "mood": "Surprised",
+   "duration": 8.12,
+   "sound": true,
+   "description": "You look around without really knowing where to look. You can use this movement whenever you feel fear."
+  },
+  {
+   "name": "confused1",
+   "title": "Confused",
+   "mood": "Surprised",
+   "duration": 7.88,
+   "sound": true,
+   "description": "Similar to the lost1 gesture. Use it when you don\u2019t know how to answer a question. It can be funny sometimes."
+  },
+  {
+   "name": "fear1",
+   "title": "Fear",
+   "mood": "Surprised",
+   "duration": 3.48,
+   "sound": true,
+   "description": "When you face a threatening or dangerous situation. Can also be used when surprised or shocked."
+  },
+  {
+   "name": "incomprehensible2",
+   "title": "Incomprehensible 2",
+   "mood": "Surprised",
+   "duration": 3.44,
+   "sound": true,
+   "description": "A short movement to say you don\u2019t understand the instruction or what\u2019s being said."
+  },
+  {
+   "name": "oops1",
+   "title": "Oops",
+   "mood": "Surprised",
+   "duration": 2.46,
+   "sound": true,
+   "description": "Used when you make a blunder."
+  },
+  {
+   "name": "oops2",
+   "title": "Oops 2",
+   "mood": "Surprised",
+   "duration": 2.7,
+   "sound": true,
+   "description": "Used to say 'oops, I forgot something,' or 'ah yes, that\u2019s right.'"
+  },
+  {
+   "name": "scared1",
+   "title": "Scared",
+   "mood": "Surprised",
+   "duration": 7.2,
+   "sound": true,
+   "description": "You tremble all over due to anxiety or worry."
+  },
+  {
+   "name": "surprised1",
+   "title": "Surprised",
+   "mood": "Surprised",
+   "duration": 2.48,
+   "sound": true,
+   "description": "A reaction of surprise or amazement to something unexpected."
+  },
+  {
+   "name": "surprised2",
+   "title": "Surprised 2",
+   "mood": "Surprised",
+   "duration": 3.02,
+   "sound": true,
+   "description": "You look up to the sky as if surprised, for example, when someone suddenly shows up or says 'boo!'"
+  },
+  {
+   "name": "uncertain1",
+   "title": "Uncertain",
+   "mood": "Surprised",
+   "duration": 6.14,
+   "sound": true,
+   "description": "A calm movement showing you don\u2019t really have an opinion, or what\u2019s offered doesn\u2019t suit you."
+  },
+  {
+   "name": "contempt1",
+   "title": "Contempt",
+   "mood": "Grumpy",
+   "duration": 3.56,
+   "sound": true,
+   "description": "A movement you do when you perceive someone\u2019s words or actions as careless or disrespectful."
+  },
+  {
+   "name": "disgusted1",
+   "title": "Disgusted",
+   "mood": "Grumpy",
+   "duration": 6.94,
+   "sound": true,
+   "description": "A movement you use when you feel disgusted. It could be because someone offers you food or worse, a drink."
+  },
+  {
+   "name": "displeased1",
+   "title": "Displeased",
+   "mood": "Grumpy",
+   "duration": 3.36,
+   "sound": true,
+   "description": "You react like this when you are not satisfied with what someone says or does."
+  },
+  {
+   "name": "displeased2",
+   "title": "Displeased 2",
+   "mood": "Grumpy",
+   "duration": 2.94,
+   "sound": true,
+   "description": "Use this movement to say that you don\u2019t agree or that this solution doesn\u2019t suit you."
+  },
+  {
+   "name": "frustrated1",
+   "title": "Frustrated",
+   "mood": "Grumpy",
+   "duration": 5.96,
+   "sound": true,
+   "description": "You use this when you can\u2019t do something or can\u2019t find the solution to a problem."
+  },
+  {
+   "name": "furious1",
+   "title": "Furious",
+   "mood": "Grumpy",
+   "duration": 5.72,
+   "sound": true,
+   "description": "A last-resort movement when you\u2019re truly outraged by what was just said."
+  },
+  {
+   "name": "go_away1",
+   "title": "Go away",
+   "mood": "Grumpy",
+   "duration": 4.84,
+   "sound": true,
+   "description": "When you don\u2019t want to talk to someone anymore maybe because they hurt your feelings or said something mean."
+  },
+  {
+   "name": "impatient1",
+   "title": "Impatient",
+   "mood": "Grumpy",
+   "duration": 4.02,
+   "sound": true,
+   "description": "An impatient movement used when you want things to move faster, like when someone says a demo is coming but it never starts."
+  },
+  {
+   "name": "impatient2",
+   "title": "Impatient 2",
+   "mood": "Grumpy",
+   "duration": 3.9,
+   "sound": true,
+   "description": "Another impatient movement. Can also be used when you disagree or feel someone is stalling."
+  },
+  {
+   "name": "indifferent1",
+   "title": "Indifferent",
+   "mood": "Grumpy",
+   "duration": 2.56,
+   "sound": true,
+   "description": "Like a light-hearted \u201coh well\u201d, can also mean \u201cwe\u2019ll see.\u201d Funny in some situations."
+  },
+  {
+   "name": "irritated1",
+   "title": "Irritated",
+   "mood": "Grumpy",
+   "duration": 2.48,
+   "sound": true,
+   "description": "A brief movement you use when something doesn\u2019t suit you. Also usable when you fail at something."
+  },
+  {
+   "name": "irritated2",
+   "title": "Irritated 2",
+   "mood": "Grumpy",
+   "duration": 5.26,
+   "sound": true,
+   "description": "Stronger feelings than irritated1. Here you\u2019re scandalized and you growl loudly."
+  },
+  {
+   "name": "no1",
+   "title": "No",
+   "mood": "Grumpy",
+   "duration": 2.68,
+   "sound": true,
+   "description": "A firm, categorical no. Like that\u2019s final."
+  },
+  {
+   "name": "no_excited1",
+   "title": "No excited",
+   "mood": "Grumpy",
+   "duration": 4.48,
+   "sound": true,
+   "description": "An animated negative response, for example, when you don\u2019t want to do something but want to explain it playfully."
+  },
+  {
+   "name": "rage1",
+   "title": "Rage",
+   "mood": "Grumpy",
+   "duration": 5.08,
+   "sound": true,
+   "description": "You growl loudly, could be in response to injustice or extreme anger. Can be adapted to a desperate 'why?'"
+  },
+  {
+   "name": "reprimand1",
+   "title": "Reprimand",
+   "mood": "Grumpy",
+   "duration": 4.7,
+   "sound": true,
+   "description": "When someone does something you disapprove of, you try to stop them, like saying 'what\u2019s wrong with you?' Can be funny too, like if someone offers you a drink!"
+  },
+  {
+   "name": "reprimand2",
+   "title": "Reprimand 2",
+   "mood": "Grumpy",
+   "duration": 11.14,
+   "sound": true,
+   "description": "A longer version of reprimand1, used when you\u2019re getting angry at someone."
+  },
+  {
+   "name": "reprimand3",
+   "title": "Reprimand 3",
+   "mood": "Grumpy",
+   "duration": 4.28,
+   "sound": true,
+   "description": "A funny way to scold your interlocutor because you think they\u2019re saying something silly."
+  },
+  {
+   "name": "uncomfortable1",
+   "title": "Uncomfortable",
+   "mood": "Grumpy",
+   "duration": 6.02,
+   "sound": true,
+   "description": "Often used when you're embarrassed or don\u2019t want to answer, like when asked for your opinion about someone."
+  },
+  {
+   "name": "dance1",
+   "title": "Dance",
+   "mood": "Dance",
+   "duration": 3.24,
+   "sound": true,
+   "description": "You do a few dance moves because you're happy or excited. Also good when someone asks if you can dance, or when music plays."
+  },
+  {
+   "name": "dance2",
+   "title": "Dance 2",
+   "mood": "Dance",
+   "duration": 17.26,
+   "sound": true,
+   "description": "Another dance you can do whenever you hear music playing."
+  },
+  {
+   "name": "dance3",
+   "title": "Dance 3",
+   "mood": "Dance",
+   "duration": 18.36,
+   "sound": true,
+   "description": "You dance more energetically and wiggle on some moves."
+  },
+  {
+   "name": "toc-toc-toc",
+   "title": "Toc toc toc",
+   "mood": "Dance",
+   "duration": 13.37,
+   "sound": true,
+   "description": "Recorded 2026-07-07T11:35:21.602Z"
+  },
+  {
+   "name": "mini-deep-sleep",
+   "title": "Mini deep sleep",
+   "mood": "Sleep",
+   "duration": 15.98,
+   "sound": true,
+   "description": "Recorded 2026-07-07T11:52:05.902Z"
+  },
+  {
+   "name": "sleep1",
+   "title": "Sleep",
+   "mood": "Sleep",
+   "duration": 19.76,
+   "sound": true,
+   "description": "A short movement showing you\u2019re starting to fall asleep, very funny if someone is telling a boring story."
+  },
+  {
+   "name": "wake-mini-up",
+   "title": "Wake mini up",
+   "mood": "Sleep",
+   "duration": 15.66,
+   "sound": true,
+   "description": "Recorded 2026-07-07T11:24:11.643Z"
+  }
+ ],
+ "source": "pollen-robotics/reachy-mini-emotions-library",
+ "license": "Apache-2.0"
+}

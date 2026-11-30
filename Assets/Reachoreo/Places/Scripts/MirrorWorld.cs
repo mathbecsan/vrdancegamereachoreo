@@ -32,6 +32,8 @@ namespace Reachoreo
         public bool includeSelfAvatars = true;
 
         Transform world;   // its world matrix is the reflection across the mirror plane
+        /// <summary>The reflected space (built in Start): put a copy of something here, at its world pose, to see it in the mirror.</summary>
+        public Transform World => world;
         readonly List<Transform> src = new List<Transform>();
         readonly List<Transform> dst = new List<Transform>();
         readonly List<int> roots = new List<int>();

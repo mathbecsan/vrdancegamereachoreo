@@ -1,0 +1,27 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b1e3e4342b3a34ec3b4498aea8a1ddfc, type: 3}
+  m_Name: LevelRegistry
+  m_EditorClassIdentifier: Assembly-CSharp::Reachoreo.Levels.LevelRegistry
+  levels:
+  - choreo: {fileID: 11400000, guid: 37b7782a3b6bd422e9200c953983474b, type: 2}
+    mirrored: {fileID: 11400000, guid: 630cc04426c754e59882d64dd92c22ac, type: 2}
+  - choreo: {fileID: 11400000, guid: 62ba1d56f779e49f49ef71d4bbfcc009, type: 2}
+    mirrored: {fileID: 11400000, guid: 4e5d5ec71671d420db61a0d2f12d3b3e, type: 2}
+  - choreo: {fileID: 11400000, guid: 4e1e599cac1b244e5a1d883423293db2, type: 2}
+    mirrored: {fileID: 11400000, guid: 886e2b86e522f4645a0ca65bf32a156e, type: 2}
+  - choreo: {fileID: 11400000, guid: ac72087cb81dc44d3814b43c5067ed06, type: 2}
+    mirrored: {fileID: 11400000, guid: 6eb3f10fccd6c406ea2f97b6a8f6d33a, type: 2}
+  - choreo: {fileID: 11400000, guid: 14e1f4f0e522f49edb62b7798879a4fa, type: 2}
+    mirrored: {fileID: 11400000, guid: cc6ebf6d32cd7449cb91b5ef6f8a99b6, type: 2}
+  - choreo: {fileID: 11400000, guid: 4074b14ba1abd45c0831ba85e510ccec, type: 2}
+    mirrored: {fileID: 11400000, guid: b45f4fe3f01e04a11940ddeecff9a4d2, type: 2}

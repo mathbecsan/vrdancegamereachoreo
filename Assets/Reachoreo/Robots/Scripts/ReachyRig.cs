@@ -57,6 +57,11 @@ namespace Reachoreo
 
         public bool IsReady => ready;
 
+        /// <summary>The head bone (Core.001), and its world rotation at rest (looking straight ahead) for the robot's
+        /// current place in the room: head.rotation * Inverse(HeadRestRotation) is the head's turn, nod and tilt.</summary>
+        public Transform HeadBone => head;
+        public Quaternion HeadRestRotation => transform.rotation * headRest.rotation;
+
         public void Setup()
         {
             if (ready) return;

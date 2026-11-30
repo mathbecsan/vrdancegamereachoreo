@@ -1,0 +1,192 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 92d62369d8e5b4f828faefd1b31e64f7, type: 3}
+  m_Name: HipHop_Choreo
+  m_EditorClassIdentifier: Assembly-CSharp::Reachoreo.Levels.MixamoChoreo
+  danceId: vicious-hip-hop
+  title: Vicious
+  character: {fileID: 919132149155446097, guid: c6fbff5a68379430d86721ce1f7bdc80, type: 3}
+  tint: 1
+  bodyColor: {r: 0.14, g: 0.56, b: 0.62, a: 1}
+  jointColor: {r: 0.1, g: 0.1, b: 0.12, a: 1}
+  bpm: 80
+  firstDownbeat: 2.9930387
+  crossfade: 0.45
+  segments:
+  - section: chorus
+    clip: {fileID: 7400000, guid: 7cbb260097cb14257b6f786ff56d8484, type: 2}
+    start: 0
+    end: 20.999962
+    clipOffset: 0
+    speed: 1
+    mirrored: 0
+  - section: chorus
+    clip: {fileID: 7400000, guid: 2bcfa6cf0d22f41cc902519ecd57e537, type: 2}
+    start: 20.999962
+    end: 23.999962
+    clipOffset: 0
+    speed: 1
+    mirrored: 0
+  - section: verse
+    clip: {fileID: -203655887218126122, guid: 893076e8df2284d1fa2363b4896124b9, type: 3}
+    start: 23.999962
+    end: 47.99996
+    clipOffset: 0.20000002
+    speed: 1.3333334
+    mirrored: 0
+  - section: chorus
+    clip: {fileID: 7400000, guid: 7cbb260097cb14257b6f786ff56d8484, type: 2}
+    start: 47.99996
+    end: 68.999954
+    clipOffset: 0
+    speed: 1
+    mirrored: 0
+  - section: chorus
+    clip: {fileID: 7400000, guid: 2bcfa6cf0d22f41cc902519ecd57e537, type: 2}
+    start: 68.999954
+    end: 71.999954
+    clipOffset: 0
+    speed: 1
+    mirrored: 0
+  - section: verse
+    clip: {fileID: 7400000, guid: 3093e01003a834c0d9862f43a677d5d7, type: 2}
+    start: 71.999954
+    end: 95.999954
+    clipOffset: 0
+    speed: 1
+    mirrored: 0
+  - section: verse
+    clip: {fileID: 7400000, guid: 474113036516b477884ce2971602b465, type: 2}
+    start: 95.999954
+    end: 119.999954
+    clipOffset: 0
+    speed: 1
+    mirrored: 0
+  - section: break
+    clip: {fileID: -203655887218126122, guid: 73e1bf5f0fa36433fbf1e6e0a6876572, type: 3}
+    start: 119.999954
+    end: 143.99995
+    clipOffset: 0.43333337
+    speed: 0.7777778
+    mirrored: 0
+  - section: break
+    clip: {fileID: 7400000, guid: 10cdca614c2b249c3853dc541095bcad, type: 2}
+    start: 143.99995
+    end: 167.99995
+    clipOffset: 0
+    speed: 1
+    mirrored: 0
+  - section: chorus
+    clip: {fileID: 7400000, guid: 7cbb260097cb14257b6f786ff56d8484, type: 2}
+    start: 167.99995
+    end: 188.99995
+    clipOffset: 0
+    speed: 1
+    mirrored: 0
+  - section: chorus
+    clip: {fileID: 7400000, guid: 2bcfa6cf0d22f41cc902519ecd57e537, type: 2}
+    start: 188.99995
+    end: 191.99995
+    clipOffset: 0
+    speed: 1
+    mirrored: 0
+  - section: verse
+    clip: {fileID: -203655887218126122, guid: 893076e8df2284d1fa2363b4896124b9, type: 3}
+    start: 191.99995
+    end: 215.99995
+    clipOffset: 0.20000002
+    speed: 1.3333334
+    mirrored: 0
+  - section: outro
+    clip: {fileID: -203655887218126122, guid: 99d8e0c7fcd264a78998a056d2a20fd6, type: 3}
+    start: 215.99995
+    end: 9999
+    clipOffset: 0.4166667
+    speed: 0.88888896
+    mirrored: 0
+  cues:
+  - time: 0
+    robots: 2
+    expression: electric1
+    why: chorus 1
+  - time: 12
+    robots: 0
+    expression: proud2
+    why: chorus 1, answer
+  - time: 23.999962
+    robots: 1
+    expression: yes1
+    why: verse 1
+  - time: 35.99996
+    robots: 0
+    expression: inquiring1
+    why: verse 1, answer
+  - time: 47.99996
+    robots: 2
+    expression: enthusiastic2
+    why: chorus 2
+  - time: 59.99996
+    robots: 0
+    expression: laughing2
+    why: chorus 2, answer
+  - time: 71.999954
+    robots: 1
+    expression: proud1
+    why: verse 2
+  - time: 83.999954
+    robots: 0
+    expression: attentive2
+    why: verse 2, answer
+  - time: 95.999954
+    robots: 0
+    expression: yes1
+    why: verse 3
+  - time: 107.999954
+    robots: 1
+    expression: inquiring1
+    why: verse 3, answer
+  - time: 119.999954
+    robots: 1
+    expression: thoughtful1
+    why: break 1
+  - time: 131.99995
+    robots: 0
+    expression: serenity1
+    why: break 1, answer
+  - time: 143.99995
+    robots: 0
+    expression: thoughtful1
+    why: break 2
+  - time: 155.99995
+    robots: 1
+    expression: serenity1
+    why: break 2, answer
+  - time: 167.99995
+    robots: 2
+    expression: electric1
+    why: chorus 3
+  - time: 179.99995
+    robots: 0
+    expression: proud2
+    why: chorus 3, answer
+  - time: 191.99995
+    robots: 0
+    expression: proud1
+    why: verse 4
+  - time: 203.99995
+    robots: 1
+    expression: attentive2
+    why: verse 4, answer
+  - time: 215.99995
+    robots: 2
+    expression: proud3
+    why: outro 1
