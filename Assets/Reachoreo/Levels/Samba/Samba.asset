@@ -34,5 +34,17 @@ MonoBehaviour:
   baseGrooveWeight: 1
   mixamoClips:
   - {fileID: -203655887218126122, guid: cd3557d4eff1b465bbd82ed1050ed70d, type: 3}
+  - {fileID: -203655887218126122, guid: 24c7192e10f454b15804b60efd909ff2, type: 3}
+  - {fileID: -203655887218126122, guid: 871c158734d7d43e7a7060f26e5f2346, type: 3}
+  - {fileID: -203655887218126122, guid: 43b5d664c32bb4f14beff6dae6934a99, type: 3}
+  - {fileID: -203655887218126122, guid: 2ced5dc06cdc347e3b11cf85623d0cda, type: 3}
+  - {fileID: -203655887218126122, guid: 7cf6af1f7e7824712919e7b885aba9f8, type: 3}
+  - {fileID: -203655887218126122, guid: 670101f2aa797475eb486ea31f2cfcb0, type: 3}
+  - {fileID: -203655887218126122, guid: 345fd3f4723e44b67bd085ef7678ef43, type: 3}
+  - {fileID: -203655887218126122, guid: 834c153a9325049dca299deebf716148, type: 3}
+  - {fileID: -203655887218126122, guid: ab268bc530c084b739013e63a1e2b18c, type: 3}
+  - {fileID: -203655887218126122, guid: db97144e5963b4472bbe4b1295f1d45a, type: 3}
+  - {fileID: -203655887218126122, guid: b9ac7bf2bd0ab4750a005ef046feaa11, type: 3}
+  - {fileID: -203655887218126122, guid: e922942b176c24d588b91d1abfe49351, type: 3}
   barsPerMove: 8
   cueStyle: 1

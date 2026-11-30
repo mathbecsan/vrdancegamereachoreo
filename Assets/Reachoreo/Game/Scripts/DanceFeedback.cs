@@ -188,7 +188,9 @@ namespace Reachoreo
             // Song timer.
             float len = director.SongLength, t = director.SongTime;
             timeT.text = $"{Clock(t)} / {Clock(len)}";
-            titleT.text = (director.Freestyle ? "Freestyle  ·  " : "") + (director.song != null ? director.song.title : "");
+            string problem = director.MusicProblem;
+            titleT.text = problem ?? (director.Freestyle ? "Freestyle  ·  " : "") + (director.song != null ? director.song.title : "");
+            titleT.color = problem != null ? new Color(1f, 0.75f, 0.35f) : Color.white;
             timeFill.anchorMax = new Vector2(len > 0f ? Mathf.Clamp01(t / len) : 0f, 1f);
             timeImg.color = Color.HSVToRGB(Mathf.Repeat(0.52f + 0.4f * (len > 0f ? t / len : 0f), 1f), 0.7f, 1f);
         }

@@ -102,7 +102,7 @@ namespace Reachoreo.Levels.EditorTools
         [Serializable] public class SongMap { public float bpm, firstDownbeat, duration; public float[] beats, bars; public Section[] sections; }
         [Serializable] public class Section { public string label; public float start, end; public int startBar, bars; public float energy; }
 
-        class Candidate { public string name; public AnimationClip clip, mirror; public float energy, speed = 1f, offset; public bool accent; }
+        class Candidate { public string name; public AnimationClip clip, mirror; public float energy, speed = 1f, offset, arms = 0.5f; public bool accent, pose; }
 
         [MenuItem("Reachoreo/Levels/Make all levels")]
         public static void MakeAll()
@@ -140,7 +140,7 @@ namespace Reachoreo.Levels.EditorTools
                 float cycle = 0f;
                 if (spec.baseGroove != null)
                 {
-                    Measure(character, spec.baseGroove, out _, out float grooveBpm, out _);
+                    Measure(character, spec.baseGroove, out _, out float grooveBpm, out _, out _);
                     cycle = grooveBpm > 1f ? 60f / grooveBpm : 0f;
                     // A cycle shorter than half the move's base is the half-step: use two of them.
                     float wantBase = spec.baseGrooveBeats * 60f / map.bpm;
@@ -151,10 +151,13 @@ namespace Reachoreo.Levels.EditorTools
             }
             foreach (var c in spec.mixamoClips.Where(c => c != null))
             {
-                Measure(character, c, out float energy, out float clipBpm, out float low);
+                Measure(character, c, out float energy, out float clipBpm, out float low, out float arms);
                 float speed = SpeedFor(clipBpm, map.bpm);
-                cands.Add(new Candidate { name = c.name, clip = c, mirror = MirrorOf(c), energy = Mathf.Clamp01(energy / 2.2f), speed = speed, offset = low });
-                Debug.Log($"Reachoreo levels: clip '{c.name}': energy {energy:0.00} m/s, steps at about {clipBpm:0} BPM, x{speed:0.00}, accent at {low:0.00} s");
+                // A clip that hardly moves is a held shape (Mixamo's dance poses: an arabesque, up on the toes): it isn't
+                // danced for whole phrases but struck at the end of one, on its last bar.
+                bool pose = energy < 0.05f;
+                cands.Add(new Candidate { name = c.name, clip = c, mirror = MirrorOf(c), energy = Mathf.Clamp01(energy / 2.2f), speed = pose ? 1f : speed, offset = pose ? 0f : low, arms = arms, pose = pose });
+                Debug.Log($"Reachoreo levels: clip '{c.name}': energy {energy:0.00} m/s, arms {arms:0.00}, steps at about {clipBpm:0} BPM, x{speed:0.00}, accent at {low:0.00} s");
             }
             if (cands.Count == 0) { Debug.LogError($"Reachoreo levels: {spec.title}: no moves"); return; }
 
@@ -204,40 +207,55 @@ namespace Reachoreo.Levels.EditorTools
             "intro" => 0.4f, "outro" => 0.45f, "break" => 0.45f, "verse" => 0.55f, "bridge" => 0.6f, "chorus" => 0.85f, "finale" => 0.85f, _ => 0.55f,
         };
 
+        /// <summary>How arm-led a phrase's moves should be (0 = all legs, 1 = all arms): verses and bridges are told
+        /// with the arms (pointing, waving, gestures you can copy while singing along); choruses dance with the whole body.</summary>
+        static float WantArms(string label) => label switch
+        {
+            "intro" => 0.55f, "verse" => 0.68f, "bridge" => 0.72f, "break" => 0.62f, "chorus" => 0.42f, "finale" => 0.42f, "outro" => 0.5f, _ => 0.55f,
+        };
+
         /// <summary>A move every few bars, by each phrase's energy; choruses dance the same moves every time and close on a turn.</summary>
         static void Lay(LevelSpec spec, SongMap map, List<Candidate> cands, MixamoChoreo choreo, MixamoChoreo mirrored)
         {
             float beat = 60f / map.bpm, bar = 4f * beat, db = map.firstDownbeat;
-            var loops = cands.Where(c => !c.accent).ToList(); if (loops.Count == 0) loops = cands;
+            var loops = cands.Where(c => !c.accent && !c.pose).ToList(); if (loops.Count == 0) loops = cands;
             var accents = cands.Where(c => c.accent).ToList();
+            var poses = cands.Where(c => c.pose).ToList(); int poseN = 0;
             var chorusMoves = new List<Candidate>();
             var used = new Dictionary<Candidate, int>();
+            Candidate lastPick = null;
             void AddSeg(Candidate c, string label, float a, float b)
             {
                 choreo.segments.Add(new MixamoChoreo.Segment { section = label, clip = c.clip, start = a, end = b, clipOffset = c.offset, speed = c.speed });
                 mirrored.segments.Add(new MixamoChoreo.Segment { section = label, clip = c.mirror != null ? c.mirror : c.clip, start = a, end = b, clipOffset = c.offset, speed = c.speed, mirrored = c.mirror != null });
             }
-            Candidate PickFor(string label, int k)
+            Candidate PickFor(string label, int k, ICollection<Candidate> avoid = null)
             {
                 float want = Want(label);
-                var ranked = loops.OrderBy(c => Mathf.Abs(c.energy - want) + 0.08f * (used.TryGetValue(c, out int u) ? u : 0)).ToList();
-                var pick = ranked[0];
+                float wantArms = WantArms(label);
+                var ranked = loops.OrderBy(c => Mathf.Abs(c.energy - want) + 0.9f * Mathf.Abs(c.arms - wantArms) + 0.08f * (used.TryGetValue(c, out int u) ? u : 0)).ToList();
+                // Not the move just before (or, in a chorus, one of its other halves) when there's another choice.
+                var pick = ranked.FirstOrDefault(c => (avoid == null || !avoid.Contains(c)) && c != lastPick) ?? ranked[0];
+                lastPick = pick;
                 used[pick] = (used.TryGetValue(pick, out int n) ? n : 0) + 1;
                 return pick;
             }
             foreach (var s in map.sections)
             {
                 float a = Mathf.Max(0f, s.start - db), b = s.end - db;
-                int chunks = Mathf.Max(1, Mathf.RoundToInt((b - a) / (spec.barsPerMove * bar)));
                 bool hook = s.label == "chorus" || s.label == "finale";
+                // With many moves to choose from, verses and bridges change move every half phrase (4 bars), so the
+                // lines of the song get their own gestures; choruses keep their long, repeated moves.
+                int bars = !hook && loops.Count >= 5 ? Mathf.Max(4, spec.barsPerMove / 2) : spec.barsPerMove;
+                int chunks = Mathf.Max(1, Mathf.RoundToInt((b - a) / (bars * bar)));
                 for (int k = 0; k < chunks; k++)
                 {
                     float ps = a + (b - a) * k / chunks, pe = a + (b - a) * (k + 1) / chunks;
                     Candidate c;
                     if (hook)
                     {
-                        if (chorusMoves.Count <= k) chorusMoves.Add(PickFor(s.label, k));
-                        c = chorusMoves[k];
+                        if (chorusMoves.Count <= k) chorusMoves.Add(PickFor(s.label, k, chorusMoves));
+                        c = chorusMoves[k]; lastPick = c;
                     }
                     else c = PickFor(s.label, k);
                     // A chorus closes on a turn: its last bar.
@@ -246,6 +264,12 @@ namespace Reachoreo.Levels.EditorTools
                     {
                         AddSeg(c, s.label, ps, pe - bar);
                         AddSeg(accents[0], s.label, pe - bar, pe);
+                    }
+                    // Levels with poses: every phrase (but the intro and outro) ends by striking one, a different one each time.
+                    else if (last && poses.Count > 0 && s.label != "intro" && s.label != "outro" && pe - ps > 1.5f * bar)
+                    {
+                        AddSeg(c, s.label, ps, pe - bar);
+                        AddSeg(poses[poseN++ % poses.Count], s.label, pe - bar, pe);
                     }
                     else AddSeg(c, s.label, ps, pe);
                 }
@@ -326,10 +350,10 @@ namespace Reachoreo.Levels.EditorTools
 
         /// <summary>How much a clip moves (mean speed of wrists and ankles), its step tempo (the strongest repeat in
         /// that movement), and its accent: when its hips are lowest (the weight landing), so it can start on a beat.</summary>
-        static void Measure(GameObject character, AnimationClip clip, out float energy, out float bpm, out float lowTime)
+        static void Measure(GameObject character, AnimationClip clip, out float energy, out float bpm, out float lowTime, out float arms)
         {
             var go = (GameObject)PrefabUtility.InstantiatePrefab(character); go.hideFlags = HideFlags.HideAndDontSave;
-            energy = 0f; bpm = 0f; lowTime = 0f;
+            energy = 0f; bpm = 0f; lowTime = 0f; arms = 0.5f;
             AnimationMode.StartAnimationMode();   // the editor applies animation only in its preview mode
             try
             {
@@ -341,14 +365,22 @@ namespace Reachoreo.Levels.EditorTools
                 var ends = new[] { HumanBodyBones.LeftHand, HumanBodyBones.RightHand, HumanBodyBones.LeftFoot, HumanBodyBones.RightFoot }.Select(anim.GetBoneTransform).ToArray();
                 var hipsT = anim.GetBoneTransform(HumanBodyBones.Hips);
                 float dt = 1f / 60f; int n = Mathf.Max(8, Mathf.FloorToInt(clip.length / dt));
-                var prev = new Vector3[4]; var speed = new float[n]; var hips = new float[n];
+                var prev = new Vector3[4]; var rel = new Vector3[4]; var speed = new float[n]; var hips = new float[n];
+                double handRel = 0, footRel = 0;
                 for (int i = 0; i < n; i++)
                 {
                     tl.Evaluate(i * dt);
                     float s = 0f;
-                    for (int k = 0; k < 4; k++) { var p = ends[k] != null ? ends[k].position : Vector3.zero; if (i > 0) s += (p - prev[k]).magnitude / dt; prev[k] = p; }
+                    for (int k = 0; k < 4; k++)
+                    {
+                        var p = ends[k] != null ? ends[k].position : Vector3.zero;
+                        var q = p - hipsT.position;   // against the hips: travelling with the whole body is not arm work
+                        if (i > 0) { s += (p - prev[k]).magnitude / dt; float d = (q - rel[k]).magnitude; if (k < 2) handRel += d; else footRel += d; }
+                        prev[k] = p; rel[k] = q;
+                    }
                     speed[i] = s / 4f; hips[i] = hipsT.position.y;
                 }
+                arms = (float)(handRel / (handRel + footRel + 1e-6));
                 tl.Destroy();
                 UnityEngine.Object.DestroyImmediate(tmp);
                 energy = speed.Skip(1).Average();

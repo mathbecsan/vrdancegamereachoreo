@@ -25,30 +25,58 @@ MonoBehaviour:
   - section: intro
     clip: {fileID: 7400000, guid: 6b348ede8076c449481a194260b12a7f, type: 2}
     start: 0
-    end: 15.999771
+    end: 7.9998856
     clipOffset: 0
     speed: 1
+    mirrored: 0
+  - section: intro
+    clip: {fileID: -203655887218126122, guid: 1bfd52052b4fd4625a02e28ae400f764, type: 3}
+    start: 7.9998856
+    end: 15.999771
+    clipOffset: 0.28333336
+    speed: 1.2
+    mirrored: 0
+  - section: verse
+    clip: {fileID: -203655887218126122, guid: 32ce1ca274fb843378a4a035ccb18a09, type: 3}
+    start: 15.999771
+    end: 23.999771
+    clipOffset: 0.25
+    speed: 1.1
+    mirrored: 0
+  - section: verse
+    clip: {fileID: -203655887218126122, guid: b9ac7bf2bd0ab4750a005ef046feaa11, type: 3}
+    start: 23.999771
+    end: 31.999771
+    clipOffset: 0.35000002
+    speed: 0.95000005
+    mirrored: 0
+  - section: verse
+    clip: {fileID: -203655887218126122, guid: cd15bbc9f2f2c4a91b3e7081ce9f20af, type: 3}
+    start: 31.999771
+    end: 39.99977
+    clipOffset: 0.3166667
+    speed: 1.1166667
     mirrored: 0
   - section: verse
     clip: {fileID: 7400000, guid: a1b6bebf1a2e346e193e6b9aff400d4b, type: 2}
-    start: 15.999771
-    end: 31.999771
-    clipOffset: 0
-    speed: 1
-    mirrored: 0
-  - section: verse
-    clip: {fileID: 7400000, guid: 3aa3a0011487c46b09fc04e9e4c89989, type: 2}
-    start: 31.999771
+    start: 39.99977
     end: 47.99977
     clipOffset: 0
     speed: 1
     mirrored: 0
   - section: verse
-    clip: {fileID: 7400000, guid: 2e9557640fb9f4a958f1b0f55aade463, type: 2}
+    clip: {fileID: -203655887218126122, guid: fc717b448984f4c3ba6fe493a618ab23, type: 3}
     start: 47.99977
+    end: 55.99977
+    clipOffset: 0.23333335
+    speed: 1.15
+    mirrored: 0
+  - section: verse
+    clip: {fileID: -203655887218126122, guid: 32ce1ca274fb843378a4a035ccb18a09, type: 3}
+    start: 55.99977
     end: 63.99977
-    clipOffset: 0
-    speed: 1
+    clipOffset: 0.25
+    speed: 1.1
     mirrored: 0
   - section: chorus
     clip: {fileID: 7400000, guid: 946ea079cacbf4b029b80f7aefbdb3a1, type: 2}
@@ -65,11 +93,18 @@ MonoBehaviour:
     speed: 1
     mirrored: 0
   - section: break
-    clip: {fileID: 7400000, guid: 6b348ede8076c449481a194260b12a7f, type: 2}
+    clip: {fileID: 7400000, guid: 3aa3a0011487c46b09fc04e9e4c89989, type: 2}
     start: 79.99977
-    end: 95.99977
+    end: 87.99977
     clipOffset: 0
     speed: 1
+    mirrored: 0
+  - section: break
+    clip: {fileID: -203655887218126122, guid: b9ac7bf2bd0ab4750a005ef046feaa11, type: 3}
+    start: 87.99977
+    end: 95.99977
+    clipOffset: 0.35000002
+    speed: 0.95000005
     mirrored: 0
   - section: chorus
     clip: {fileID: 7400000, guid: 946ea079cacbf4b029b80f7aefbdb3a1, type: 2}
@@ -86,15 +121,29 @@ MonoBehaviour:
     speed: 1
     mirrored: 0
   - section: verse
-    clip: {fileID: 7400000, guid: a1b6bebf1a2e346e193e6b9aff400d4b, type: 2}
+    clip: {fileID: -203655887218126122, guid: e922942b176c24d588b91d1abfe49351, type: 3}
     start: 111.99977
-    end: 127.99976
-    clipOffset: 0
-    speed: 1
+    end: 119.99977
+    clipOffset: 1.2666668
+    speed: 1.2166667
     mirrored: 0
   - section: verse
-    clip: {fileID: 7400000, guid: 3aa3a0011487c46b09fc04e9e4c89989, type: 2}
+    clip: {fileID: -203655887218126122, guid: ed2a095043c794bdaaeca4d3d5169fe6, type: 3}
+    start: 119.99977
+    end: 127.99976
+    clipOffset: 0.8166667
+    speed: 1.1333334
+    mirrored: 0
+  - section: verse
+    clip: {fileID: -203655887218126122, guid: 21a73a686085044328bda3386e41a3b2, type: 3}
     start: 127.99976
+    end: 135.99977
+    clipOffset: 1.3000001
+    speed: 1.3000001
+    mirrored: 0
+  - section: verse
+    clip: {fileID: 7400000, guid: 2e9557640fb9f4a958f1b0f55aade463, type: 2}
+    start: 135.99977
     end: 143.99977
     clipOffset: 0
     speed: 1

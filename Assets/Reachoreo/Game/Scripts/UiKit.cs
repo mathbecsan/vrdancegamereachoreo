@@ -131,6 +131,46 @@ namespace Reachoreo
 
         public enum Style { Primary, Secondary, Quiet }
 
+        public enum Icon { Target, Exit }
+
+        /// <summary>A round icon button (drawn with simple shapes, no font glyphs) with a small caption under it.</summary>
+        public static Button IconButton(Transform parent, Icon icon, string caption, Action onClick, float size = 64)
+        {
+            var col = VStack(parent, "Icon " + caption, 4, 0, TextAnchor.UpperCenter); Size(col, size + 24, size + 28);
+            var rt = Box(col, "Button"); Size(rt, size, size);
+            var img = Fill(rt, Card);
+            var b = rt.gameObject.AddComponent<Button>();
+            b.targetGraphic = img;
+            var cb = b.colors; cb.normalColor = Color.white; cb.highlightedColor = new Color(1.25f, 1.25f, 1.25f, 1f);
+            cb.pressedColor = new Color(0.8f, 0.8f, 0.8f, 1f); cb.selectedColor = Color.white; cb.fadeDuration = 0.08f;
+            b.colors = cb;
+            var nav = b.navigation; nav.mode = Navigation.Mode.None; b.navigation = nav;
+            if (onClick != null) b.onClick.AddListener(() => onClick());
+            RectTransform Bar(float w, float h, float angle, Color c)
+            {
+                var r = Box(rt, "Shape"); r.anchorMin = r.anchorMax = new Vector2(0.5f, 0.5f); r.sizeDelta = new Vector2(w, h);
+                r.localRotation = Quaternion.Euler(0f, 0f, angle);
+                var i = Fill(r, c, false); i.raycastTarget = false;
+                return r;
+            }
+            if (icon == Icon.Target)
+            {
+                // A ring with a cross through it: "line me up on the mark".
+                var ring = Box(rt, "Ring"); ring.anchorMin = ring.anchorMax = new Vector2(0.5f, 0.5f); ring.sizeDelta = new Vector2(size * 0.62f, size * 0.62f);
+                Fill(ring, Coral).raycastTarget = false;
+                var hole = Box(ring, "Hole"); Stretch(hole, size * 0.07f); Fill(hole, Card).raycastTarget = false;
+                Bar(size * 0.8f, size * 0.06f, 0f, Coral); Bar(size * 0.8f, size * 0.06f, 90f, Coral);
+                var dot = Box(rt, "Dot"); dot.anchorMin = dot.anchorMax = new Vector2(0.5f, 0.5f); dot.sizeDelta = new Vector2(size * 0.16f, size * 0.16f);
+                Fill(dot, Ink).raycastTarget = false;
+            }
+            else
+            {
+                Bar(size * 0.6f, size * 0.1f, 45f, Ink); Bar(size * 0.6f, size * 0.1f, -45f, Ink);
+            }
+            var t = Text(col, caption, 15, Mute, false, TextAlignmentOptions.Center); Size(t, size + 24, 20);
+            return b;
+        }
+
         public static Button Button(Transform parent, string label, Action onClick, Style style = Style.Secondary, float w = -1, float h = 64, float fontSize = 24)
         {
             var rt = Box(parent, "Button " + label);

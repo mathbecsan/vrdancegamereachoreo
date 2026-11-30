@@ -35,5 +35,18 @@ MonoBehaviour:
   mixamoClips:
   - {fileID: -203655887218126122, guid: 7ca92b24499094c2f87a7f1a7a99636a, type: 3}
   - {fileID: -203655887218126122, guid: 448e3eac3b1a444b88255f7f55aa704a, type: 3}
+  - {fileID: -203655887218126122, guid: ff2edb5e7d7af4073bafe5716a3beb51, type: 3}
+  - {fileID: -203655887218126122, guid: 21fe218d0a9d84e839fd74bdb6ac4358, type: 3}
+  - {fileID: -203655887218126122, guid: 6ae8c727cfb724a2c94c321eb11a14b5, type: 3}
+  - {fileID: -203655887218126122, guid: e39be892db44f4f00908a900ffdb6c60, type: 3}
+  - {fileID: -203655887218126122, guid: 65f463a89e4ec478c93e75a47afc37c8, type: 3}
+  - {fileID: -203655887218126122, guid: cdda273c5e33641daa79c27cef212154, type: 3}
+  - {fileID: -203655887218126122, guid: ba4802c283aaa4fdab4b8af849a27712, type: 3}
+  - {fileID: -203655887218126122, guid: f9a8e6db9963644d9897877bcbd063c6, type: 3}
+  - {fileID: -203655887218126122, guid: f08c4a77067b34de7bbc1a10fc4fef32, type: 3}
+  - {fileID: -203655887218126122, guid: fb1dcea2fe8a34ce3898098a99acfc91, type: 3}
+  - {fileID: -203655887218126122, guid: 6fc5929b9e20b4b92a9c226ac5a52a27, type: 3}
+  - {fileID: -203655887218126122, guid: eab6200be8ea04ca3ad65b528c7917aa, type: 3}
+  - {fileID: -203655887218126122, guid: 3848390b964e642d6a2249739c6fffee, type: 3}
   barsPerMove: 8
   cueStyle: 2

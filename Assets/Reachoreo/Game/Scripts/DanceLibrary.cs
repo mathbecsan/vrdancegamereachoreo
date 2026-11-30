@@ -54,6 +54,7 @@ namespace Reachoreo
         public bool personal;              // from "My songs": the player's own track, never shipped
         public string folderUrl;           // where dance.json and the song are
         public DanceFile data;
+        public string songError;   // why the song couldn't load (null when fine)
         public AudioClip songClip;         // loaded when first needed
         public bool songLoading;
         public float previewStart, previewLength = 8f;
@@ -198,12 +199,16 @@ namespace Reachoreo
             string url = d.folderUrl + "/" + UnityWebRequest.EscapeURL(d.data.song.file).Replace("+", "%20");
             var type = d.data.song.file.EndsWith(".wav", StringComparison.OrdinalIgnoreCase) ? AudioType.WAV
                      : d.data.song.file.EndsWith(".ogg", StringComparison.OrdinalIgnoreCase) ? AudioType.OGGVORBIS : AudioType.MPEG;
+            Debug.Log($"Reachoreo: loading the song for {d.id} ({url})");
+            float t0 = Time.realtimeSinceStartup;
             using (var req = UnityWebRequestMultimedia.GetAudioClip(url, type))
             {
                 ((DownloadHandlerAudioClip)req.downloadHandler).streamAudio = false;
                 yield return req.SendWebRequest();
                 if (req.result == UnityWebRequest.Result.Success) d.songClip = DownloadHandlerAudioClip.GetContent(req);
-                else Debug.LogWarning($"Reachoreo: could not load the song for {d.id}: {req.error}");
+                d.songError = d.songClip == null ? (req.error ?? "no audio in the file") : null;
+                if (d.songClip != null) Debug.Log($"Reachoreo: song for {d.id} loaded: {d.songClip.length:0.0} s, {d.songClip.channels} ch, {d.songClip.frequency} Hz, in {Time.realtimeSinceStartup - t0:0.0} s");
+                else Debug.LogWarning($"Reachoreo: could not load the song for {d.id}: {d.songError}");
             }
             d.songLoading = false;
         }

@@ -1,0 +1,400 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 92d62369d8e5b4f828faefd1b31e64f7, type: 3}
+  m_Name: WillPower_Choreo
+  m_EditorClassIdentifier: Assembly-CSharp::Reachoreo.Levels.MixamoChoreo
+  danceId: will-power-electronic-ballet
+  title: Will Power (electronic ballet)
+  character: {fileID: 919132149155446097, guid: c6fbff5a68379430d86721ce1f7bdc80, type: 3}
+  tint: 1
+  bodyColor: {r: 0.62, g: 0.5, b: 0.95, a: 1}
+  jointColor: {r: 0.95, g: 0.92, b: 1, a: 1}
+  bpm: 144.03
+  firstDownbeat: 0.3076644
+  crossfade: 0.45
+  segments:
+  - section: intro
+    clip: {fileID: -203655887218126122, guid: cd15bbc9f2f2c4a91b3e7081ce9f20af, type: 3}
+    start: 0.00033560395
+    end: 6.6653357
+    clipOffset: 0.3166667
+    speed: 1.3402792
+    mirrored: 0
+  - section: intro
+    clip: {fileID: -203655887218126122, guid: 9e6a0a71ede794648b66c0eee4ae735f, type: 3}
+    start: 6.6653357
+    end: 13.330336
+    clipOffset: 0.8000001
+    speed: 0.9802042
+    mirrored: 0
+  - section: break
+    clip: {fileID: -203655887218126122, guid: 36c0225f113cc4b46b99d39a32de2d17, type: 3}
+    start: 13.330336
+    end: 19.995834
+    clipOffset: 0.5833334
+    speed: 1.3402792
+    mirrored: 0
+  - section: break
+    clip: {fileID: -203655887218126122, guid: 2f743d3e5d12f4fd682ad565e68b5659, type: 3}
+    start: 19.995834
+    end: 24.995016
+    clipOffset: 0.48333335
+    speed: 0.84017503
+    mirrored: 0
+  - section: break
+    clip: {fileID: -203655887218126122, guid: 0c60b9bbe2f384f35a7bbafa64ef7147, type: 3}
+    start: 24.995016
+    end: 26.661335
+    clipOffset: 0
+    speed: 1
+    mirrored: 0
+  - section: verse
+    clip: {fileID: -203655887218126122, guid: 6263e0ea721a9411aa2de5afa883b11a, type: 3}
+    start: 26.661335
+    end: 33.326336
+    clipOffset: 0.8833334
+    speed: 0.8101688
+    mirrored: 0
+  - section: verse
+    clip: {fileID: -203655887218126122, guid: 21a73a686085044328bda3386e41a3b2, type: 3}
+    start: 33.326336
+    end: 38.325016
+    clipOffset: 1.3000001
+    speed: 0.7801626
+    mirrored: 0
+  - section: verse
+    clip: {fileID: -203655887218126122, guid: 3a41c1d0d2284432cabb6fb961d0f5e4, type: 3}
+    start: 38.325016
+    end: 39.991337
+    clipOffset: 0
+    speed: 1
+    mirrored: 0
+  - section: verse
+    clip: {fileID: -203655887218126122, guid: 36c0225f113cc4b46b99d39a32de2d17, type: 3}
+    start: 39.991337
+    end: 46.656837
+    clipOffset: 0.5833334
+    speed: 1.3402792
+    mirrored: 0
+  - section: verse
+    clip: {fileID: -203655887218126122, guid: cd15bbc9f2f2c4a91b3e7081ce9f20af, type: 3}
+    start: 46.656837
+    end: 51.656017
+    clipOffset: 0.3166667
+    speed: 1.3402792
+    mirrored: 0
+  - section: verse
+    clip: {fileID: -203655887218126122, guid: 114f1297ac8054a7699ee887b59a1172, type: 3}
+    start: 51.656017
+    end: 53.32234
+    clipOffset: 0
+    speed: 1
+    mirrored: 0
+  - section: chorus
+    clip: {fileID: -203655887218126122, guid: 67ea245e47c4e489fa2242b2b2a775cc, type: 3}
+    start: 53.32234
+    end: 64.986015
+    clipOffset: 1.1666667
+    speed: 1.1802459
+    mirrored: 0
+  - section: chorus
+    clip: {fileID: -203655887218126122, guid: 11bb5cd5edf024e208f0d38375f8723c, type: 3}
+    start: 64.986015
+    end: 66.652336
+    clipOffset: 0
+    speed: 1
+    mirrored: 0
+  - section: verse
+    clip: {fileID: -203655887218126122, guid: 6263e0ea721a9411aa2de5afa883b11a, type: 3}
+    start: 66.652336
+    end: 73.31784
+    clipOffset: 0.8833334
+    speed: 0.8101688
+    mirrored: 0
+  - section: verse
+    clip: {fileID: -203655887218126122, guid: 2a755e5d8531c423795f1e63892fa911, type: 3}
+    start: 73.31784
+    end: 78.31702
+    clipOffset: 0.8333334
+    speed: 1.2202542
+    mirrored: 0
+  - section: verse
+    clip: {fileID: -203655887218126122, guid: b86e7a777afc84e34b267994b38e89c9, type: 3}
+    start: 78.31702
+    end: 79.98334
+    clipOffset: 0
+    speed: 1
+    mirrored: 0
+  - section: verse
+    clip: {fileID: -203655887218126122, guid: 21a73a686085044328bda3386e41a3b2, type: 3}
+    start: 79.98334
+    end: 86.648834
+    clipOffset: 1.3000001
+    speed: 0.7801626
+    mirrored: 0
+  - section: verse
+    clip: {fileID: -203655887218126122, guid: 36c0225f113cc4b46b99d39a32de2d17, type: 3}
+    start: 86.648834
+    end: 91.64802
+    clipOffset: 0.5833334
+    speed: 1.3402792
+    mirrored: 0
+  - section: verse
+    clip: {fileID: -203655887218126122, guid: 35adce5bcd3774489957c09622f41c4d, type: 3}
+    start: 91.64802
+    end: 93.31434
+    clipOffset: 0
+    speed: 1
+    mirrored: 0
+  - section: verse
+    clip: {fileID: -203655887218126122, guid: cd15bbc9f2f2c4a91b3e7081ce9f20af, type: 3}
+    start: 93.31434
+    end: 99.97934
+    clipOffset: 0.3166667
+    speed: 1.3402792
+    mirrored: 0
+  - section: verse
+    clip: {fileID: -203655887218126122, guid: 744af65b2b8894a1c8d4eadd05cfc041, type: 3}
+    start: 99.97934
+    end: 104.97802
+    clipOffset: 0.8333334
+    speed: 1.0202125
+    mirrored: 0
+  - section: verse
+    clip: {fileID: -203655887218126122, guid: 45b0276d96a814bfdbf1b394d81e2941, type: 3}
+    start: 104.97802
+    end: 106.64434
+    clipOffset: 0
+    speed: 1
+    mirrored: 0
+  - section: verse
+    clip: {fileID: -203655887218126122, guid: 6263e0ea721a9411aa2de5afa883b11a, type: 3}
+    start: 106.64434
+    end: 113.30984
+    clipOffset: 0.8833334
+    speed: 0.8101688
+    mirrored: 0
+  - section: verse
+    clip: {fileID: -203655887218126122, guid: 65f463a89e4ec478c93e75a47afc37c8, type: 3}
+    start: 113.30984
+    end: 118.30901
+    clipOffset: 0.21666668
+    speed: 0.72015005
+    mirrored: 0
+  - section: verse
+    clip: {fileID: -203655887218126122, guid: 0c60b9bbe2f384f35a7bbafa64ef7147, type: 3}
+    start: 118.30901
+    end: 119.975334
+    clipOffset: 0
+    speed: 1
+    mirrored: 0
+  - section: chorus
+    clip: {fileID: -203655887218126122, guid: 67ea245e47c4e489fa2242b2b2a775cc, type: 3}
+    start: 119.975334
+    end: 131.63902
+    clipOffset: 1.1666667
+    speed: 1.1802459
+    mirrored: 0
+  - section: chorus
+    clip: {fileID: -203655887218126122, guid: 3a41c1d0d2284432cabb6fb961d0f5e4, type: 3}
+    start: 131.63902
+    end: 133.30534
+    clipOffset: 0
+    speed: 1
+    mirrored: 0
+  - section: chorus
+    clip: {fileID: -203655887218126122, guid: 67ea245e47c4e489fa2242b2b2a775cc, type: 3}
+    start: 133.30534
+    end: 144.97002
+    clipOffset: 1.1666667
+    speed: 1.1802459
+    mirrored: 0
+  - section: chorus
+    clip: {fileID: -203655887218126122, guid: 114f1297ac8054a7699ee887b59a1172, type: 3}
+    start: 144.97002
+    end: 146.63634
+    clipOffset: 0
+    speed: 1
+    mirrored: 0
+  - section: chorus
+    clip: {fileID: -203655887218126122, guid: 67ea245e47c4e489fa2242b2b2a775cc, type: 3}
+    start: 146.63634
+    end: 158.30002
+    clipOffset: 1.1666667
+    speed: 1.1802459
+    mirrored: 0
+  - section: chorus
+    clip: {fileID: -203655887218126122, guid: 11bb5cd5edf024e208f0d38375f8723c, type: 3}
+    start: 158.30002
+    end: 159.96634
+    clipOffset: 0
+    speed: 1
+    mirrored: 0
+  - section: chorus
+    clip: {fileID: -203655887218126122, guid: 67ea245e47c4e489fa2242b2b2a775cc, type: 3}
+    start: 159.96634
+    end: 171.63101
+    clipOffset: 1.1666667
+    speed: 1.1802459
+    mirrored: 0
+  - section: chorus
+    clip: {fileID: -203655887218126122, guid: b86e7a777afc84e34b267994b38e89c9, type: 3}
+    start: 171.63101
+    end: 173.29733
+    clipOffset: 0
+    speed: 1
+    mirrored: 0
+  - section: break
+    clip: {fileID: -203655887218126122, guid: 2f743d3e5d12f4fd682ad565e68b5659, type: 3}
+    start: 173.29733
+    end: 179.96234
+    clipOffset: 0.48333335
+    speed: 0.84017503
+    mirrored: 0
+  - section: break
+    clip: {fileID: -203655887218126122, guid: 9e6a0a71ede794648b66c0eee4ae735f, type: 3}
+    start: 179.96234
+    end: 184.96101
+    clipOffset: 0.8000001
+    speed: 0.9802042
+    mirrored: 0
+  - section: break
+    clip: {fileID: -203655887218126122, guid: 35adce5bcd3774489957c09622f41c4d, type: 3}
+    start: 184.96101
+    end: 186.62733
+    clipOffset: 0
+    speed: 1
+    mirrored: 0
+  - section: outro
+    clip: {fileID: -203655887218126122, guid: 2a755e5d8531c423795f1e63892fa911, type: 3}
+    start: 186.62733
+    end: 9999
+    clipOffset: 0.8333334
+    speed: 1.2202542
+    mirrored: 0
+  cues:
+  - time: 0.00033560395
+    robots: 0
+    expression: curious1
+    why: intro 1
+  - time: 6.6656137
+    robots: 1
+    expression: attentive1
+    why: intro 1, answer
+  - time: 13.330336
+    robots: 1
+    expression: cheerful1
+    why: break 1
+  - time: 19.995613
+    robots: 0
+    expression: cheerful1
+    why: break 1, answer
+  - time: 26.661335
+    robots: 0
+    expression: inquiring1
+    why: verse 1
+  - time: 33.326614
+    robots: 1
+    expression: inquiring2
+    why: verse 1, answer
+  - time: 39.991337
+    robots: 1
+    expression: curious1
+    why: verse 2
+  - time: 46.656616
+    robots: 0
+    expression: inquiring1
+    why: verse 2, answer
+  - time: 53.32234
+    robots: 2
+    expression: enthusiastic1
+    why: chorus 1
+  - time: 59.987617
+    robots: 0
+    expression: electric1
+    why: chorus 1, answer
+  - time: 66.652336
+    robots: 1
+    expression: inquiring2
+    why: verse 3
+  - time: 73.31761
+    robots: 0
+    expression: curious1
+    why: verse 3, answer
+  - time: 79.98334
+    robots: 0
+    expression: inquiring1
+    why: verse 4
+  - time: 86.64861
+    robots: 1
+    expression: inquiring2
+    why: verse 4, answer
+  - time: 93.31434
+    robots: 1
+    expression: curious1
+    why: verse 5
+  - time: 99.979614
+    robots: 0
+    expression: inquiring1
+    why: verse 5, answer
+  - time: 106.64434
+    robots: 0
+    expression: inquiring2
+    why: verse 6
+  - time: 113.309616
+    robots: 1
+    expression: curious1
+    why: verse 6, answer
+  - time: 119.975334
+    robots: 2
+    expression: laughing1
+    why: chorus 2
+  - time: 126.64061
+    robots: 0
+    expression: cheerful1
+    why: chorus 2, answer
+  - time: 133.30534
+    robots: 2
+    expression: enthusiastic1
+    why: chorus 3
+  - time: 139.97063
+    robots: 0
+    expression: electric1
+    why: chorus 3, answer
+  - time: 146.63634
+    robots: 2
+    expression: laughing1
+    why: chorus 4
+  - time: 153.30162
+    robots: 0
+    expression: cheerful1
+    why: chorus 4, answer
+  - time: 159.96634
+    robots: 2
+    expression: enthusiastic1
+    why: chorus 5
+  - time: 166.63162
+    robots: 0
+    expression: electric1
+    why: chorus 5, answer
+  - time: 173.29733
+    robots: 1
+    expression: cheerful1
+    why: break 2
+  - time: 179.96262
+    robots: 0
+    expression: cheerful1
+    why: break 2, answer
+  - time: 186.62733
+    robots: 2
+    expression: success1
+    why: outro 1

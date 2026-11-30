@@ -155,7 +155,7 @@ namespace Reachoreo
             UiKit.Spacer(nav);
             navContinue = UiKit.Button(nav, "Continue", () => { var s = screens[current]; s.onContinue?.Invoke(); }, UiKit.Style.Primary, 260);
 
-            BuildMain(); BuildExpressions(); BuildSongs(); BuildConfig(); BuildPre(); BuildHowTo(); BuildSettings(); BuildSummary(); BuildPlaces(); BuildCalibration();
+            BuildMain(); BuildFreestyle(); BuildExpressions(); BuildSongs(); BuildConfig(); BuildPre(); BuildHowTo(); BuildSettings(); BuildSummary(); BuildPlaces(); BuildCalibration();
             BuildExitConfirm();
         }
 
@@ -189,23 +189,39 @@ namespace Reachoreo
             robotAlert.enableAutoSizing = true; robotAlert.fontSizeMin = 13; robotAlert.fontSizeMax = 19;
             s.refresh.Add(() => { var p = director.link != null ? director.link.Problem() : null; robotAlert.text = p == null ? "" : "Robot check. " + p; });
 
-            // Two big ways to play; everything else is one small row away.
+            // Two big ways to play; How to play and Settings below; Line me up and Exit as icons.
             var buttons = UiKit.VStack(row, "Buttons", 14, 10, TextAnchor.MiddleCenter); UiKit.Size(buttons, flexW: 1, flexH: 1);
             void ToSongs(string mode) { playMode = mode; filter = "All songs"; songPage = 0; if (GameSession.Calibrated) Go("songs"); else { history.Push("main"); StartCalibration("songs"); } }
-            UiKit.Button(buttons, "Dance with the coach", () => ToSongs("coach"), UiKit.Style.Primary, -1, 84, 30);
-            UiKit.Button(buttons, "Freestyle with Reachy", () => ToSongs("freestyle"), UiKit.Style.Primary, -1, 84, 30);
-            var more = UiKit.HStack(buttons, "More", 12, 0, TextAnchor.MiddleCenter); UiKit.Size(more, h: 56, flexW: 1);
-            UiKit.Button(more, "Free dance", StartFreeDance, UiKit.Style.Secondary, -1, 56, 20);
-            UiKit.Button(more, "Follow me", StartFollowMe, UiKit.Style.Secondary, -1, 56, 20);
-            UiKit.Button(more, "Reachy moods", () => Go("expressions"), UiKit.Style.Secondary, -1, 56, 20);
-            var two = UiKit.HStack(buttons, "Places and how to", 12, 0, TextAnchor.MiddleCenter); UiKit.Size(two, h: 56, flexW: 1);
-            UiKit.Button(two, "Places", () => Go("places"), UiKit.Style.Secondary, -1, 56, 20);
-            UiKit.Button(two, "How to play", () => Go("howto"), UiKit.Style.Secondary, -1, 56, 20);
-            UiKit.Button(two, "Settings", () => Go("settings"), UiKit.Style.Secondary, -1, 56, 20);
-            var last = UiKit.HStack(buttons, "Line up and exit", 12, 0, TextAnchor.MiddleCenter); UiKit.Size(last, h: 56, flexW: 1);
-            UiKit.Button(last, "Line me up", () => { var a = director.GetComponent<PlayerAnchor>(); if (a != null) a.Realign(); }, UiKit.Style.Quiet, -1, 56, 20);
-            UiKit.Button(last, "Exit", () => exitConfirm.gameObject.SetActive(true), UiKit.Style.Quiet, -1, 56, 20);
+            UiKit.Button(buttons, "Dance with the coach", () => ToSongs("coach"), UiKit.Style.Primary, -1, 92, 30);
+            UiKit.Button(buttons, "Freestyle with Reachy", () => Go("freestyle"), UiKit.Style.Primary, -1, 92, 30);
+            var two = UiKit.HStack(buttons, "How to and settings", 12, 0, TextAnchor.MiddleCenter); UiKit.Size(two, h: 58, flexW: 1);
+            UiKit.Button(two, "How to play", () => Go("howto"), UiKit.Style.Secondary, -1, 58, 22);
+            UiKit.Button(two, "Settings", () => Go("settings"), UiKit.Style.Secondary, -1, 58, 22);
+            var icons = UiKit.HStack(buttons, "Icons", 18, 0, TextAnchor.MiddleRight); UiKit.Size(icons, h: 96, flexW: 1);
+            UiKit.Spacer(icons, false);
+            UiKit.IconButton(icons, UiKit.Icon.Target, "Line me up", () => { var a = director.GetComponent<PlayerAnchor>(); if (a != null) a.Realign(); });
+            UiKit.IconButton(icons, UiKit.Icon.Exit, "Exit", () => exitConfirm.gameObject.SetActive(true));
         }
+
+        // ---------- Freestyle with Reachy: its three modes ----------
+        void BuildFreestyle()
+        {
+            var s = NewScreen("freestyle", "Freestyle with Reachy");
+            var row = UiKit.HStack(s.root, "Modes", 18, 0, TextAnchor.MiddleCenter); UiKit.Stretch(row);
+            void Mode(string title, string what, string button, Action go, bool main)
+            {
+                var p = UiKit.Panel(row, title, main ? UiKit.Card : UiKit.CardDim, 22, 10); UiKit.Size(p, 330, flexW: 0, flexH: 1);
+                UiKit.Size(UiKit.Text(p, title, 30, main ? UiKit.Coral : UiKit.Ink, true), h: 44);
+                UiKit.Size(UiKit.Text(p, what, 19, UiKit.Mute), h: 190);
+                UiKit.Spacer(p, true);
+                UiKit.Button(p, button, go, main ? UiKit.Style.Primary : UiKit.Style.Secondary, -1, 64, 23);
+            }
+            Mode("To a song", "Improvise to a song while the coach dances for ideas. Keep moving, try new moves, go big, hit the beat and make the Reachys dance: every two beats you're rated, and your combo grows as long as you move.",
+                 "Choose a song", () => { playMode = "freestyle"; filter = "All songs"; songPage = 0; if (GameSession.Calibrated) Go("songs"); else { history.Push("freestyle"); StartCalibration("songs"); } }, true);
+            Mode("Free dance", "Music and the Reachys dancing with you, no score. Just dance.", "Free dance", StartFreeDance, false);
+            Mode("Follow me", "The Reachys copy you: your head, shoulders and hands. Flick the sticks or press A, B, X, Y for their expressions.", "Follow me", StartFollowMe, false);
+        }
+
 
         // ---------- Reachy expressions (Pollen emotions library) ----------
         string playMode = "coach";   // which start button the song card puts first: "coach" or "freestyle"
@@ -563,6 +579,9 @@ namespace Reachoreo
             var row = UiKit.HStack(s.root, "Columns", 26); UiKit.Stretch(row);
             row.GetComponent<HorizontalLayoutGroup>().childAlignment = TextAnchor.UpperLeft;
             var c1 = UiKit.VStack(row, "Col1", 8); UiKit.Size(c1, 620, flexW: 0, flexH: 1);
+            var go = UiKit.HStack(c1, "Places and moods", 12); UiKit.Size(go, h: 52, flexW: 1);
+            UiKit.Button(go, "Places", () => Go("places"), UiKit.Style.Secondary, -1, 52, 20);
+            UiKit.Button(go, "Reachy moods", () => Go("expressions"), UiKit.Style.Secondary, -1, 52, 20);
             Heading(c1, "Audio");
             VolumeRow(c1, "Music", () => GameSession.MusicVolume, v => { GameSession.MusicVolume = v; director.ApplySettings(); });
             VolumeRow(c1, "Reachy sounds", () => GameSession.RobotVolume, v => GameSession.RobotVolume = v);
@@ -851,6 +870,8 @@ namespace Reachoreo
             UiKit.Button(hudPauseRow, "Quit to menu", Home, UiKit.Style.Secondary, 220, 56);
             hud.gameObject.SetActive(false);
         }
+
+        public void HideForDance() { history.Clear(); history.Push("main"); HideMenuForDance(); }
 
         void HideMenuForDance()
         {

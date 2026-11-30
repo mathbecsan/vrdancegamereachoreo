@@ -2410,6 +2410,9 @@ MonoBehaviour:
   Miss: 0
   Streak: 0
   BestStreak: 0
+  Excellent: 0
+  Great: 0
+  Nice: 0
   LastJudgement: 
   LastJudgementAge: 99
 --- !u!114 &3187382178224685494

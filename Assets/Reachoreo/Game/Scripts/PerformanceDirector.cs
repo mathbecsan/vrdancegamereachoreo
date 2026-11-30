@@ -119,6 +119,7 @@ namespace Reachoreo
             GameSession.Load();
             ApplySettings();
             ToMenu();
+            StartCoroutine(AutoStart());
         }
 
         public void ApplySettings()
@@ -177,6 +178,25 @@ namespace Reachoreo
             else PlayClick(Bpm);
         }
 
+        /// <summary>Testing from the Mac: a file "autostart.txt" in the game's data folder ("&lt;dance id&gt; coach|freestyle")
+        /// starts that level once the dances are loaded, then is deleted (adb push it, then open the game).</summary>
+        IEnumerator AutoStart()
+        {
+            string f = System.IO.Path.Combine(Application.persistentDataPath, "autostart.txt");
+            if (!System.IO.File.Exists(f)) yield break;
+            string[] parts = System.IO.File.ReadAllText(f).Trim().Split(' ');
+            System.IO.File.Delete(f);
+            while (!DanceLibrary.Loaded) yield return null;
+            yield return new WaitForSeconds(2f);
+            var d = DanceLibrary.All.Find(x => x.id == parts[0]);
+            if (d == null) { Debug.LogWarning("Reachoreo: autostart: no dance " + parts[0]); yield break; }
+            GameSession.Song = d;
+            var menu = FindFirstObjectByType<MenuFlow>();
+            if (menu != null) menu.HideForDance();
+            Debug.Log($"Reachoreo: autostart {d.id} ({(parts.Length > 1 ? parts[1] : "coach")})");
+            if (parts.Length > 1 && parts[1] == "freestyle") StartFreestyle(d); else StartDance(d, 0);
+        }
+
         /// <summary>Freestyle with Reachy, over the whole song: improvise; the Reachys follow you.</summary>
         public void StartFreestyle(DanceInfo d)
         {
@@ -218,7 +238,24 @@ namespace Reachoreo
         {
             state = State.Playing;
             if (song.hasMusicFile && song.songClip != null) { click.Stop(); PlayMusicAt(danceTime); }
+            else if (song.hasMusicFile) Debug.LogWarning($"Reachoreo: {song.title} started before its music was ready ({(song.songLoading ? "still loading" : song.songError ?? "not loaded")}); the music will join in");
         }
+
+        /// <summary>The music should be playing but isn't (it loaded late, or failed): start it at the right place, or
+        /// load it again. Checked twice a second while you dance.</summary>
+        float musicCheckAt;
+        void KeepMusicPlaying()
+        {
+            if (!song.hasMusicFile || Time.unscaledTime < musicCheckAt) return;
+            musicCheckAt = Time.unscaledTime + 0.5f;
+            if (music.isPlaying && music.clip == song.songClip) return;
+            if (song.songClip != null) { Debug.Log("Reachoreo: music joining in at " + danceTime.ToString("0.0") + " s"); click.Stop(); PlayMusicAt(danceTime); }
+            else if (!song.songLoading) StartCoroutine(DanceLibrary.LoadSong(song));
+        }
+
+        /// <summary>For the dance display: a problem with the music the player should know about, or null.</summary>
+        public string MusicProblem => song != null && song.hasMusicFile && !music.isPlaying
+            ? (song.songLoading ? "Loading the music..." : song.songError != null ? "The music couldn't load: " + song.songError : null) : null;
 
         public void StartFreeDance()
         {
@@ -297,7 +334,7 @@ namespace Reachoreo
         {
             if (song.songClip == null) { Debug.LogWarning($"Reachoreo: no song file for {song.title}, playing the click track"); PlayClick(Bpm); return; }
             click.Stop();
-            Debug.Log($"Reachoreo: music {song.title} from {t:0.0} s, game music volume {GameSession.MusicVolume:0.00}" + (GameSession.MusicVolume < 0.05f ? " (turned all the way down in Settings!)" : ""));
+            Debug.Log($"Reachoreo: music {song.title} from {t:0.0} s, game music volume {GameSession.MusicVolume:0.00}, listener volume {AudioListener.volume:0.00}{(AudioListener.pause ? " (paused!)" : "")}" + (GameSession.MusicVolume < 0.05f ? " (turned all the way down in Settings!)" : ""));
             music.clip = song.songClip;
             music.volume = GameSession.MusicVolume;
             music.time = Mathf.Clamp(t + Downbeat, 0f, song.songClip.length - 0.05f);
@@ -351,13 +388,15 @@ namespace Reachoreo
                     return;
             }
 
+            KeepMusicPlaying();
             danceTime = music.isPlaying ? music.time - Downbeat : danceTime + dt;
             elapsed += dt;
             robots.Drive(danceTime);
             if (coach != null && coach.isActiveAndEnabled) coach.PoseFromDance(song.data, danceTime);
             Score(dt);
             LastJudgementAge += dt;
-            bool songOver = song.hasMusicFile && music.clip != null && !music.isPlaying && Time.timeScale > 0f && elapsed > 1f;
+            bool songOver = song.hasMusicFile && music.clip != null && music.clip == song.songClip && !music.isPlaying && Time.timeScale > 0f && elapsed > 1f
+                            && music.time >= music.clip.length - 0.5f;
             if (danceTime >= section.end || songOver) Finish();
         }
 
@@ -450,10 +489,12 @@ namespace Reachoreo
             if (CoachResting) { LastJudgement = ""; ResetBeat(); return; }
 
             float pose = beatMatchSum / beatTrackedFrames;
-            // Movement: if the coach moves, you have to move too (at least 60% as much, measured at the wrists).
-            float move = beatCoachMove > 0.12f ? Mathf.Clamp01(beatPlayerMove / (0.6f * beatCoachMove)) : 1f;
+            // Movement is required: your wrists must travel at least 60 % as far as the coach's (or 25 cm in the count
+            // when the coach moves very little). Holding a matching pose without moving scores nothing: the pose
+            // match counts only as much as you move.
+            float move = beatCoachMove > 0.12f ? Mathf.Clamp01(beatPlayerMove / (0.6f * beatCoachMove)) : Mathf.Clamp01(beatPlayerMove / 0.25f);
             LiveMove = move;
-            float s = pose * (0.35f + 0.65f * move);
+            float s = pose * Mathf.Pow(move, 0.7f);
             lastScore = s;
             judgedBeats++; scoreSum += s;
             Thresholds(out float perfect, out float good, out float ok);

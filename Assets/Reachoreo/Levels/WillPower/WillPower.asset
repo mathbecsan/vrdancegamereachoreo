@@ -1,0 +1,58 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 12081ca435e07481685033e0f5d0a6c0, type: 3}
+  m_Name: WillPower
+  m_EditorClassIdentifier: Assembly-CSharp-Editor::Reachoreo.Levels.EditorTools.LevelSpec
+  danceId: will-power-electronic-ballet
+  title: Will Power (electronic ballet)
+  artist: ATLUS Sound Team (Shacho Remix)
+  style: electronic ballet
+  difficulty: 3
+  localFolder: WillPower
+  songSource: 
+  shipWithGame: 0
+  licenseName: 
+  licenseUrl: 
+  licenseCredit: 
+  character: {fileID: 919132149155446097, guid: c6fbff5a68379430d86721ce1f7bdc80, type: 3}
+  tintCoach: 1
+  coachColor: {r: 0.62, g: 0.5, b: 0.95, a: 1}
+  coachJointColor: {r: 0.95, g: 0.92, b: 1, a: 1}
+  moveSet: 0
+  baseGroove: {fileID: 0}
+  baseGrooveBeats: 2
+  baseGrooveWeight: 1
+  mixamoClips:
+  - {fileID: -203655887218126122, guid: 67ea245e47c4e489fa2242b2b2a775cc, type: 3}
+  - {fileID: -203655887218126122, guid: cd4daf6a565074c46b71c3d8709411ae, type: 3}
+  - {fileID: -203655887218126122, guid: a73bb47d093e240199246fa97c8c9dd1, type: 3}
+  - {fileID: -203655887218126122, guid: 36c0225f113cc4b46b99d39a32de2d17, type: 3}
+  - {fileID: -203655887218126122, guid: 2a755e5d8531c423795f1e63892fa911, type: 3}
+  - {fileID: -203655887218126122, guid: 6263e0ea721a9411aa2de5afa883b11a, type: 3}
+  - {fileID: -203655887218126122, guid: 4ac1cf30898044ef099278cfd90c6777, type: 3}
+  - {fileID: -203655887218126122, guid: fd13a454ab75a45478940db46c881b97, type: 3}
+  - {fileID: -203655887218126122, guid: 21a73a686085044328bda3386e41a3b2, type: 3}
+  - {fileID: -203655887218126122, guid: cd15bbc9f2f2c4a91b3e7081ce9f20af, type: 3}
+  - {fileID: -203655887218126122, guid: 65f463a89e4ec478c93e75a47afc37c8, type: 3}
+  - {fileID: -203655887218126122, guid: 744af65b2b8894a1c8d4eadd05cfc041, type: 3}
+  - {fileID: -203655887218126122, guid: 9e6a0a71ede794648b66c0eee4ae735f, type: 3}
+  - {fileID: -203655887218126122, guid: 9007f52dd1446416a99acb985044fe8e, type: 3}
+  - {fileID: -203655887218126122, guid: 2f743d3e5d12f4fd682ad565e68b5659, type: 3}
+  - {fileID: -203655887218126122, guid: 0c60b9bbe2f384f35a7bbafa64ef7147, type: 3}
+  - {fileID: -203655887218126122, guid: 3a41c1d0d2284432cabb6fb961d0f5e4, type: 3}
+  - {fileID: -203655887218126122, guid: 114f1297ac8054a7699ee887b59a1172, type: 3}
+  - {fileID: -203655887218126122, guid: 11bb5cd5edf024e208f0d38375f8723c, type: 3}
+  - {fileID: -203655887218126122, guid: b86e7a777afc84e34b267994b38e89c9, type: 3}
+  - {fileID: -203655887218126122, guid: 35adce5bcd3774489957c09622f41c4d, type: 3}
+  - {fileID: -203655887218126122, guid: 45b0276d96a814bfdbf1b394d81e2941, type: 3}
+  barsPerMove: 8
+  cueStyle: 0

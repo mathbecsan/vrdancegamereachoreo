@@ -23,144 +23,263 @@ MonoBehaviour:
   crossfade: 0.45
   segments:
   - section: intro
-    clip: {fileID: 4061839508520268033, guid: c6fbff5a68379430d86721ce1f7bdc80, type: 3}
+    clip: {fileID: 4061839508520268033, guid: cdda273c5e33641daa79c27cef212154, type: 3}
     start: 0
     end: 5.9139996
-    clipOffset: 0.6666667
-    speed: 0.80037713
+    clipOffset: 0.5833334
+    speed: 1.3076584
     mirrored: 1
   - section: verse
-    clip: {fileID: 4061839508520268033, guid: c6fbff5a68379430d86721ce1f7bdc80, type: 3}
+    clip: {fileID: 4061839508520268033, guid: 73e1bf5f0fa36433fbf1e6e0a6876572, type: 3}
     start: 5.9139996
-    end: 14.785
-    clipOffset: 0.6666667
-    speed: 0.80037713
+    end: 11.828
+    clipOffset: 0.43333337
+    speed: 0.7891042
     mirrored: 1
   - section: verse
-    clip: {fileID: 4061839508520268033, guid: c6fbff5a68379430d86721ce1f7bdc80, type: 3}
-    start: 14.785
+    clip: {fileID: 4061839508520268033, guid: f08c4a77067b34de7bbc1a10fc4fef32, type: 3}
+    start: 11.828
+    end: 17.742
+    clipOffset: 0.38333336
+    speed: 0.8567417
+    mirrored: 1
+  - section: verse
+    clip: {fileID: 4061839508520268033, guid: ba4802c283aaa4fdab4b8af849a27712, type: 3}
+    start: 17.742
+    end: 22.17753
+    clipOffset: 0.26666668
+    speed: 1.0145626
+    mirrored: 1
+  - section: verse
+    clip: {fileID: 4061839508520268033, guid: eab6200be8ea04ca3ad65b528c7917aa, type: 3}
+    start: 22.17753
     end: 23.656
-    clipOffset: 0.6666667
-    speed: 0.80037713
+    clipOffset: 0
+    speed: 1
     mirrored: 1
   - section: verse
-    clip: {fileID: 4061839508520268033, guid: 51057273d401f439985dce4c832a9698, type: 3}
+    clip: {fileID: 4061839508520268033, guid: 73e1bf5f0fa36433fbf1e6e0a6876572, type: 3}
     start: 23.656
-    end: 35.483498
-    clipOffset: 0.8333334
-    speed: 0.75528544
+    end: 29.56975
+    clipOffset: 0.43333337
+    speed: 0.7891042
     mirrored: 1
   - section: verse
-    clip: {fileID: 4061839508520268033, guid: c6fbff5a68379430d86721ce1f7bdc80, type: 3}
+    clip: {fileID: 4061839508520268033, guid: f08c4a77067b34de7bbc1a10fc4fef32, type: 3}
+    start: 29.56975
+    end: 35.483498
+    clipOffset: 0.38333336
+    speed: 0.8567417
+    mirrored: 1
+  - section: verse
+    clip: {fileID: 4061839508520268033, guid: e39be892db44f4f00908a900ffdb6c60, type: 3}
     start: 35.483498
+    end: 41.397247
+    clipOffset: 0.45000002
+    speed: 0.8116501
+    mirrored: 1
+  - section: verse
+    clip: {fileID: 4061839508520268033, guid: ba4802c283aaa4fdab4b8af849a27712, type: 3}
+    start: 41.397247
+    end: 45.832527
+    clipOffset: 0.26666668
+    speed: 1.0145626
+    mirrored: 1
+  - section: verse
+    clip: {fileID: 4061839508520268033, guid: 3848390b964e642d6a2249739c6fffee, type: 3}
+    start: 45.832527
     end: 47.310997
-    clipOffset: 0.6666667
-    speed: 0.80037713
+    clipOffset: 0
+    speed: 1
     mirrored: 1
   - section: chorus
-    clip: {fileID: 4061839508520268033, guid: 51057273d401f439985dce4c832a9698, type: 3}
+    clip: {fileID: 4061839508520268033, guid: 2ac0260bb0902444090342d90c5d53f2, type: 3}
     start: 47.310997
     end: 56.182
-    clipOffset: 0.8333334
-    speed: 0.75528544
+    clipOffset: 0.3
+    speed: 0.74401253
     mirrored: 1
   - section: chorus
-    clip: {fileID: 4061839508520268033, guid: 51057273d401f439985dce4c832a9698, type: 3}
+    clip: {fileID: 4061839508520268033, guid: 8f3915c569d3a4c2eb6496a7a094688a, type: 3}
     start: 56.182
-    end: 65.053
-    clipOffset: 0.8333334
-    speed: 0.75528544
-    mirrored: 1
-  - section: verse
-    clip: {fileID: 4061839508520268033, guid: c6fbff5a68379430d86721ce1f7bdc80, type: 3}
-    start: 65.053
-    end: 76.8805
-    clipOffset: 0.6666667
-    speed: 0.80037713
-    mirrored: 1
-  - section: verse
-    clip: {fileID: 4061839508520268033, guid: c6fbff5a68379430d86721ce1f7bdc80, type: 3}
-    start: 76.8805
-    end: 88.708
-    clipOffset: 0.6666667
-    speed: 0.80037713
+    end: 63.57453
+    clipOffset: 0.26666668
+    speed: 0.8116501
     mirrored: 1
   - section: chorus
-    clip: {fileID: 4061839508520268033, guid: 51057273d401f439985dce4c832a9698, type: 3}
+    clip: {fileID: 4061839508520268033, guid: 4cc7e8df093c4402bb21e21ace61a662, type: 3}
+    start: 63.57453
+    end: 65.053
+    clipOffset: 0
+    speed: 1
+    mirrored: 1
+  - section: verse
+    clip: {fileID: 4061839508520268033, guid: 0bd3902eda90947fe84eec4dafd7d08f, type: 3}
+    start: 65.053
+    end: 70.96675
+    clipOffset: 1.2833334
+    speed: 0.74401253
+    mirrored: 1
+  - section: verse
+    clip: {fileID: 4061839508520268033, guid: 8257cc7f91deb47cfb305ad10db3a290, type: 3}
+    start: 70.96675
+    end: 76.8805
+    clipOffset: 0.8833334
+    speed: 1.2851126
+    mirrored: 1
+  - section: verse
+    clip: {fileID: 4061839508520268033, guid: b1cbe1d08b27044008b1569d24c7821d, type: 3}
+    start: 76.8805
+    end: 82.79425
+    clipOffset: 1.0500001
+    speed: 1.3752959
+    mirrored: 1
+  - section: verse
+    clip: {fileID: 4061839508520268033, guid: c0cb0cb1883ec41e093eecc9a10472e1, type: 3}
+    start: 82.79425
+    end: 87.22953
+    clipOffset: 0.3
+    speed: 0.8116501
+    mirrored: 1
+  - section: verse
+    clip: {fileID: 4061839508520268033, guid: eab6200be8ea04ca3ad65b528c7917aa, type: 3}
+    start: 87.22953
+    end: 88.708
+    clipOffset: 0
+    speed: 1
+    mirrored: 1
+  - section: chorus
+    clip: {fileID: 4061839508520268033, guid: 2ac0260bb0902444090342d90c5d53f2, type: 3}
     start: 88.708
     end: 97.578995
-    clipOffset: 0.8333334
-    speed: 0.75528544
+    clipOffset: 0.3
+    speed: 0.74401253
     mirrored: 1
   - section: chorus
-    clip: {fileID: 4061839508520268033, guid: 51057273d401f439985dce4c832a9698, type: 3}
+    clip: {fileID: 4061839508520268033, guid: 8f3915c569d3a4c2eb6496a7a094688a, type: 3}
     start: 97.578995
+    end: 104.97153
+    clipOffset: 0.26666668
+    speed: 0.8116501
+    mirrored: 1
+  - section: chorus
+    clip: {fileID: 4061839508520268033, guid: 3848390b964e642d6a2249739c6fffee, type: 3}
+    start: 104.97153
     end: 106.45
-    clipOffset: 0.8333334
-    speed: 0.75528544
+    clipOffset: 0
+    speed: 1
     mirrored: 1
   - section: bridge
-    clip: {fileID: 4061839508520268033, guid: 51057273d401f439985dce4c832a9698, type: 3}
+    clip: {fileID: 4061839508520268033, guid: f08c4a77067b34de7bbc1a10fc4fef32, type: 3}
     start: 106.45
-    end: 121.2345
-    clipOffset: 0.8333334
-    speed: 0.75528544
+    end: 112.3638
+    clipOffset: 0.38333336
+    speed: 0.8567417
     mirrored: 1
   - section: bridge
-    clip: {fileID: 4061839508520268033, guid: 51057273d401f439985dce4c832a9698, type: 3}
-    start: 121.2345
+    clip: {fileID: 4061839508520268033, guid: 73e1bf5f0fa36433fbf1e6e0a6876572, type: 3}
+    start: 112.3638
+    end: 118.277596
+    clipOffset: 0.43333337
+    speed: 0.7891042
+    mirrored: 1
+  - section: bridge
+    clip: {fileID: 4061839508520268033, guid: ba4802c283aaa4fdab4b8af849a27712, type: 3}
+    start: 118.277596
+    end: 124.1914
+    clipOffset: 0.26666668
+    speed: 1.0145626
+    mirrored: 1
+  - section: bridge
+    clip: {fileID: 4061839508520268033, guid: 8257cc7f91deb47cfb305ad10db3a290, type: 3}
+    start: 124.1914
+    end: 130.1052
+    clipOffset: 0.8833334
+    speed: 1.2851126
+    mirrored: 1
+  - section: bridge
+    clip: {fileID: 4061839508520268033, guid: f08c4a77067b34de7bbc1a10fc4fef32, type: 3}
+    start: 130.1052
+    end: 134.54053
+    clipOffset: 0.38333336
+    speed: 0.8567417
+    mirrored: 1
+  - section: bridge
+    clip: {fileID: 4061839508520268033, guid: 4cc7e8df093c4402bb21e21ace61a662, type: 3}
+    start: 134.54053
     end: 136.019
-    clipOffset: 0.8333334
-    speed: 0.75528544
+    clipOffset: 0
+    speed: 1
     mirrored: 1
   - section: verse
-    clip: {fileID: 4061839508520268033, guid: c6fbff5a68379430d86721ce1f7bdc80, type: 3}
+    clip: {fileID: 4061839508520268033, guid: e39be892db44f4f00908a900ffdb6c60, type: 3}
     start: 136.019
-    end: 144.89
-    clipOffset: 0.6666667
-    speed: 0.80037713
+    end: 141.933
+    clipOffset: 0.45000002
+    speed: 0.8116501
     mirrored: 1
   - section: verse
-    clip: {fileID: 4061839508520268033, guid: c6fbff5a68379430d86721ce1f7bdc80, type: 3}
-    start: 144.89
+    clip: {fileID: 4061839508520268033, guid: cdda273c5e33641daa79c27cef212154, type: 3}
+    start: 141.933
+    end: 147.847
+    clipOffset: 0.5833334
+    speed: 1.3076584
+    mirrored: 1
+  - section: verse
+    clip: {fileID: 4061839508520268033, guid: 0bd3902eda90947fe84eec4dafd7d08f, type: 3}
+    start: 147.847
+    end: 152.28253
+    clipOffset: 1.2833334
+    speed: 0.74401253
+    mirrored: 1
+  - section: verse
+    clip: {fileID: 4061839508520268033, guid: eab6200be8ea04ca3ad65b528c7917aa, type: 3}
+    start: 152.28253
     end: 153.761
-    clipOffset: 0.6666667
-    speed: 0.80037713
+    clipOffset: 0
+    speed: 1
     mirrored: 1
   - section: finale
-    clip: {fileID: 4061839508520268033, guid: 51057273d401f439985dce4c832a9698, type: 3}
+    clip: {fileID: 4061839508520268033, guid: 2ac0260bb0902444090342d90c5d53f2, type: 3}
     start: 153.761
     end: 165.58875
-    clipOffset: 0.8333334
-    speed: 0.75528544
+    clipOffset: 0.3
+    speed: 0.74401253
     mirrored: 1
   - section: finale
-    clip: {fileID: 4061839508520268033, guid: 51057273d401f439985dce4c832a9698, type: 3}
+    clip: {fileID: 4061839508520268033, guid: 8f3915c569d3a4c2eb6496a7a094688a, type: 3}
     start: 165.58875
     end: 177.4165
-    clipOffset: 0.8333334
-    speed: 0.75528544
+    clipOffset: 0.26666668
+    speed: 0.8116501
     mirrored: 1
   - section: finale
-    clip: {fileID: 4061839508520268033, guid: 51057273d401f439985dce4c832a9698, type: 3}
+    clip: {fileID: 4061839508520268033, guid: 5e9d544e7c9304770a28f97758caf9d1, type: 3}
     start: 177.4165
     end: 189.24426
-    clipOffset: 0.8333334
-    speed: 0.75528544
+    clipOffset: 0.20000002
+    speed: 1.1723834
     mirrored: 1
   - section: finale
-    clip: {fileID: 4061839508520268033, guid: 51057273d401f439985dce4c832a9698, type: 3}
+    clip: {fileID: 4061839508520268033, guid: e39be892db44f4f00908a900ffdb6c60, type: 3}
     start: 189.24426
+    end: 199.59354
+    clipOffset: 0.45000002
+    speed: 0.8116501
+    mirrored: 1
+  - section: finale
+    clip: {fileID: 4061839508520268033, guid: 3848390b964e642d6a2249739c6fffee, type: 3}
+    start: 199.59354
     end: 201.072
-    clipOffset: 0.8333334
-    speed: 0.75528544
+    clipOffset: 0
+    speed: 1
     mirrored: 1
   - section: outro
-    clip: {fileID: 4061839508520268033, guid: c6fbff5a68379430d86721ce1f7bdc80, type: 3}
+    clip: {fileID: 4061839508520268033, guid: cdda273c5e33641daa79c27cef212154, type: 3}
     start: 201.072
     end: 9999
-    clipOffset: 0.6666667
-    speed: 0.80037713
+    clipOffset: 0.5833334
+    speed: 1.3076584
     mirrored: 1
   cues:
   - time: 0
