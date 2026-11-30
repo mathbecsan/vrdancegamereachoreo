@@ -2,6 +2,9 @@ using System;
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
+using UnityEngine.InputSystem;
+using UnityEngine.InputSystem.Controls;
+using UnityEngine.InputSystem.XR;
 using UnityEngine.UI;
 
 namespace Reachoreo
@@ -39,7 +42,13 @@ namespace Reachoreo
         string current;
 
         Canvas menu, hud;
-        RectTransform content;
+        RectTransform menuRoot, content, titleBar, exitDialog;
+        MenuDecor decor;
+        int navDir;                 // +1 forward (Go), -1 back (Back, Home): which way screens slide
+        Coroutine screenAnim, menuAnim, resumeRoutine;
+        RectTransform animOut;
+        bool menuClosing;
+        int resumeCount;            // 3, 2, 1 after Resume (0: not counting)
         TextMeshProUGUI headerTitle;
         Button navBack, navHome, navSettings, navContinue;
         RectTransform exitConfirm;
@@ -52,7 +61,7 @@ namespace Reachoreo
 
         // HUD
         TextMeshProUGUI hudPhrase, hudTime, hudBig, hudSmall;
-        RectTransform hudFill, hudPlayRow, hudPauseRow, hudMeter; Image hudMeterImg;
+        RectTransform hudFill, hudPlayRow, hudPauseRow, hudMeter, hudRoot, hudHead; Image hudMeterImg;
         Button hudEnd;
 
         void Awake()
@@ -87,20 +96,27 @@ namespace Reachoreo
 
         // ================= Navigation =================
 
-        void Go(string id) { if (current != null) history.Push(current); Show(id); }
+        void Go(string id) { if (current != null) history.Push(current); navDir = 1; Show(id); }
 
-        void Back() { if (history.Count > 0) Show(history.Pop()); else Show("main"); }
+        void Back() { navDir = -1; if (history.Count > 0) Show(history.Pop()); else Show("main"); }
 
-        void Home() { history.Clear(); director.ToMenu(); Show("main"); }
+        void Home() { CancelResume(); history.Clear(); director.ToMenu(); navDir = -1; Show("main"); }
 
         void Show(string id)
         {
+            string prevId = current;
+            bool wasHidden = !menu.gameObject.activeSelf || menuClosing;
             current = id;
+            if (menuClosing) { StopCoroutine(menuAnim); menuClosing = false; ResetMenuRoot(); }
             menu.gameObject.SetActive(true); hud.gameObject.SetActive(false);
             exitConfirm.gameObject.SetActive(false);
-            foreach (var s in screens.Values) s.root.gameObject.SetActive(s.id == id);
+            var from = !wasHidden && prevId != null && prevId != id && screens.ContainsKey(prevId) ? screens[prevId].root : null;
+            foreach (var s in screens.Values) s.root.gameObject.SetActive(s.id == id || s.root == from);
             var sc = screens[id];
             headerTitle.text = sc.title;
+            Transition(from, sc.root, navDir == 0 ? 1 : navDir, id);
+            if (wasHidden) OpenMenu();
+            navDir = 0;
             navBack.gameObject.SetActive(sc.back && history.Count > 0);
             navHome.gameObject.SetActive(sc.home);
             navSettings.gameObject.SetActive(sc.settings && id != "settings");
@@ -131,6 +147,7 @@ namespace Reachoreo
                 if (liveTimer > 0.25f) { liveTimer = 0f; Refresh(); }
             }
             if (hud != null && hud.gameObject.activeSelf) UpdateHud();
+            if (MenuButtonPressed()) TogglePause();
             if (current == "calibrate" && menu.gameObject.activeSelf) CalibrationTick(Time.unscaledDeltaTime);
         }
 
@@ -139,29 +156,58 @@ namespace Reachoreo
         void BuildMenu(Transform anchor)
         {
             menu = UiKit.WorldCanvas(anchor, "Menu", new Vector2(1120, 700), menuPosition, Quaternion.identity);
-            var bg = UiKit.Box(menu.transform, "Background"); UiKit.Stretch(bg); UiKit.Fill(bg, UiKit.Bg);
-            var col = UiKit.VStack(menu.transform, "Layout", 14, 28); UiKit.Stretch(col);
+            UiSounds.Attach(menu.transform);
+            // Everything sits in one root, so the whole panel can grow in and shrink away.
+            menuRoot = UiKit.Box(menu.transform, "Root"); UiKit.Stretch(menuRoot);
+            var bg = UiKit.Box(menuRoot, "Background"); UiKit.Stretch(bg); UiKit.Fill(bg, UiKit.Bg);
+
+            // Bauhaus shapes behind the screens: they drift, and glide to a new arrangement on every screen.
+            var deco = UiKit.Box(menuRoot, "Decor"); UiKit.Stretch(deco, 6); deco.gameObject.AddComponent<RectMask2D>();
+            decor = deco.gameObject.AddComponent<MenuDecor>();
+            Color A(Color c, float a) => new Color(c.r, c.g, c.b, a);
+            decor.Add(UiKit.Deco(deco, UiKit.Circle, A(UiKit.Coral, 0.07f), new Vector2(560, 560), new Vector2(480, 230)).rectTransform, 0f);
+            decor.Add(UiKit.Deco(deco, UiKit.Circle, A(UiKit.Teal, 0.10f), new Vector2(330, 330), new Vector2(-520, -330)).rectTransform, 0f);
+            decor.Add(UiKit.Deco(deco, UiKit.Triangle, A(UiKit.Warn, 0.06f), new Vector2(230, 200), new Vector2(-250, 290), 14f).rectTransform, 2f);
+            decor.Add(UiKit.Deco(deco, null, A(UiKit.Cream, 0.035f), new Vector2(150, 150), new Vector2(400, -300), 20f).rectTransform, -1.5f);
+            decor.Add(UiKit.Deco(deco, null, A(UiKit.Warn, 0.22f), new Vector2(240, 7), new Vector2(-200, -318), 0f).rectTransform, 0f);
+
+            var col = UiKit.VStack(menuRoot, "Layout", 14, 28); UiKit.Stretch(col);
 
             var header = UiKit.HStack(col, "Header", 12); UiKit.Size(header, h: 48);
             headerTitle = UiKit.Text(header, "", 30, UiKit.Ink, true, TextAlignmentOptions.MidlineLeft); UiKit.Size(headerTitle, flexW: 1, h: 48);
-            var mark = UiKit.Text(header, "REACHOREO", 20, UiKit.Coral, true, TextAlignmentOptions.MidlineRight); UiKit.Size(mark, 220, 48);
+            // A red bar that draws itself under each screen's title.
+            titleBar = UiKit.Box(header, "Title Bar"); titleBar.gameObject.AddComponent<LayoutElement>().ignoreLayout = true;
+            titleBar.anchorMin = titleBar.anchorMax = new Vector2(0f, 0f); titleBar.pivot = new Vector2(0f, 0.5f);
+            titleBar.anchoredPosition = new Vector2(0f, -2f); titleBar.sizeDelta = new Vector2(0f, 5f);
+            titleBar.gameObject.AddComponent<Image>().color = UiKit.Coral;
+            // The mark: a circle, a square and a triangle in the three primaries, then the name.
+            var shapes = UiKit.HStack(header, "Mark shapes", 6, 0, TextAnchor.MiddleRight); UiKit.Size(shapes, 74, 48);
+            foreach (var (sp, c) in new[] { (UiKit.Circle, UiKit.Coral), ((Sprite)null, UiKit.Warn), (UiKit.Triangle, UiKit.Teal) })
+            {
+                var d = UiKit.Box(shapes, "Shape"); UiKit.Size(d, 18, 18);
+                var img = d.gameObject.AddComponent<Image>(); img.sprite = sp; img.color = c; img.raycastTarget = false;
+            }
+            var mark = UiKit.Text(header, "REACHOREO", 20, UiKit.Ink, true, TextAlignmentOptions.MidlineRight); UiKit.Size(mark, 150, 48);
 
             content = UiKit.Box(col, "Content"); UiKit.Size(content, flexW: 1, flexH: 1);
 
             var nav = UiKit.HStack(col, "Nav", 12); UiKit.Size(nav, h: 64);
             navBack = UiKit.Button(nav, "Back", Back, UiKit.Style.Secondary, 150);
+            navBack.GetComponent<ButtonFx>().clickSound = UiSounds.Kind.Back;
             navHome = UiKit.Button(nav, "Home", Home, UiKit.Style.Secondary, 150);
+            navHome.GetComponent<ButtonFx>().clickSound = UiSounds.Kind.Back;
             navSettings = UiKit.Button(nav, "Settings", () => Go("settings"), UiKit.Style.Secondary, 170);
             UiKit.Spacer(nav);
             navContinue = UiKit.Button(nav, "Continue", () => { var s = screens[current]; s.onContinue?.Invoke(); }, UiKit.Style.Primary, 260);
 
-            BuildMain(); BuildFreestyle(); BuildExpressions(); BuildSongs(); BuildConfig(); BuildPre(); BuildHowTo(); BuildSettings(); BuildSummary(); BuildPlaces(); BuildCalibration();
+            BuildMain(); BuildFreestyle(); BuildExpressions(); BuildSongs(); BuildConfig(); BuildPre(); BuildHowTo(); BuildSettings(); BuildSummary(); BuildPlaces(); BuildCalibration(); BuildPause();
             BuildExitConfirm();
         }
 
         Screen NewScreen(string id, string title)
         {
             var root = UiKit.Box(content, "Screen " + id); UiKit.Stretch(root);
+            root.gameObject.AddComponent<CanvasGroup>();
             var s = new Screen { id = id, title = title, root = root };
             screens[id] = s;
             return s;
@@ -200,7 +246,7 @@ namespace Reachoreo
             var icons = UiKit.HStack(buttons, "Icons", 18, 0, TextAnchor.MiddleRight); UiKit.Size(icons, h: 96, flexW: 1);
             UiKit.Spacer(icons, false);
             UiKit.IconButton(icons, UiKit.Icon.Target, "Line me up", () => { var a = director.GetComponent<PlayerAnchor>(); if (a != null) a.Realign(); });
-            UiKit.IconButton(icons, UiKit.Icon.Exit, "Exit", () => exitConfirm.gameObject.SetActive(true));
+            UiKit.IconButton(icons, UiKit.Icon.Exit, "Exit", ShowExitConfirm);
         }
 
         // ---------- Freestyle with Reachy: its three modes ----------
@@ -381,6 +427,7 @@ namespace Reachoreo
         int songPage, songPages = 1;
         const int SongsPerPage = 4;
         TextMeshProUGUI songPageText;
+        string songGridKey;
 
         void RefreshSongGrid()
         {
@@ -397,6 +444,15 @@ namespace Reachoreo
                 card.gameObject.SetActive(onPage);
                 UiKit.SetSelected(card, d == GameSession.Song, new Color(0.34f, 0.22f, 0.19f, 1f));
                 if (onPage) shown++;
+            }
+            // A new page or filter: its cards pop in one after another.
+            string key = filter + "/" + songPage;
+            if (key != songGridKey)
+            {
+                if (songGridKey != null && menu.gameObject.activeSelf) UiSounds.Play(UiSounds.Kind.Whoosh, 0.4f);
+                songGridKey = key;
+                int i = 0;
+                foreach (var (card, _) in songCards) if (card.gameObject.activeSelf) card.GetComponent<ButtonFx>()?.Appear(0.02f + 0.05f * i++);
             }
             songEmpty.text = shown > 0 ? "" : filter == "Favorites"
                 ? "No favorites yet. Select a song and press \"Save to favorites\"."
@@ -585,6 +641,7 @@ namespace Reachoreo
             Heading(c1, "Audio");
             VolumeRow(c1, "Music", () => GameSession.MusicVolume, v => { GameSession.MusicVolume = v; director.ApplySettings(); });
             VolumeRow(c1, "Reachy sounds", () => GameSession.RobotVolume, v => GameSession.RobotVolume = v);
+            VolumeRow(c1, "Menu sounds", () => GameSession.UiVolume, v => GameSession.UiVolume = v);
             Heading(c1, "Movement");
             Choice(s, c1, "Sync tolerance", new[] { "Relaxed", "Normal", "Strict" }, () => (int)GameSession.Tolerance, v => { GameSession.Tolerance = (SyncTolerance)v; GameSession.Save(); }, 200);
             Choice(s, c1, "Coach view", new[] { "Back to you", "Facing you" }, () => director.coach != null && director.coach.facing == DanceCoach.Facing.FacingYou ? 1 : 0,
@@ -824,14 +881,16 @@ namespace Reachoreo
 
         void BuildExitConfirm()
         {
-            exitConfirm = UiKit.Box(menu.transform, "Exit Confirm"); UiKit.Stretch(exitConfirm);
+            exitConfirm = UiKit.Box(menuRoot, "Exit Confirm"); UiKit.Stretch(exitConfirm);
             UiKit.Fill(exitConfirm, new Color(0, 0, 0, 0.6f), false);
             var p = UiKit.Panel(exitConfirm, "Dialog", UiKit.Card, 30, 18);
+            exitDialog = p;
             p.anchorMin = p.anchorMax = new Vector2(0.5f, 0.5f); p.sizeDelta = new Vector2(520, 250);
             UiKit.Size(UiKit.Text(p, "Leave Reachoreo?", 32, UiKit.Ink, true, TextAlignmentOptions.Center), h: 50);
             UiKit.Size(UiKit.Text(p, "Your settings and favorites are saved.", 20, UiKit.Mute, false, TextAlignmentOptions.Center), h: 30);
             var b = UiKit.HStack(p, "Buttons", 14, 0, TextAnchor.MiddleCenter); UiKit.Size(b, h: 70);
-            UiKit.Button(b, "Stay", () => exitConfirm.gameObject.SetActive(false), UiKit.Style.Secondary, 200, 64);
+            var stay = UiKit.Button(b, "Stay", () => exitConfirm.gameObject.SetActive(false), UiKit.Style.Secondary, 200, 64);
+            stay.GetComponent<ButtonFx>().clickSound = UiSounds.Kind.Back;
             UiKit.Button(b, "Exit", () => { GameSession.Save(); Application.Quit(); }, UiKit.Style.Primary, 200, 64);
             exitConfirm.gameObject.SetActive(false);
         }
@@ -841,15 +900,19 @@ namespace Reachoreo
         void BuildHud(Transform anchor)
         {
             hud = UiKit.WorldCanvas(anchor, "Dance HUD", new Vector2(640, 250), hudPosition, Quaternion.Euler(hudTilt, 0, 0));
-            var bg = UiKit.Box(hud.transform, "Background"); UiKit.Stretch(bg); UiKit.Fill(bg, new Color(0.09f, 0.09f, 0.10f, 0.82f));
-            var col = UiKit.VStack(hud.transform, "Layout", 8, 18); UiKit.Stretch(col);
+            hudRoot = UiKit.Box(hud.transform, "Root"); UiKit.Stretch(hudRoot);
+            var bg = UiKit.Box(hudRoot, "Background"); UiKit.Stretch(bg); UiKit.Fill(bg, new Color(0.075f, 0.075f, 0.085f, 0.86f));
+            UiKit.Deco(hudRoot, null, UiKit.Coral, Vector2.zero, Vector2.zero).rectTransform.SetTopStrip(6f, 16f);
+            var col = UiKit.VStack(hudRoot, "Layout", 8, 18); UiKit.Stretch(col);
             var top = UiKit.HStack(col, "Top", 10); UiKit.Size(top, h: 30);
             hudPhrase = UiKit.Text(top, "", 19, UiKit.Mute, false, TextAlignmentOptions.MidlineLeft); UiKit.Size(hudPhrase, flexW: 1, h: 30);
             hudPhrase.enableAutoSizing = true; hudPhrase.fontSizeMin = 13; hudPhrase.fontSizeMax = 19;
             hudTime = UiKit.Text(top, "", 19, UiKit.Mute, false, TextAlignmentOptions.MidlineRight); UiKit.Size(hudTime, 160, 30);
             var track = UiKit.Box(col, "Progress"); UiKit.Size(track, h: 10); UiKit.Fill(track, UiKit.CardDim);
             hudFill = UiKit.Box(track, "Fill"); hudFill.anchorMin = Vector2.zero; hudFill.anchorMax = new Vector2(0, 1); hudFill.offsetMin = hudFill.offsetMax = Vector2.zero;
-            UiKit.Fill(hudFill, UiKit.Coral);
+            UiKit.Fill(hudFill, UiKit.Coral, false);
+            hudHead = UiKit.Deco(track, UiKit.Circle, UiKit.Warn, new Vector2(20, 20), Vector2.zero).rectTransform;
+            hudHead.anchorMin = hudHead.anchorMax = new Vector2(0f, 0.5f);
             var mid = UiKit.HStack(col, "Mid", 10); UiKit.Size(mid, h: 80);
             hudBig = UiKit.Text(mid, "", 52, UiKit.Ink, true, TextAlignmentOptions.MidlineLeft); UiKit.Size(hudBig, flexW: 1, h: 80);
             hudSmall = UiKit.Text(mid, "", 20, UiKit.Mute, false, TextAlignmentOptions.MidlineRight); UiKit.Size(hudSmall, 200, 80);
@@ -857,15 +920,15 @@ namespace Reachoreo
             UiKit.Size(UiKit.Text(meter, "ARM MATCH", 14, UiKit.Mute, true, TextAlignmentOptions.MidlineLeft), 110, 18);
             var mtrack = UiKit.Box(meter, "Track"); UiKit.Size(mtrack, flexW: 1, h: 10); UiKit.Fill(mtrack, UiKit.CardDim);
             hudMeter = UiKit.Box(mtrack, "Fill"); hudMeter.anchorMin = Vector2.zero; hudMeter.anchorMax = new Vector2(0, 1); hudMeter.offsetMin = hudMeter.offsetMax = Vector2.zero;
-            hudMeterImg = UiKit.Fill(hudMeter, UiKit.Teal);
+            hudMeterImg = UiKit.Fill(hudMeter, UiKit.Teal, false);
 
             hudPlayRow = UiKit.HStack(col, "Play Row", 10); UiKit.Size(hudPlayRow, h: 60);
-            UiKit.Button(hudPlayRow, "Pause", () => { director.Pause(); }, UiKit.Style.Secondary, 180, 56);
+            UiKit.Button(hudPlayRow, "Pause", PauseGame, UiKit.Style.Secondary, 180, 56);
             UiKit.Spacer(hudPlayRow);
             hudEnd = UiKit.Button(hudPlayRow, "End free dance", Home, UiKit.Style.Secondary, 240, 56);
 
             hudPauseRow = UiKit.HStack(col, "Pause Row", 10); UiKit.Size(hudPauseRow, h: 60);
-            UiKit.Button(hudPauseRow, "Resume", () => director.Resume(), UiKit.Style.Primary, 180, 56);
+            UiKit.Button(hudPauseRow, "Resume", ResumeGame, UiKit.Style.Primary, 180, 56);
             UiKit.Button(hudPauseRow, "Restart", () => director.Restart(), UiKit.Style.Secondary, 180, 56);
             UiKit.Button(hudPauseRow, "Quit to menu", Home, UiKit.Style.Secondary, 220, 56);
             hud.gameObject.SetActive(false);
@@ -873,10 +936,18 @@ namespace Reachoreo
 
         public void HideForDance() { history.Clear(); history.Push("main"); HideMenuForDance(); }
 
+        void ShowHud()
+        {
+            if (hud.gameObject.activeSelf) return;
+            hud.gameObject.SetActive(true);
+            StartCoroutine(UiAnim.PopIn(hudRoot, 0.28f, 0.9f));
+        }
+
         void HideMenuForDance()
         {
-            menu.gameObject.SetActive(false);
-            hud.gameObject.SetActive(true);
+            ShowHud();
+            UiSounds.Play(UiSounds.Kind.Go, 0.8f);
+            CloseMenu();
         }
 
         void StartPerformance()
@@ -923,7 +994,13 @@ namespace Reachoreo
             bool paused = st == PerformanceDirector.State.Paused;
             bool free = director.section == null;
             hudPlayRow.gameObject.SetActive(!paused);
-            hudPauseRow.gameObject.SetActive(paused);
+            hudPauseRow.gameObject.SetActive(false);   // paused: the pause screen opens in front of you instead
+            if (resumeCount > 0)
+            {
+                hudBig.text = resumeCount.ToString(); hudBig.fontSize = 60; hudBig.color = UiKit.Coral;
+                hudSmall.text = "Back in"; hudPhrase.text = director.song != null ? director.song.title : "";
+                return;
+            }
             hudEnd.gameObject.SetActive(free);
             UiKit.SetLabel(hudEnd, director.Following ? "End follow me" : "End free dance");
 
@@ -936,6 +1013,7 @@ namespace Reachoreo
                                : (Time.unscaledTime % 12f < 4f ? "Free dance: " + (director.song != null ? director.song.title : "") + " · move however you like" : buttons);
                 hudTime.text = Clock(director.Elapsed);
                 hudFill.anchorMax = new Vector2(0, 1);
+                hudHead.anchorMin = hudHead.anchorMax = new Vector2(0f, 0.5f);
                 hudBig.text = paused ? "Paused" : "";
                 hudSmall.text = "";
                 if (director.Following && director.link != null)
@@ -949,6 +1027,7 @@ namespace Reachoreo
             hudPhrase.text = song.PhraseAt(director.DanceTime);
             hudTime.text = Clock(director.DanceTime - sec.start) + " / " + Clock(sec.end - sec.start);
             hudFill.anchorMax = new Vector2(director.Progress01, 1);
+            hudHead.anchorMin = hudHead.anchorMax = new Vector2(director.Progress01, 0.5f);
             if (paused) { hudBig.text = "Paused"; hudBig.color = UiKit.Ink; hudSmall.text = ""; return; }
             if (st == PerformanceDirector.State.Loading) { hudBig.text = "Loading song"; hudBig.color = UiKit.Mute; hudSmall.text = ""; return; }
             if (st == PerformanceDirector.State.CountIn)
@@ -965,6 +1044,222 @@ namespace Reachoreo
             hudBig.color = j == "Perfect" ? UiKit.Coral : j == "Good" ? UiKit.Teal : j == "Miss" || j == "Not tracked" ? UiKit.Faint : UiKit.Ink;
             hudSmall.text = director.Freestyle ? "Freestyle: keep moving, try new moves, make Reachy dance" : director.CoachResting ? "Rest, get ready" : "";
         }
+
+        // ================= Motion: screens, panel, dialogs =================
+
+        /// <summary>The new screen slides in from the side you're heading (right going forward, left going back) and
+        /// fades up while the old one slides away; its buttons pop in one after another.</summary>
+        void Transition(RectTransform from, RectTransform to, int dir, string id)
+        {
+            if (screenAnim != null)
+            {
+                StopCoroutine(screenAnim); screenAnim = null;
+                if (animOut != null && animOut != to && animOut != from) { animOut.gameObject.SetActive(false); ResetScreen(animOut); }
+            }
+            ResetScreen(to);
+            animOut = from;
+            screenAnim = StartCoroutine(DoTransition(from, to, dir));
+            if (decor != null) decor.SetScreen(id);
+            if (from != null) UiSounds.Play(UiSounds.Kind.Whoosh, 0.6f);
+            int i = 0;
+            foreach (var fx in to.GetComponentsInChildren<ButtonFx>(false)) fx.Appear(0.07f + Mathf.Min(i++, 14) * 0.024f);
+        }
+
+        static void ResetScreen(RectTransform r)
+        {
+            var g = UiAnim.Group(r); g.alpha = 1f; g.blocksRaycasts = true; g.interactable = true;
+            r.anchoredPosition = Vector2.zero;
+        }
+
+        System.Collections.IEnumerator DoTransition(RectTransform from, RectTransform to, int dir)
+        {
+            var gt = UiAnim.Group(to); var gf = from != null ? UiAnim.Group(from) : null;
+            if (gf != null) { gf.blocksRaycasts = false; gf.interactable = false; }
+            const float T = 0.32f;
+            float titleW = Mathf.Min(headerTitle.preferredWidth, 760f);
+            for (float e = 0f; e < T; e += Time.unscaledDeltaTime)
+            {
+                float k = e / T;
+                gt.alpha = UiAnim.OutCubic(k * 1.25f);
+                to.anchoredPosition = new Vector2(dir * 80f * (1f - UiAnim.OutCubic(k)), 0f);
+                if (from != null)
+                {
+                    float ko = Mathf.Clamp01(k / 0.6f);
+                    gf.alpha = 1f - ko;
+                    from.anchoredPosition = new Vector2(-dir * 60f * UiAnim.InCubic(ko), 0f);
+                }
+                headerTitle.alpha = UiAnim.OutCubic(k * 1.5f);
+                titleBar.sizeDelta = new Vector2(titleW * UiAnim.OutCubic(Mathf.Clamp01((k - 0.15f) / 0.85f)), 5f);
+                yield return null;
+            }
+            ResetScreen(to); headerTitle.alpha = 1f; titleBar.sizeDelta = new Vector2(titleW, 5f);
+            if (from != null) { from.gameObject.SetActive(false); ResetScreen(from); }
+            animOut = null; screenAnim = null;
+        }
+
+        void ResetMenuRoot()
+        {
+            var g = UiAnim.Group(menuRoot); g.alpha = 1f; g.blocksRaycasts = true; menuRoot.localScale = Vector3.one;
+        }
+
+        /// <summary>The menu panel grows in (from 92 %) and fades up.</summary>
+        void OpenMenu()
+        {
+            if (menuAnim != null) StopCoroutine(menuAnim);
+            menuClosing = false; ResetMenuRoot();
+            UiSounds.Play(UiSounds.Kind.Open, 0.7f);
+            menuAnim = StartCoroutine(UiAnim.PopIn(menuRoot, 0.3f, 0.92f));
+        }
+
+        /// <summary>The menu panel shrinks away and fades out, then hides.</summary>
+        void CloseMenu()
+        {
+            if (!menu.gameObject.activeSelf) return;
+            if (menuAnim != null) StopCoroutine(menuAnim);
+            menuClosing = true;
+            menuAnim = StartCoroutine(CloseRoutine());
+        }
+
+        System.Collections.IEnumerator CloseRoutine()
+        {
+            var g = UiAnim.Group(menuRoot); g.blocksRaycasts = false;
+            const float T = 0.2f;
+            for (float e = 0f; e < T; e += Time.unscaledDeltaTime)
+            {
+                float k = e / T;
+                g.alpha = 1f - UiAnim.OutCubic(k);
+                menuRoot.localScale = Vector3.one * Mathf.Lerp(1f, 0.93f, UiAnim.OutCubic(k));
+                yield return null;
+            }
+            menu.gameObject.SetActive(false);
+            ResetMenuRoot();
+            menuClosing = false; menuAnim = null;
+        }
+
+        void ShowExitConfirm()
+        {
+            exitConfirm.gameObject.SetActive(true);
+            UiSounds.Play(UiSounds.Kind.Open, 0.8f);
+            StartCoroutine(UiAnim.PopIn(exitDialog, 0.26f, 0.85f));
+        }
+
+        // ================= Pause =================
+
+        /// <summary>Paused: a full panel in front of you (not the small one at your waist): resume with a 3-2-1,
+        /// restart, change the volume, another song, or the main menu.</summary>
+        void BuildPause()
+        {
+            var s = NewScreen("pause", "Paused");
+            s.back = false; s.home = false; s.settings = true;
+            var row = UiKit.HStack(s.root, "Pause", 26); UiKit.Stretch(row);
+            row.GetComponent<HorizontalLayoutGroup>().childAlignment = TextAnchor.UpperLeft;
+
+            var left = UiKit.Panel(row, "Now playing", UiKit.CardDim, 24, 10); UiKit.Size(left, 500, flexW: 0, flexH: 1);
+            Heading(left, "Now playing");
+            var title = UiKit.Text(left, "", 34, UiKit.Ink, true); UiKit.Size(title, h: 46);
+            title.textWrappingMode = TextWrappingModes.NoWrap; title.overflowMode = TextOverflowModes.Ellipsis;
+            var mode = UiKit.Text(left, "", 19, UiKit.Mute); UiKit.Size(mode, h: 26);
+            var track = UiKit.Box(left, "Progress"); UiKit.Size(track, h: 10); UiKit.Fill(track, UiKit.Card);
+            var fill = UiKit.Box(track, "Fill"); fill.anchorMin = Vector2.zero; fill.anchorMax = new Vector2(0, 1); fill.offsetMin = fill.offsetMax = Vector2.zero;
+            UiKit.Fill(fill, UiKit.Coral);
+            var stats = UiKit.Text(left, "", 20, UiKit.Ink); UiKit.Size(stats, h: 56);
+            Heading(left, "Volume");
+            VolumeRow(left, "Music", () => GameSession.MusicVolume, v => { GameSession.MusicVolume = v; director.ApplySettings(); });
+            VolumeRow(left, "Reachy sounds", () => GameSession.RobotVolume, v => GameSession.RobotVolume = v);
+            VolumeRow(left, "Menu sounds", () => GameSession.UiVolume, v => GameSession.UiVolume = v);
+            s.refresh.Add(() =>
+            {
+                var d = director.song; var sec = director.section;
+                title.text = director.Following ? "Follow me" : d != null ? d.title : "Free dance";
+                mode.text = director.Following ? "The Reachys copy you" : sec == null ? "Free dance, no score" : director.Freestyle ? "Freestyle with Reachy" : "Dance with the coach";
+                float p = sec != null ? director.Progress01 : 0f;
+                fill.anchorMax = new Vector2(p, 1);
+                stats.text = sec == null ? $"Dancing for {Clock(director.Elapsed)}"
+                           : $"{Clock(director.DanceTime - sec.start)} of {Clock(sec.end - sec.start)}   ·   {director.Points:N0} points   ·   combo {director.Streak}";
+            });
+
+            var right = UiKit.VStack(row, "Buttons", 14, 6, TextAnchor.MiddleCenter); UiKit.Size(right, flexW: 1, flexH: 1);
+            UiKit.Spacer(right, true);
+            UiKit.Button(right, "Resume", ResumeGame, UiKit.Style.Primary, -1, 100, 34);
+            UiKit.Button(right, "Restart", () => { CancelResume(); HideMenuForDance(); director.Restart(); }, UiKit.Style.Secondary, -1, 70, 24);
+            var other = UiKit.Button(right, "Choose another song", () =>
+            {
+                bool free = director.section == null;
+                CancelResume(); director.ToMenu(); history.Clear(); history.Push("main"); navDir = -1;
+                if (free) Show("freestyle"); else { songPage = 0; Show("songs"); }
+            }, UiKit.Style.Secondary, -1, 70, 24);
+            s.refresh.Add(() => UiKit.SetLabel(other, director.section == null ? "Other freestyle modes" : "Choose another song"));
+            var quit = UiKit.Button(right, "Quit to menu", Home, UiKit.Style.Quiet, -1, 60, 22);
+            quit.GetComponent<ButtonFx>().clickSound = UiSounds.Kind.Back;
+            var hint = UiKit.Text(right, "Menu button on the left controller: pause and resume", 16, UiKit.Faint, false, TextAlignmentOptions.Center);
+            UiKit.Size(hint, h: 26);
+            UiKit.Spacer(right, true);
+        }
+
+        bool Dancing => director.state == PerformanceDirector.State.Playing || director.state == PerformanceDirector.State.CountIn ||
+                        director.state == PerformanceDirector.State.FreeDance || director.state == PerformanceDirector.State.FollowMe;
+
+        void PauseGame()
+        {
+            if (resumeRoutine != null) { CancelResume(); history.Clear(); Show("pause"); return; }   // paused again during 3-2-1
+            if (!Dancing) return;
+            director.Pause();
+            if (director.state != PerformanceDirector.State.Paused) return;
+            history.Clear(); navDir = 0;
+            Show("pause");
+        }
+
+        void ResumeGame()
+        {
+            if (director.state != PerformanceDirector.State.Paused) return;
+            CancelResume();
+            ShowHud();
+            CloseMenu();
+            // Dancing to a song: count 3-2-1 so you're ready on the beat. Free dance and Follow me go straight on.
+            if (director.section == null) { UiSounds.Play(UiSounds.Kind.Go, 0.8f); director.Resume(); return; }
+            resumeRoutine = StartCoroutine(ResumeCountdown());
+        }
+
+        System.Collections.IEnumerator ResumeCountdown()
+        {
+            for (int n = 3; n >= 1; n--)
+            {
+                resumeCount = n;
+                UiSounds.Play(UiSounds.Kind.Tick, 1f);
+                yield return new WaitForSecondsRealtime(0.6f);
+            }
+            resumeCount = 0; resumeRoutine = null;
+            UiSounds.Play(UiSounds.Kind.Go, 0.8f);
+            director.Resume();
+        }
+
+        void CancelResume()
+        {
+            if (resumeRoutine != null) StopCoroutine(resumeRoutine);
+            resumeRoutine = null; resumeCount = 0;
+        }
+
+        void TogglePause()
+        {
+            if (director.state == PerformanceDirector.State.Paused && resumeRoutine == null)
+            {
+                if (current == "pause" && menu.gameObject.activeSelf && !menuClosing) ResumeGame();
+            }
+            else PauseGame();
+        }
+
+        // The headset's system menu or taking the headset off pauses the dance.
+        void OnApplicationPause(bool paused) { if (paused && director != null && Dancing) PauseGame(); }
+        void OnApplicationFocus(bool focus) { if (!focus && director != null && Dancing) PauseGame(); }
+
+        static ButtonControl MenuButton()
+        {
+            var d = InputSystem.GetDevice<XRController>(UnityEngine.InputSystem.CommonUsages.LeftHand);
+            if (d == null) return null;
+            return d.TryGetChildControl<ButtonControl>("menu") ?? d.TryGetChildControl<ButtonControl>("menuButton") ?? d.TryGetChildControl<ButtonControl>("start");
+        }
+
+        static bool MenuButtonPressed() { var b = MenuButton(); return b != null && b.wasPressedThisFrame; }
 
         // ================= Helpers =================
 

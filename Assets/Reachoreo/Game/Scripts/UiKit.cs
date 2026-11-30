@@ -12,18 +12,60 @@ namespace Reachoreo
     /// </summary>
     public static class UiKit
     {
-        public static readonly Color Bg = new Color(0.09f, 0.09f, 0.10f, 1f);
+        // Bauhaus primaries on a warm near-black: red for what matters, blue for information, yellow for "you're pointing here".
+        public static readonly Color Bg = new Color(0.075f, 0.075f, 0.085f, 1f);
         public static readonly Color Card = new Color(0.17f, 0.17f, 0.19f, 1f);
         public static readonly Color CardDim = new Color(0.13f, 0.13f, 0.145f, 1f);
-        public static readonly Color Coral = new Color(0.90f, 0.47f, 0.36f, 1f);
-        public static readonly Color Teal = new Color(0.33f, 0.62f, 0.70f, 1f);
+        public static readonly Color Coral = new Color(0.90f, 0.29f, 0.22f, 1f);
+        public static readonly Color Teal = new Color(0.23f, 0.45f, 0.82f, 1f);
         public static readonly Color Ink = new Color(0.95f, 0.94f, 0.92f, 1f);
         public static readonly Color Mute = new Color(0.66f, 0.65f, 0.63f, 1f);
         public static readonly Color Faint = new Color(0.42f, 0.42f, 0.44f, 1f);
         public static readonly Color Good = new Color(0.45f, 0.78f, 0.52f, 1f);
-        public static readonly Color Warn = new Color(0.93f, 0.74f, 0.35f, 1f);
+        public static readonly Color Warn = new Color(0.98f, 0.79f, 0.20f, 1f);
+        public static readonly Color Cream = new Color(0.96f, 0.93f, 0.86f, 1f);
 
-        static Sprite rounded;
+        static Sprite rounded, circle, triangle;
+
+        /// <summary>A white disc (for Bauhaus circles and round badges).</summary>
+        public static Sprite Circle => circle != null ? circle : (circle = Shape(128, (x, y) => 63.5f - Mathf.Sqrt((x - 63.5f) * (x - 63.5f) + (y - 63.5f) * (y - 63.5f)) + 0.5f));
+
+        /// <summary>A white triangle pointing up.</summary>
+        public static Sprite Triangle => triangle != null ? triangle : (triangle = Shape(128, (x, y) =>
+        {
+            float half = 64f * (1f - y / 127f);   // the base at the bottom (y = 0), the point at the top
+            return Mathf.Min(half - Mathf.Abs(x - 63.5f), y) + 0.5f;
+        }));
+
+        static Sprite Shape(int s, System.Func<float, float, float> inside)
+        {
+            var tex = new Texture2D(s, s, TextureFormat.RGBA32, false) { wrapMode = TextureWrapMode.Clamp };
+            var px = new Color32[s * s];
+            for (int y = 0; y < s; y++)
+                for (int x = 0; x < s; x++)
+                    px[y * s + x] = new Color32(255, 255, 255, (byte)(Mathf.Clamp01(inside(x, y)) * 255));
+            tex.SetPixels32(px); tex.Apply();
+            return Sprite.Create(tex, new Rect(0, 0, s, s), new Vector2(0.5f, 0.5f), 100f);
+        }
+
+        /// <summary>Turns a shape into a strip along the top edge of its parent (a Bauhaus accent line).</summary>
+        public static RectTransform SetTopStrip(this RectTransform r, float h = 6f, float inset = 14f)
+        {
+            r.anchorMin = new Vector2(0f, 1f); r.anchorMax = new Vector2(1f, 1f); r.pivot = new Vector2(0.5f, 1f);
+            r.sizeDelta = new Vector2(-2f * inset, h); r.anchoredPosition = Vector2.zero;
+            return r;
+        }
+
+        /// <summary>A plain shape (Circle or Triangle sprite) of a size, colour and position, ignored by layouts.</summary>
+        public static Image Deco(Transform parent, Sprite sprite, Color c, Vector2 size, Vector2 pos, float angle = 0f)
+        {
+            var rt = Box(parent, "Deco");
+            rt.anchorMin = rt.anchorMax = new Vector2(0.5f, 0.5f); rt.sizeDelta = size; rt.anchoredPosition = pos;
+            rt.localRotation = Quaternion.Euler(0, 0, angle);
+            rt.gameObject.AddComponent<LayoutElement>().ignoreLayout = true;
+            var img = rt.gameObject.AddComponent<Image>(); img.sprite = sprite; img.color = c; img.raycastTarget = false;
+            return img;
+        }
 
         /// <summary>A white rounded rectangle, 9-sliced, made at run time (no image files needed).</summary>
         public static Sprite Rounded
@@ -137,6 +179,7 @@ namespace Reachoreo
         public static Button IconButton(Transform parent, Icon icon, string caption, Action onClick, float size = 64)
         {
             var col = VStack(parent, "Icon " + caption, 4, 0, TextAnchor.UpperCenter); Size(col, size + 24, size + 28);
+            col.GetComponent<VerticalLayoutGroup>().childForceExpandWidth = false;
             var rt = Box(col, "Button"); Size(rt, size, size);
             var img = Fill(rt, Card);
             var b = rt.gameObject.AddComponent<Button>();
@@ -146,6 +189,7 @@ namespace Reachoreo
             b.colors = cb;
             var nav = b.navigation; nav.mode = Navigation.Mode.None; b.navigation = nav;
             if (onClick != null) b.onClick.AddListener(() => onClick());
+            var fx = rt.gameObject.AddComponent<ButtonFx>(); fx.accent = false; fx.hoverScale = 1.1f;
             RectTransform Bar(float w, float h, float angle, Color c)
             {
                 var r = Box(rt, "Shape"); r.anchorMin = r.anchorMax = new Vector2(0.5f, 0.5f); r.sizeDelta = new Vector2(w, h);
@@ -182,6 +226,9 @@ namespace Reachoreo
             b.colors = cb;
             var nav = b.navigation; nav.mode = Navigation.Mode.None; b.navigation = nav;
             if (onClick != null) b.onClick.AddListener(() => onClick());
+            var fx = rt.gameObject.AddComponent<ButtonFx>();
+            fx.clickSound = style == Style.Primary ? UiSounds.Kind.Confirm : UiSounds.Kind.Click;
+            if (h >= 120) fx.hoverScale = 1.02f;   // big cards grow less
             var t = Text(rt, label, fontSize, Ink, true, TextAlignmentOptions.Center);
             Stretch((RectTransform)t.transform, 6);
             t.name = "Label";
@@ -206,7 +253,7 @@ namespace Reachoreo
             var root = Box(parent, "Slider");
             Size(root, h: 48, flexW: 1);
             var bg = Box(root, "Track"); bg.anchorMin = new Vector2(0, 0.5f); bg.anchorMax = new Vector2(1, 0.5f); bg.sizeDelta = new Vector2(0, 12);
-            Fill(bg, CardDim).raycastTarget = true;
+            Fill(bg, new Color(1f, 1f, 1f, 0.12f)).raycastTarget = true;
             var fillArea = Box(root, "Fill Area"); fillArea.anchorMin = new Vector2(0, 0.5f); fillArea.anchorMax = new Vector2(1, 0.5f);
             fillArea.offsetMin = new Vector2(0, -6); fillArea.offsetMax = new Vector2(0, 6);
             var fill = Box(fillArea, "Fill"); fill.anchorMin = Vector2.zero; fill.anchorMax = new Vector2(0, 1); fill.offsetMin = Vector2.zero; fill.offsetMax = Vector2.zero;
@@ -218,7 +265,7 @@ namespace Reachoreo
             s.fillRect = fill; s.handleRect = handle; s.targetGraphic = himg; s.direction = UnityEngine.UI.Slider.Direction.LeftToRight;
             s.minValue = 0; s.maxValue = 1; s.value = value;
             var nav = s.navigation; nav.mode = Navigation.Mode.None; s.navigation = nav;
-            s.onValueChanged.AddListener(v => onChange(v));
+            s.onValueChanged.AddListener(v => { onChange(v); UiSounds.Play(UiSounds.Kind.Tick, 0.5f); });
             return s;
         }
 

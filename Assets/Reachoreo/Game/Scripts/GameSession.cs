@@ -26,6 +26,7 @@ namespace Reachoreo
         // Saved settings
         public static float MusicVolume = 0.8f;
         public static float RobotVolume = 0.6f;
+        public static float UiVolume = 0.6f;          // menu sounds (hover, click, transitions)
         public static SyncTolerance Tolerance = SyncTolerance.Normal;
         public static int BodyView = 1;             // looking down: 0 = mirror only, 1 = forearms and hands, 2 = whole body (see-through)
 
@@ -46,6 +47,7 @@ namespace Reachoreo
             loaded = true;
             MusicVolume = PlayerPrefs.GetFloat("music_volume", MusicVolume);
             RobotVolume = PlayerPrefs.GetFloat("robot_volume", RobotVolume);
+            UiVolume = PlayerPrefs.GetFloat("ui_volume", UiVolume);
             Tolerance = (SyncTolerance)PlayerPrefs.GetInt("sync_tolerance", (int)Tolerance);
             BodyView = PlayerPrefs.GetInt("body_view", 1);
             Calibrated = PlayerPrefs.GetInt("calibrated", 0) == 1;
@@ -60,6 +62,7 @@ namespace Reachoreo
         {
             PlayerPrefs.SetFloat("music_volume", MusicVolume);
             PlayerPrefs.SetFloat("robot_volume", RobotVolume);
+            PlayerPrefs.SetFloat("ui_volume", UiVolume);
             PlayerPrefs.SetInt("sync_tolerance", (int)Tolerance);
             PlayerPrefs.SetInt("body_view", BodyView);
             PlayerPrefs.SetInt("calibrated", Calibrated ? 1 : 0);

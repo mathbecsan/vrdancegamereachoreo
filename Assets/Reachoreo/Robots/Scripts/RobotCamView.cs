@@ -58,7 +58,14 @@ namespace Reachoreo
             var rot = Quaternion.LookRotation(new Vector3(windowPosition.x, 0f, windowPosition.z).normalized, Vector3.up);
             window = UiKit.WorldCanvas(anchor, "Reachy View", new Vector2(700, 520), windowPosition, rot);
             var panel = UiKit.Panel(window.transform, "Frame", UiKit.Bg, 14, 8); UiKit.Stretch(panel);
-            UiKit.Size(UiKit.Text(panel, "What the Reachy sees", 26, UiKit.Ink, true), h: 34);
+            var head = UiKit.HStack(panel, "Title", 10); UiKit.Size(head, h: 34);
+            foreach (var (sp, c) in new[] { (UiKit.Circle, UiKit.Coral), ((Sprite)null, UiKit.Warn), (UiKit.Triangle, UiKit.Teal) })
+            {
+                var d = UiKit.Box(head, "Shape"); UiKit.Size(d, 16, 16);
+                var im = d.gameObject.AddComponent<Image>(); im.sprite = sp; im.color = c; im.raycastTarget = false;
+            }
+            UiKit.Size(UiKit.Text(head, "What the Reachy sees", 26, UiKit.Ink, true), flexW: 1, h: 34);
+            UiKit.Deco(panel, null, UiKit.Coral, new Vector2(0, 6), Vector2.zero).rectTransform.SetTopStrip();
             var imgGo = new GameObject("Image", typeof(RectTransform)); imgGo.transform.SetParent(panel, false);
             var img = imgGo.AddComponent<RawImage>(); img.texture = rt; img.raycastTarget = false;
             UiKit.Size(img, h: 400, flexW: 1);
