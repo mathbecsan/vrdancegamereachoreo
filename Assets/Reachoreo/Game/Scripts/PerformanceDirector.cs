@@ -36,6 +36,24 @@ namespace Reachoreo
         public float SyncPercent => judgedBeats > 0 ? 100f * scoreSum / judgedBeats : 0f;
         public float TrackedPercent => totalBeats > 0 ? 100f * trackedBeats / totalBeats : 0f;
         public int Perfect, GoodCount, Ok, Miss, Streak, BestStreak;
+
+        // ---------- Points, combo and fever (both modes) ----------
+        // Every rated count: Excellent, Great, Nice, OK or Miss. The combo grows while you keep it up (only a Miss
+        // breaks it); points = the rating's points x (1 + combo / 20, up to x3) x 2 in Fever (a combo of 16 or more).
+        public int Points { get; private set; }
+        public bool Fever => Streak >= FeverAt;
+        public const int FeverAt = 16;
+        public int Excellent, Great, Nice;
+        /// <summary>A count was rated: (rating, combo after it, points it gave).</summary>
+        public event Action<string, int, int> Judged;
+        public static int PointsFor(string rating) => rating == "Excellent" ? 1000 : rating == "Great" ? 700 : rating == "Nice" ? 450 : rating == "OK" ? 200 : 0;
+
+        // ---------- Freestyle with Reachy ----------
+        /// <summary>True in "Freestyle with Reachy": the song plays, the coach dances for inspiration, the Reachys
+        /// copy you, and you're scored on moving, variety, size, the beat and Reachy (FreestyleScore).</summary>
+        public bool Freestyle { get; private set; }
+        public readonly FreestyleScore free = new FreestyleScore();
+        float freeCountStart = -1f;
         public string LastJudgement = ""; public float LastJudgementAge = 99f;
         public float Elapsed => elapsed;
         public float CountInLeft => countIn;
@@ -84,6 +102,7 @@ namespace Reachoreo
             follow = GetComponent<FollowMe>() ?? gameObject.AddComponent<FollowMe>();
             if (GetComponent<PlayerAnchor>() == null) gameObject.AddComponent<PlayerAnchor>();   // stand on the mark, facing the mirror
             if (GetComponent<InputModes>() == null) gameObject.AddComponent<InputModes>();       // hands and controllers, interchangeable
+            if (GetComponent<DanceFeedback>() == null) gameObject.AddComponent<DanceFeedback>();   // ratings, combo, score, timer by the coach
             if (GetComponent<ExpressionPlayer>() == null) gameObject.AddComponent<ExpressionPlayer>();   // Pollen emotions library
             if (GetComponent<RobotCamView>() == null) gameObject.AddComponent<RobotCamView>();   // what the Reachy sees (B / Y)
             if (GetComponent<RobotReactions>() == null) gameObject.AddComponent<RobotReactions>();   // they react to your dancing
@@ -133,6 +152,8 @@ namespace Reachoreo
         }
 
         void StopFollow() { if (follow != null) follow.End(); robots.externalA = robots.externalB = false; }
+        public float SongLength => section != null ? section.end - section.start : (song != null ? song.durationSec : 0f);
+        public float SongTime => section != null ? Mathf.Clamp(danceTime - section.start, 0f, SongLength) : 0f;
 
         public void ToMenu()
         {
@@ -156,9 +177,23 @@ namespace Reachoreo
             else PlayClick(Bpm);
         }
 
+        /// <summary>Freestyle with Reachy, over the whole song: improvise; the Reachys follow you.</summary>
+        public void StartFreestyle(DanceInfo d)
+        {
+            StartDance(d, 0);
+            Freestyle = true;
+            free.Reset(); freeCountStart = -1f;
+            robots.SetEnabled(true, true); robots.bothDanceA = false;
+            robots.externalA = robots.externalB = true;
+            follow.Begin(FollowMe.Who.Both);
+            if (!ReachyLink.Enabled) ReachyLink.Enabled = true;   // a connected real Reachy follows you too
+            Debug.Log($"Reachoreo: freestyle with Reachy to {d.title}");
+        }
+
         public void StartDance(DanceInfo d, int sectionIndex)
         {
             StopFollow();
+            Freestyle = false;
             Use(d); section = d.sections[Mathf.Clamp(sectionIndex, 0, d.sections.Count - 1)];
             Time.timeScale = 1f;
             StopAudio();
@@ -219,7 +254,9 @@ namespace Reachoreo
         {
             if (song == null) return;
             if (state == State.FollowMe || (state == State.Paused && resumeTo == State.FollowMe)) StartFollowMe();
-            else if (section == null) StartFreeDance(); else StartDance(song, song.sections.IndexOf(section));
+            else if (section == null) StartFreeDance();
+            else if (Freestyle) StartFreestyle(song);
+            else StartDance(song, song.sections.IndexOf(section));
         }
 
         public void Finish()
@@ -227,6 +264,7 @@ namespace Reachoreo
             Time.timeScale = 1f;
             StopAudio();
             state = State.Finished;
+            StopFollow();   // freestyle: the Reachys stop copying you
             robots.Idle();
             if (coach != null) coach.StopDancePose();
             Finished?.Invoke();
@@ -344,6 +382,7 @@ namespace Reachoreo
         {
             scoreSum = 0; judgedBeats = totalBeats = trackedBeats = 0;
             Perfect = GoodCount = Ok = Miss = Streak = BestStreak = 0;
+            Excellent = Great = Nice = 0; Points = 0;
             ResetBeat(); lastBeat = -1;
             coachHist.Clear(); havePrevP = havePrevC = false;
             LastJudgement = ""; LastJudgementAge = 99f; LiveMatch = 0f; LiveMove = 0f;
@@ -367,6 +406,7 @@ namespace Reachoreo
         {
             int beat = CountIndex(danceTime);
             if (lastBeat < 0) lastBeat = beat;
+            if (Freestyle) { FreestyleTick(dt, beat); return; }
             if (beat != lastBeat) { JudgeBeat(); lastBeat = beat; }
             beatFrames++;
             if (coach == null || !coach.gameObject.activeInHierarchy) return;
@@ -417,13 +457,67 @@ namespace Reachoreo
             lastScore = s;
             judgedBeats++; scoreSum += s;
             Thresholds(out float perfect, out float good, out float ok);
-            if (s >= perfect) { Perfect++; Streak++; LastJudgement = "Perfect"; Buzz(0.5f, 0.08f); }
-            else if (s >= good) { GoodCount++; Streak++; LastJudgement = "Good"; }
-            else if (s >= ok) { Ok++; Streak = 0; LastJudgement = "OK"; }
-            else { Miss++; Streak = 0; LastJudgement = move < 0.3f ? "Miss: move with the coach" : "Miss"; }
-            BestStreak = Mathf.Max(BestStreak, Streak);
-            LastJudgementAge = 0f;
+            string r = s >= perfect ? "Excellent" : s >= good ? "Great" : s >= (good + ok) / 2f ? "Nice" : s >= ok ? "OK" : "Miss";
+            Award(r);
+            if (r == "Miss" && move < 0.3f) LastJudgement = "Miss: move with the coach";
             ResetBeat();
+        }
+
+        /// <summary>A rated count: counters, combo, points, fever, a buzz, and the Judged event for the display.</summary>
+        void Award(string r)
+        {
+            switch (r)
+            {
+                case "Excellent": Excellent++; Perfect++; break;
+                case "Great": Great++; GoodCount++; break;
+                case "Nice": Nice++; GoodCount++; break;
+                case "OK": Ok++; break;
+                default: Miss++; break;
+            }
+            Streak = r == "Miss" ? 0 : Streak + 1;
+            BestStreak = Mathf.Max(BestStreak, Streak);
+            int gained = Mathf.RoundToInt(PointsFor(r) * (1f + Mathf.Min(Streak, 40) / 20f) * (Fever ? 2f : 1f));
+            Points += gained;
+            LastJudgement = r; LastJudgementAge = 0f;
+            if (r == "Excellent") Buzz(0.5f, 0.08f); else if (Streak == FeverAt) Buzz(0.8f, 0.2f);
+            Judged?.Invoke(r, Streak, gained);
+        }
+
+        /// <summary>Freestyle: sample you every frame; rate every count.</summary>
+        void FreestyleTick(float dt, int count)
+        {
+            if (freeCountStart < 0f) freeCountStart = danceTime;
+            var cam = Camera.main;
+            if (cam == null) return;
+            Vector3? lh = null, rh = null, hips = null;
+            if (BodyTracked)
+            {
+                var l = Bone("FullBody_LeftHandWrist"); var r = Bone("FullBody_RightHandWrist"); var h = Bone("FullBody_Hips");
+                if (l != null) lh = l.position; if (r != null) rh = r.position; if (h != null) hips = h.position;
+            }
+            if (!lh.HasValue || !rh.HasValue)
+            {
+                var off = cam.transform.parent;
+                var lc = off != null ? off.Find("Left Controller") : null; var rc = off != null ? off.Find("Right Controller") : null;
+                if (!lh.HasValue && lc != null && lc.gameObject.activeInHierarchy) lh = lc.position;
+                if (!rh.HasValue && rc != null && rc.gameObject.activeInHierarchy) rh = rc.position;
+            }
+            var place = GetComponentInParent<PlaceRig>();
+            Quaternion room = place != null ? place.transform.rotation : Quaternion.identity;
+            SdkCommand? a = robots.reachyA != null && robots.reachyA.isActiveAndEnabled ? robots.reachyA.LastCommand : (SdkCommand?)null;
+            SdkCommand? b = robots.reachyB != null && robots.reachyB.isActiveAndEnabled ? robots.reachyB.LastCommand : (SdkCommand?)null;
+            free.Sample(dt, danceTime - freeCountStart, cam.transform.position, room, lh, rh, hips, a, b);
+            if (count != lastBeat)
+            {
+                float s = free.Judge(danceTime - freeCountStart);
+                totalBeats++; trackedBeats++; judgedBeats++; scoreSum += s; lastScore = s;
+                string r = s >= 0.72f ? "Excellent" : s >= 0.56f ? "Great" : s >= 0.42f ? "Nice" : s >= 0.22f ? "OK" : "Miss";
+                if (r != "Miss") free.Moving++;
+                LiveMove = free.LastMove;
+                Award(r);
+                if (r == "Miss") LastJudgement = "Miss: keep moving";
+                lastBeat = count; freeCountStart = danceTime;
+            }
         }
 
         public void BuzzBoth(float amplitude, float seconds) => Buzz(amplitude, seconds);

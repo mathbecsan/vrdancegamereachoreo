@@ -180,33 +180,35 @@ namespace Reachoreo
             var s = NewScreen("main", "");
             s.back = false; s.home = false; s.settings = false;
             var row = UiKit.HStack(s.root, "Main", 40); UiKit.Stretch(row);
-            var left = UiKit.VStack(row, "Title", 10, 10, TextAnchor.MiddleLeft); UiKit.Size(left, 520, flexH: 1);
+            var left = UiKit.VStack(row, "Title", 10, 10, TextAnchor.MiddleLeft); UiKit.Size(left, 430, flexH: 1);
             UiKit.Size(UiKit.Text(left, "Reachoreo", 92, UiKit.Ink, true), h: 110);
             UiKit.Size(UiKit.Text(left, "Dance with two Reachy Minis, in real places at Stanford.", 26, UiKit.Mute), h: 70);
-            UiKit.Size(UiKit.Text(left, "Follow the coach in front of you, watch yourself in the mirror, and keep in sync with the robots beside you.", 21, UiKit.Mute), h: 80);
+            UiKit.Size(UiKit.Text(left, "Dance with the coach, or freestyle: keep moving, invent your own moves, and make the Reachys dance with you.", 21, UiKit.Mute), h: 80);
             // A real Reachy that needs attention (no motor power, software not running) shows here, not only in Settings.
             var robotAlert = UiKit.Text(left, "", 19, UiKit.Warn); UiKit.Size(robotAlert, h: 84);
             robotAlert.enableAutoSizing = true; robotAlert.fontSizeMin = 13; robotAlert.fontSizeMax = 19;
             s.refresh.Add(() => { var p = director.link != null ? director.link.Problem() : null; robotAlert.text = p == null ? "" : "Robot check. " + p; });
 
+            // Two big ways to play; everything else is one small row away.
             var buttons = UiKit.VStack(row, "Buttons", 14, 10, TextAnchor.MiddleCenter); UiKit.Size(buttons, flexW: 1, flexH: 1);
-            UiKit.Button(buttons, "Start dancing", () => { if (GameSession.Calibrated) Go("songs"); else { history.Push("main"); StartCalibration("songs"); } }, UiKit.Style.Primary, -1, 72, 28);
-            // The levels with their own coach and Reachy cues (Reachoreo > Levels): the song list, on their filter.
-            UiKit.Button(buttons, "New levels", () => { filter = "New levels"; songPage = 0; if (GameSession.Calibrated) Go("songs"); else { history.Push("main"); StartCalibration("songs"); } }, UiKit.Style.Secondary, -1, 58, 24);
-            var moves = UiKit.HStack(buttons, "Free dance and follow me", 14, 0, TextAnchor.MiddleCenter); UiKit.Size(moves, h: 58, flexW: 1);
-            UiKit.Button(moves, "Free dance", StartFreeDance, UiKit.Style.Secondary, -1, 58, 22);
-            UiKit.Button(moves, "Follow me", StartFollowMe, UiKit.Style.Secondary, -1, 58, 22);
-            UiKit.Button(buttons, "Reachy expressions", () => Go("expressions"), UiKit.Style.Secondary, -1, 58, 24);
-            var two = UiKit.HStack(buttons, "Places and how to", 14, 0, TextAnchor.MiddleCenter); UiKit.Size(two, h: 58, flexW: 1);
-            UiKit.Button(two, "Places", () => Go("places"), UiKit.Style.Secondary, -1, 58, 22);
-            UiKit.Button(two, "How to play", () => Go("howto"), UiKit.Style.Secondary, -1, 58, 22);
-            UiKit.Button(buttons, "Settings", () => Go("settings"), UiKit.Style.Secondary, -1, 58, 24);
-            var last = UiKit.HStack(buttons, "Line up and exit", 14, 0, TextAnchor.MiddleCenter); UiKit.Size(last, h: 60, flexW: 1);
-            UiKit.Button(last, "Line me up", () => { var a = director.GetComponent<PlayerAnchor>(); if (a != null) a.Realign(); }, UiKit.Style.Quiet, -1, 60, 22);
-            UiKit.Button(last, "Exit", () => exitConfirm.gameObject.SetActive(true), UiKit.Style.Quiet, -1, 60, 24);
+            void ToSongs(string mode) { playMode = mode; filter = "All songs"; songPage = 0; if (GameSession.Calibrated) Go("songs"); else { history.Push("main"); StartCalibration("songs"); } }
+            UiKit.Button(buttons, "Dance with the coach", () => ToSongs("coach"), UiKit.Style.Primary, -1, 84, 30);
+            UiKit.Button(buttons, "Freestyle with Reachy", () => ToSongs("freestyle"), UiKit.Style.Primary, -1, 84, 30);
+            var more = UiKit.HStack(buttons, "More", 12, 0, TextAnchor.MiddleCenter); UiKit.Size(more, h: 56, flexW: 1);
+            UiKit.Button(more, "Free dance", StartFreeDance, UiKit.Style.Secondary, -1, 56, 20);
+            UiKit.Button(more, "Follow me", StartFollowMe, UiKit.Style.Secondary, -1, 56, 20);
+            UiKit.Button(more, "Reachy moods", () => Go("expressions"), UiKit.Style.Secondary, -1, 56, 20);
+            var two = UiKit.HStack(buttons, "Places and how to", 12, 0, TextAnchor.MiddleCenter); UiKit.Size(two, h: 56, flexW: 1);
+            UiKit.Button(two, "Places", () => Go("places"), UiKit.Style.Secondary, -1, 56, 20);
+            UiKit.Button(two, "How to play", () => Go("howto"), UiKit.Style.Secondary, -1, 56, 20);
+            UiKit.Button(two, "Settings", () => Go("settings"), UiKit.Style.Secondary, -1, 56, 20);
+            var last = UiKit.HStack(buttons, "Line up and exit", 12, 0, TextAnchor.MiddleCenter); UiKit.Size(last, h: 56, flexW: 1);
+            UiKit.Button(last, "Line me up", () => { var a = director.GetComponent<PlayerAnchor>(); if (a != null) a.Realign(); }, UiKit.Style.Quiet, -1, 56, 20);
+            UiKit.Button(last, "Exit", () => exitConfirm.gameObject.SetActive(true), UiKit.Style.Quiet, -1, 56, 20);
         }
 
         // ---------- Reachy expressions (Pollen emotions library) ----------
+        string playMode = "coach";   // which start button the song card puts first: "coach" or "freestyle"
         string exprMood = "Happy";
         int exprTarget = 2;   // 0 A, 1 B, 2 Both
         RectTransform exprGrid;
@@ -276,7 +278,7 @@ namespace Reachoreo
         {
             var s = NewScreen("songs", "Choose a song");
             s.live = true;
-            s.continueLabel = "Continue"; s.canContinue = () => GameSession.Song != null; s.onContinue = () => Go("config");
+            s.continueLabel = null;   // the song card starts the dance itself
             var row = UiKit.HStack(s.root, "Songs", 18); UiKit.Stretch(row);
             row.GetComponent<HorizontalLayoutGroup>().childAlignment = TextAnchor.UpperLeft;
 
@@ -315,7 +317,20 @@ namespace Reachoreo
             var facts = UiKit.Text(info, "", 19, UiKit.Ink); UiKit.Size(facts, h: 90);
             var preview = UiKit.Text(info, "", 18, UiKit.Mute); UiKit.Size(preview, h: 120);
             UiKit.Spacer(info, true);
-            var fav = UiKit.Button(info, "Save to favorites", () => { var d = GameSession.Song; GameSession.SetFavorite(d, !GameSession.IsFavorite(d)); Refresh(); }, UiKit.Style.Secondary, -1, 54, 21);
+            // Start right from the song (with the last options): one press, no more screens.
+            var playCoach = UiKit.Button(info, "Dance with the coach", () => StartFromSong(false), UiKit.Style.Primary, -1, 60, 22);
+            var playFree = UiKit.Button(info, "Freestyle with Reachy", () => StartFromSong(true), UiKit.Style.Primary, -1, 60, 22);
+            var small = UiKit.HStack(info, "Options and favorite", 8, 0, TextAnchor.MiddleCenter); UiKit.Size(small, h: 44, flexW: 1);
+            UiKit.Button(small, "Options", () => Go("config"), UiKit.Style.Quiet, -1, 44, 17);
+            var fav = UiKit.Button(small, "Save to favorites", () => { var d = GameSession.Song; GameSession.SetFavorite(d, !GameSession.IsFavorite(d)); Refresh(); }, UiKit.Style.Quiet, -1, 44, 17);
+            s.refresh.Add(() =>
+            {
+                // The way you came in goes first.
+                bool free = playMode == "freestyle";
+                int i0 = Mathf.Min(playCoach.transform.GetSiblingIndex(), playFree.transform.GetSiblingIndex());
+                (free ? playFree : playCoach).transform.SetSiblingIndex(i0);
+                (free ? playCoach : playFree).transform.SetSiblingIndex(i0 + 1);
+            });
             s.refresh.Add(() =>
             {
                 var d = GameSession.Song;
@@ -326,7 +341,7 @@ namespace Reachoreo
                 preview.text = "The Reachys and the coach are previewing the choreography (" + d.PhraseAt(d.previewStart) + ")." +
                                (!d.hasMusicFile ? "\nMusic: click track at the dance's tempo." : d.songLoading ? "\nLoading the song..." : "") +
                                (d.personal ? "\nYour song: it stays on this headset." : d.Credit != null ? "\nMusic: " + d.Credit : "");
-                UiKit.SetLabel(fav, GameSession.IsFavorite(d) ? "In favorites" : "Save to favorites");
+                UiKit.SetLabel(fav, GameSession.IsFavorite(d) ? "In favorites" : "Favorite");
                 UiKit.SetSelected(fav, GameSession.IsFavorite(d), UiKit.Teal);
             });
         }
@@ -764,12 +779,14 @@ namespace Reachoreo
                 var v = UiKit.Text(p, "", 38, UiKit.Ink, true); UiKit.Size(v, h: 80);
                 stats.Add((v, get));
             }
-            Stat("Sync accuracy", () => director.Perfect + director.GoodCount + director.Ok + director.Miss > 0 ? $"{director.SyncPercent:0}%" : "No score");
-            Stat("Moves", () => $"<size=26>{director.Perfect} Perfect · {director.GoodCount} Good\n{director.Ok} OK · {director.Miss} Miss</size>");
-            Stat("Best streak", () => $"{director.BestStreak} beats");
-            Stat("Duration", () => Clock(director.Elapsed));
-            Stat("Body tracked", () => $"{director.TrackedPercent:0}% of beats");
-            Stat("Completed", () => $"{director.Progress01 * 100f:0}%");
+            var f = director.free;
+            float Avg(float sum) => f.Counts > 0 ? 100f * sum / f.Counts : 0f;
+            Stat("Points", () => director.Points.ToString("N0"));
+            Stat("Best combo", () => $"{director.BestStreak}" + (director.BestStreak >= PerformanceDirector.FeverAt ? "  (Fever!)" : ""));
+            Stat("Ratings", () => $"<size=24>{director.Excellent} Excellent · {director.Great} Great\n{director.Nice} Nice · {director.Ok} OK · {director.Miss} Miss</size>");
+            Stat("In motion / Sync", () => director.Freestyle ? $"{(f.Counts > 0 ? 100f * f.Moving / f.Counts : 0f):0}% of the time" : director.Perfect + director.GoodCount + director.Ok + director.Miss > 0 ? $"{director.SyncPercent:0}% in sync" : "No score");
+            Stat("Your dancing", () => director.Freestyle ? $"<size=24>Energy {Avg(f.EnergySum):0}% · Variety {Avg(f.VarietySum):0}%\nSize {Avg(f.SizeSum):0}% · On the beat {Avg(f.BeatSum):0}%</size>" : $"Body tracked {director.TrackedPercent:0}%");
+            Stat("Reachy", () => director.Freestyle ? $"<size=26>Danced with you\n{f.ReachyMoments} big moments ({Avg(f.ReachySum):0}%)</size>" : $"Completed {director.Progress01 * 100f:0}% · {Clock(director.Elapsed)}");
             var buttons = UiKit.HStack(col, "Buttons", 14); UiKit.Size(buttons, h: 76);
             UiKit.Button(buttons, "Replay", () => { HideMenuForDance(); director.Restart(); }, UiKit.Style.Primary, 300, 72, 26);
             UiKit.Button(buttons, "Choose another song", () => { history.Clear(); history.Push("main"); Show("songs"); }, UiKit.Style.Secondary, 360, 72, 24);
@@ -778,7 +795,10 @@ namespace Reachoreo
             {
                 float sync = director.SyncPercent;
                 bool scored = director.Perfect + director.GoodCount + director.Ok + director.Miss > 0;
-                headline.text = director.Progress01 < 0.99f ? "Dance ended early" : !scored ? "Dance complete" : sync >= 85 ? "In perfect sync!" : sync >= 70 ? "Great dancing!" : sync >= 50 ? "Nice work, keep going" : "Good start, try again";
+                float moving = director.free.Counts > 0 ? 100f * director.free.Moving / director.free.Counts : 0f;
+                headline.text = director.Progress01 < 0.99f ? "Dance ended early"
+                              : director.Freestyle ? (moving >= 90 ? "Unstoppable! You never stopped dancing" : moving >= 70 ? "Great freestyle!" : moving >= 45 ? "Nice moves, keep them coming" : "Good start: keep moving all the way")
+                              : !scored ? "Dance complete" : sync >= 85 ? "In perfect sync!" : sync >= 70 ? "Great dancing!" : sync >= 50 ? "Nice work, keep going" : "Good start, try again";
                 foreach (var (v, get) in stats) v.text = get();
             });
         }
@@ -845,6 +865,17 @@ namespace Reachoreo
             director.StartDance(GameSession.Song, GameSession.Section);
         }
 
+        /// <summary>From the song card: the whole song, with the coach or freestyle with Reachy.</summary>
+        void StartFromSong(bool freestyle)
+        {
+            var d = GameSession.Song;
+            if (d == null) return;
+            history.Clear(); history.Push("main");
+            HideMenuForDance();
+            if (freestyle) director.StartFreestyle(d);
+            else director.StartDance(d, 0);
+        }
+
         void StartFollowMe()
         {
             history.Clear(); history.Push("main");
@@ -907,10 +938,11 @@ namespace Reachoreo
             }
             hudMeter.anchorMax = new Vector2(director.BodyTracked ? director.LiveMatch : 0f, 1);
             hudMeterImg.color = director.LiveMatch > 0.75f ? UiKit.Coral : UiKit.Teal;
-            string j = director.LastJudgementAge < 0.6f ? director.LastJudgement : "";
-            hudBig.text = j; hudBig.fontSize = j.Length > 10 ? 34 : 52;
+            // Ratings, combo and score show by the coach (DanceFeedback); here only the hints ("keep moving").
+            string j = director.LastJudgementAge < 0.9f && director.LastJudgement.StartsWith("Miss:") ? director.LastJudgement.Substring(6) : "";
+            hudBig.text = j; hudBig.fontSize = 34;
             hudBig.color = j == "Perfect" ? UiKit.Coral : j == "Good" ? UiKit.Teal : j == "Miss" || j == "Not tracked" ? UiKit.Faint : UiKit.Ink;
-            hudSmall.text = director.CoachResting ? "Rest, get ready" : director.Streak >= 3 ? $"Streak {director.Streak}" : "";
+            hudSmall.text = director.Freestyle ? "Freestyle: keep moving, try new moves, make Reachy dance" : director.CoachResting ? "Rest, get ready" : "";
         }
 
         // ================= Helpers =================
