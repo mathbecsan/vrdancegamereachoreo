@@ -1,0 +1,11 @@
+sprout.glb is a 3D model of Fauna Robotics' Sprout made with TRELLIS (Microsoft's image-to-3D model, run on the
+trellis-community Hugging Face Space, 2026-12-01) from Fauna's own front and side views:
+  Fauna Robotics, "Fauna Sprout: A lightweight, approachable, developer-ready humanoid robot", arXiv:2601.18963,
+  Fig. 2 (hardware overview), licensed CC BY 4.0. Cutouts in References/Robots (sprout_front.png, sprout_side.png).
+
+Tools/build_sprout_glb.py scaled it to Sprout's real height (1.07 m; Fauna spec) and cut it into 15 rigid links at
+its joints (found from the lime joint caps). SproutRig.cs follows Fauna's joint layout (2 DoF neck, 6 DoF arms with
+1 DoF grippers, 5 DoF legs, one waist joint; the 2 eyebrows are not animated). Joint ranges, speeds and
+accelerations are estimates: Fauna ships them only with its SDK.
+
+Sprout is a product of Fauna Robotics. Reachoreo is not affiliated with or endorsed by Fauna Robotics.
