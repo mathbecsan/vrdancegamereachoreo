@@ -618,7 +618,25 @@ namespace Reachoreo
             Toggle(s, c2, "Left Reachy", () => GameSession.LeftReachy, v => GameSession.LeftReachy = v);
             Toggle(s, c2, "Right Reachy", () => GameSession.RightReachy, v => GameSession.RightReachy = v);
             Toggle(s, c2, "Both in sync", () => GameSession.ReachysInSync, v => GameSession.ReachysInSync = v);
-            UiKit.Size(UiKit.Text(c2, "In sync: both dance the same part instead of their own.", 15, UiKit.Faint), h: 22);
+            UiKit.Size(UiKit.Text(c2, "In sync: both dance the same part.", 15, UiKit.Faint), h: 22);
+            var crew = CompanionCatalog.Load();
+            if (crew != null && crew.robots.Count > 0)
+            {
+                Heading(c2, "More robots (this song)");
+                var crewRow = UiKit.HStack(c2, "Crew", 8); UiKit.Size(crewRow, h: 48);
+                foreach (var r in crew.robots)
+                {
+                    var rid = r.id;
+                    Button rb = null;
+                    rb = UiKit.Button(crewRow, r.displayName, () =>
+                    {
+                        if (GameSession.Song == null) return;
+                        GameSession.SetCompanion(GameSession.Song.id, rid, !GameSession.CompanionOn(GameSession.Song.id, rid)); Refresh();
+                    }, UiKit.Style.Secondary, -1, 48, 16);
+                    s.refresh.Add(() => UiKit.SetSelected(rb, GameSession.Song != null && GameSession.CompanionOn(GameSession.Song.id, rid)));
+                }
+                UiKit.Size(UiKit.Text(c2, "They follow the coach, their own way.", 15, UiKit.Faint), h: 22);
+            }
             Heading(c2, "Tracking");
             Choice(s, c2, "Body", new[] { "Standing", "Seated" }, () => GameSession.SeatedUpperBody ? 1 : 0, v => GameSession.SeatedUpperBody = v == 1);
             UiKit.Size(UiKit.Text(c2, "Seated: only your upper body counts.", 15, UiKit.Faint), h: 22);
@@ -678,6 +696,10 @@ namespace Reachoreo
                 var d = GameSession.Song; if (d == null) { summary.text = ""; return; }
                 var sec = d.sections[Mathf.Clamp(GameSession.Section, 0, d.sections.Count - 1)];
                 string robots = GameSession.LeftReachy && GameSession.RightReachy ? "Both Reachys" : GameSession.LeftReachy ? "Left Reachy only" : GameSession.RightReachy ? "Right Reachy only" : "No Reachys";
+                var crewCat = CompanionCatalog.Load();
+                var joined = new List<string>();
+                if (crewCat != null) foreach (var r in crewCat.robots) if (GameSession.CompanionOn(d.id, r.id)) joined.Add(r.displayName);
+                if (joined.Count > 0) robots += " + " + string.Join(", ", joined);
                 summary.text = $"<b>{d.title}</b>  ·  {d.artist}\n{sec.name}, {Clock(sec.end - sec.start)}\n{Places.Current.name}\n{robots}{(GameSession.ReachysInSync ? ", in sync" : "")}\n" +
                                $"Coach: {(GameSession.ShowCoach ? (director.coach != null && director.coach.facing == DanceCoach.Facing.FacingYou ? "facing you" : "back to you") : "hidden")}\n" +
                                $"{(GameSession.SeatedUpperBody ? "Seated" : "Standing")}, count-in {(GameSession.CountIn ? "on" : "off")}";

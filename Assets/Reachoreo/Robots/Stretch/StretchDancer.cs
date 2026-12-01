@@ -41,31 +41,31 @@ namespace Reachoreo
         float standaloneTime, idleTime;
         int lastPhrase = int.MinValue;
         float phraseHeading;                 // base heading at the start of the phrase
+        float followHeading0;                // base heading when it started following
 
         void Awake()
         {
             rig = GetComponent<StretchRig>();
+            followHeading0 = 0f;
             director = FindFirstObjectByType<PerformanceDirector>();
         }
 
         void Update()
         {
             if (rig == null || !rig.IsReady || rig.driveFromInspector) return;
-            if (TryGetBeat(out float beat, out float bpm)) Dance(beat, bpm);
+            bool dancing = TryGetBeat(out float beat, out float bpm, out bool held);
+            if (held) return;                                       // paused: hold the pose
+            if (CompanionCrew.TryFollow(out var f)) Follow(f, dancing ? beat : -1f);
+            else if (dancing) Dance(beat, bpm);
             else Idle();
         }
 
-        bool TryGetBeat(out float beat, out float bpm)
+        bool TryGetBeat(out float beat, out float bpm, out bool held)
         {
-            beat = 0f; bpm = 0f;
-            if (director != null && director.song != null && director.song.bpm > 0f &&
-                (director.state == PerformanceDirector.State.Playing || director.state == PerformanceDirector.State.Preview ||
-                 director.state == PerformanceDirector.State.FreeDance))
-            {
-                bpm = director.song.bpm;
-                beat = (director.DanceTime + leadSec) * bpm / 60f;
-                return beat >= 0f;
-            }
+            // The game's beat, the same one the Reachys dance to (it follows the song's tracked counts).
+            if (CompanionCrew.TryBeat(leadSec, out beat, out bpm, out held)) return true;
+            if (held) return false;
+            if (CompanionCrew.Active == null && director != null && director.RobotBeat(leadSec, out beat, out bpm, out held)) return true;
             if (playStandalone && standaloneBpm > 0f)
             {
                 standaloneTime += Time.deltaTime;
@@ -74,6 +74,27 @@ namespace Reachoreo
                 return true;
             }
             return false;
+        }
+
+        /// <summary>
+        /// Follow a dancer (the level's coach, or you in Freestyle) with Stretch's own body: hands going up raise the
+        /// lift, reaching out extends the arm, a clap closes the gripper, a twist rolls the wrist, turning turns the
+        /// base (spins included, as fast as the wheels allow), and the head nods on the beat. StretchRig keeps it all
+        /// within the real robot's speeds, so the slow lift follows the phrase rather than every beat.
+        /// </summary>
+        void Follow(DanceFeatures f, float beat)
+        {
+            float onBeat = beat >= 0f ? Pulse(beat - Mathf.Floor(beat / 8f) * 8f) : 0f;
+            float lift = Mathf.Lerp(0.55f, 1.05f, f.up01);
+            float arm = 0.02f + 0.42f * f.reach01;
+            float yaw = Mathf.Clamp(1.2f * (f.lPitch - f.rPitch) * 0.5f + 1.5f * f.wide01 - 0.4f, -1.2f, 2.5f);
+            float pitch = Mathf.Lerp(-0.7f, 0.45f, f.up01);
+            float roll = Mathf.Clamp(3.5f * f.twist, -2.5f, 2.5f);
+            float grip = Mathf.Lerp(0.95f, 0f, f.together01);
+            float pan = Mathf.Clamp(LookPan() + 0.5f * f.neckYaw, StretchRig.HeadPan.lo, StretchRig.HeadPan.hi);
+            float tilt = -0.15f - 0.3f * onBeat * Mathf.Clamp01(0.3f + f.energy / 2f) + 0.25f * (f.up01 - 0.5f);
+            rig.SetGoals(lift, arm, yaw, pitch, roll, grip, pan, tilt);
+            rig.SetBaseGoal(0f, 0f, followHeading0 + f.heading);   // turns and spins; it stays on its spot
         }
 
         // ------------------------------------------------------------------ moves

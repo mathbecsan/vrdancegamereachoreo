@@ -1,0 +1,33 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b9eac3e3e0b5949458e2cabbce17e8b9, type: 3}
+  m_Name: CompanionRobots
+  m_EditorClassIdentifier: Assembly-CSharp::Reachoreo.CompanionCatalog
+  robots:
+  - id: stretch
+    displayName: Stretch 3
+    blurb: 'Hello Robot''s mobile manipulator: a lift, a telescoping arm, a wrist
+      and two wheels.'
+    prefab: {fileID: 2439918052304838956, guid: 70f0c28f20a8d43668db520b63771c76, type: 3}
+    spot: {x: -1.55, y: 0, z: 1.6}
+  - id: sprout
+    displayName: Sprout
+    blurb: 'Fauna Robotics'' small humanoid: it copies the coach''s arms, legs and
+      hips.'
+    prefab: {fileID: 4623667782795658984, guid: 1653e11fb758b4966961bfad584e3236, type: 3}
+    spot: {x: 1.55, y: 0, z: 1.6}
+  - id: gita
+    displayName: gitamini
+    blurb: 'Piaggio Fast Forward''s two-wheeled follower: it turns, rolls and sways
+      with the dance.'
+    prefab: {fileID: 2319523826378043303, guid: 239ee9ff25b0848eea7f9eb8a3e36611, type: 3}
+    spot: {x: -0.8, y: 0, z: 1.1}

@@ -107,6 +107,7 @@ namespace Reachoreo
             if (GetComponent<RobotCamView>() == null) gameObject.AddComponent<RobotCamView>();   // what the Reachy sees (B / Y)
             if (GetComponent<RobotReactions>() == null) gameObject.AddComponent<RobotReactions>();   // they react to your dancing
             if (GetComponent<RobotExpressions>() == null) gameObject.AddComponent<RobotExpressions>();   // sticks: sounds and expressions
+            if (GetComponent<CompanionCrew>() == null) gameObject.AddComponent<CompanionCrew>();   // Stretch 3, Sprout, gitamini, per song
             // The real robots get each move a little early (their motor delay) while a dance plays.
             link.poseSource = (side, early) =>
                 state == State.Playing || state == State.Preview || state == State.FreeDance || state == State.CountIn
@@ -131,6 +132,38 @@ namespace Reachoreo
 
         float Downbeat => song != null && song.hasMusicFile ? song.data.song.firstDownbeat : 0f;
         float Bpm => song == null ? 120f : song.data != null && song.data.countBpm > 0 ? song.data.countBpm : song.bpm;
+        float BeatsPerCount => song != null && song.data != null && song.data.countBpm > 0 && song.data.beatsPerCount > 0 ? song.data.beatsPerCount : 1f;
+
+        /// <summary>The music's beat at dance time t (0 = the first downbeat, fractions between beats), following the
+        /// song's tracked counts when it has them, so a song whose tempo drifts stays on its real beats.
+        /// bpm is the local tempo there. Every robot dances from this, so they all land on the same beats.</summary>
+        public float BeatAt(float t, out float bpm)
+        {
+            float bpc = BeatsPerCount;
+            bpm = Bpm * bpc;
+            var c = song != null && song.data != null ? song.data.counts : null;
+            if (c == null || c.Length < 2) return t * bpm / 60f;
+            int last = c.Length - 1;
+            if (t <= c[0]) { float d0 = c[1] - c[0]; bpm = 60f * bpc / Mathf.Max(0.05f, d0); return (t - c[0]) / Mathf.Max(0.05f, d0) * bpc; }
+            if (t >= c[last]) { float dn = c[last] - c[last - 1]; bpm = 60f * bpc / Mathf.Max(0.05f, dn); return (last + (t - c[last]) / Mathf.Max(0.05f, dn)) * bpc; }
+            int lo = 0, hi = last;
+            while (hi - lo > 1) { int m = (lo + hi) >> 1; if (c[m] <= t) lo = m; else hi = m; }
+            float span = Mathf.Max(0.05f, c[lo + 1] - c[lo]);
+            bpm = 60f * bpc / span;
+            return (lo + (t - c[lo]) / span) * bpc;
+        }
+
+        /// <summary>The beat robots should dance to right now ('lead' seconds ahead, for motors that need time to get
+        /// there). False when nothing is playing (menus, Follow me); 'held' is true while paused, so they freeze.</summary>
+        public bool RobotBeat(float lead, out float beat, out float bpm, out bool held)
+        {
+            beat = 0f; bpm = 0f;
+            held = state == State.Paused && resumeTo != State.FollowMe;
+            if (song == null) return false;
+            if (state != State.Playing && state != State.Preview && state != State.FreeDance && state != State.CountIn) return false;
+            beat = BeatAt(danceTime + lead, out bpm);
+            return beat >= 0f;
+        }
 
         // ---------- States ----------
 

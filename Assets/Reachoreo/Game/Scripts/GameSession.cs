@@ -73,6 +73,23 @@ namespace Reachoreo
             PlayerPrefs.Save();
         }
 
+        // Companion robots (Stretch 3, Sprout, gitamini) chosen for each song, by catalog id.
+        public static bool CompanionOn(string songId, string robotId)
+        {
+            if (string.IsNullOrEmpty(songId) || string.IsNullOrEmpty(robotId)) return false;
+            return System.Array.IndexOf(PlayerPrefs.GetString("crew_" + songId, "").Split(','), robotId) >= 0;
+        }
+
+        public static void SetCompanion(string songId, string robotId, bool on)
+        {
+            if (string.IsNullOrEmpty(songId) || string.IsNullOrEmpty(robotId)) return;
+            var set = new HashSet<string>(PlayerPrefs.GetString("crew_" + songId, "").Split(','));
+            set.Remove("");
+            if (on) set.Add(robotId); else set.Remove(robotId);
+            PlayerPrefs.SetString("crew_" + songId, string.Join(",", set));
+            PlayerPrefs.Save();
+        }
+
         public static bool IsFavorite(DanceInfo d) => d != null && favorites.Contains(d.id);
 
         public static void SetFavorite(DanceInfo d, bool on)

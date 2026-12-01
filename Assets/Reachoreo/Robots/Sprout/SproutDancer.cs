@@ -28,23 +28,48 @@ namespace Reachoreo
         void Update()
         {
             if (rig == null || !rig.IsReady) return;
-            if (TryBeat(out float beat)) Dance(beat); else Idle();
+            bool dancing = TryBeat(out float beat, out bool held);
+            if (held) return;                                       // paused: hold the pose
+            if (CompanionCrew.TryFollow(out var f)) Follow(f, dancing ? beat : -1f);
+            else if (dancing) Dance(beat);
+            else Idle();
         }
 
-        bool TryBeat(out float beat)
+        bool TryBeat(out float beat, out bool held)
         {
-            beat = 0f;
-            if (director != null && director.song != null && director.song.bpm > 0f &&
-                (director.state == PerformanceDirector.State.Playing || director.state == PerformanceDirector.State.Preview ||
-                 director.state == PerformanceDirector.State.FreeDance))
-            {
-                beat = (director.DanceTime + leadSec) * director.song.bpm / 60f;
-                return beat >= 0f;
-            }
+            // The game's beat, the same one the Reachys dance to (it follows the song's tracked counts).
+            if (CompanionCrew.TryBeat(leadSec, out beat, out _, out held)) return true;
+            if (held) return false;
+            if (CompanionCrew.Active == null && director != null && director.RobotBeat(leadSec, out beat, out _, out held)) return true;
             if (!playStandalone) return false;
             own += Time.deltaTime;
             beat = (own + leadSec) * standaloneBpm / 60f;
             return true;
+        }
+
+        /// <summary>
+        /// Sprout is a humanoid, so it copies the dancer (the level's coach, or you in Freestyle) joint by joint:
+        /// shoulders, elbows, hips and knees, waist bow, pelvis twist and head turn. SproutRig holds each joint to its
+        /// range and speed, so very fast or very big moves come out smaller, the way the real robot would do them.
+        /// </summary>
+        void Follow(DanceFeatures f, float beat)
+        {
+            float onBeat = beat >= 0f ? Mathf.Exp(-6f * (beat - Mathf.Floor(beat))) : 0f;
+            Rest();
+            rig.SetGoal(J.LShoulderPitch, f.lPitch); rig.SetGoal(J.LShoulderRoll, f.lRoll); rig.SetGoal(J.LElbow, f.lElbow);
+            rig.SetGoal(J.RShoulderPitch, f.rPitch); rig.SetGoal(J.RShoulderRoll, f.rRoll); rig.SetGoal(J.RElbow, f.rElbow);
+            if (f.legs)
+            {
+                rig.SetGoal(J.LHipPitch, f.lHip); rig.SetGoal(J.LKnee, f.lKnee); rig.SetGoal(J.LAnkle, f.lKnee - f.lHip);
+                rig.SetGoal(J.RHipPitch, f.rHip); rig.SetGoal(J.RKnee, f.rKnee); rig.SetGoal(J.RAnkle, f.rKnee - f.rHip);
+            }
+            else Squat(Mathf.Clamp(f.bob * 3f, 0f, 0.5f) + 0.04f * onBeat);
+            rig.SetGoal(J.Waist, f.waist);
+            rig.pelvisYawGoal = Mathf.Clamp(f.twist, -0.6f, 0.6f);
+            rig.SetGoal(J.NeckYaw, f.neckYaw);
+            rig.SetGoal(J.NeckPitch, 0.12f * onBeat);
+            float grip = 1f - f.together01;
+            rig.SetGoal(J.LGripper, grip); rig.SetGoal(J.RGripper, grip);
         }
 
         void Rest()

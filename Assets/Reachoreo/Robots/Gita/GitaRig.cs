@@ -37,6 +37,8 @@ namespace Reachoreo
 
         [Header("Dance")]
         public float standaloneBpm = 110f;
+        [Tooltip("Dance to its own clock when no song is playing (off when it dances with the game).")]
+        public bool playStandalone = true;
 
         // gitamini, real numbers. Spec (PFF): 17.9 x 16.5 x 18.9 in, 28 lb, top speed 6 mph.
         // Measured on the scan: wheels 0.378 m across, 0.246 m apart (centre to centre).
@@ -241,14 +243,26 @@ namespace Reachoreo
                     break;
                 case Behaviour.Dance:
                 {
-                    float beat = Beat(dt);
-                    // sway every two beats, rock forward and back every four, a full spin every 16
-                    float yawD = 0.45f * Mathf.Sin(Mathf.PI * beat / 2f);
-                    if (Mathf.FloorToInt(beat / 16f) % 2 == 1) yawD += 2f * Mathf.PI * Smooth((beat % 16f) / 4f);
-                    float sD = 0.2f * Mathf.Sin(Mathf.PI * beat / 4f);
-                    Vector3 p = model.localPosition - start;
-                    float s = p.z;
+                    float beat = Beat(dt, out bool dancing, out bool held);
+                    if (held) { vd = v; wd = w; break; }   // paused: keep still (time is stopped anyway)
                     float heading = -model.localEulerAngles.y * Mathf.Deg2Rad;
+                    Vector3 p = model.localPosition - start;
+                    float s = p.z, yawD, sD;
+                    if (CompanionCrew.TryFollow(out var f))
+                    {
+                        // Follow the dance: turn when the dancer turns (spins too), twist with their hips,
+                        // roll toward and away as they travel and bounce, and sway on the beat.
+                        yawD = f.heading + 0.6f * f.twist + (dancing ? 0.15f * Mathf.Sin(Mathf.PI * beat / 2f) : 0f);
+                        sD = Mathf.Clamp(0.5f * f.forward + 0.8f * f.bob, -0.3f, 0.3f) + (dancing ? 0.06f * Mathf.Sin(Mathf.PI * beat) : 0f);
+                    }
+                    else if (dancing)
+                    {
+                        // sway every two beats, rock forward and back every four, a full spin every 16
+                        yawD = 0.45f * Mathf.Sin(Mathf.PI * beat / 2f);
+                        if (Mathf.FloorToInt(beat / 16f) % 2 == 1) yawD += 2f * Mathf.PI * Smooth((beat % 16f) / 4f);
+                        sD = 0.2f * Mathf.Sin(Mathf.PI * beat / 4f);
+                    }
+                    else { yawD = 0f; sD = 0f; }
                     vd = Mathf.Clamp(3f * (sD - s), -1f, 1f);
                     wd = Mathf.Clamp(5f * Wrap(yawD - (heading - startYaw)), -MaxTurn, MaxTurn);
                     break;
@@ -268,11 +282,13 @@ namespace Reachoreo
             wd = d < gap * 0.6f ? 0f : Mathf.Clamp(3.5f * err, -MaxTurn, MaxTurn);
         }
 
-        float Beat(float dt)
+        /// <summary>The game's beat (the same clock as the Reachys) when a song plays, else its own clock if it
+        /// plays standalone.</summary>
+        float Beat(float dt, out bool dancing, out bool held)
         {
-            if (director != null && director.song != null && director.song.bpm > 0f &&
-                (director.state == PerformanceDirector.State.Playing || director.state == PerformanceDirector.State.FreeDance))
-                return Mathf.Max(0f, director.DanceTime) * director.song.bpm / 60f;
+            if (CompanionCrew.TryBeat(0.1f, out float beat, out _, out held)) { dancing = true; return beat; }
+            if (held || CompanionCrew.Active != null || !playStandalone) { dancing = false; return 0f; }
+            dancing = true;
             danceT += dt;
             return danceT * standaloneBpm / 60f;
         }
