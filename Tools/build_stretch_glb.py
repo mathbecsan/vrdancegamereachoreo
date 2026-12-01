@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build Assets/Reachoreo/Robots/Stretch/stretch3.glb from Hello Robot's official Stretch 3 URDF.
+"""Build Assets/Reachoreo/Robots/Companions/Stretch/stretch3.glb from Hello Robot's official Stretch 3 URDF.
 
 Source: https://github.com/hello-robot/stretch_urdf (Clear BSD License), file
 stretch_urdf/SE3/stretch_description_SE3_eoa_wrist_dw3_tool_sg3.urdf (Stretch 3, DexWrist 3, SG3 gripper).
@@ -28,7 +28,7 @@ import numpy as np
 import fast_simplification
 
 URDF_REL = "stretch_urdf/SE3/stretch_description_SE3_eoa_wrist_dw3_tool_sg3.urdf"
-OUT = Path(__file__).resolve().parent.parent / "Assets/Reachoreo/Robots/Stretch/stretch3.glb"
+OUT = Path(__file__).resolve().parent.parent / "Assets/Reachoreo/Robots/Companions/Stretch/stretch3.glb"
 
 MAX_TRIS = 2000                       # per mesh, after decimation
 MAX_TRIS_OVERRIDE = {"omni_wheel_m": 800, "link_head_tilt": 3000, "base_link": 5000, "link_lift": 2500}

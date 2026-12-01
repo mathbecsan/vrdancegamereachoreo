@@ -10,6 +10,9 @@
 # "localhost:8000/8001" reach them, so it works on any Wi-Fi (even campus networks that block devices).
 # Don't run the reachy-dance robot agents at the same time: both would steer the same robots.
 set -euo pipefail
+# Your own settings (copy Tools/reachy.env.example to Tools/reachy.env): its values replace the defaults below.
+ENV_FILE="$(cd "$(dirname "$0")" && pwd)/reachy.env"
+if [[ -f $ENV_FILE ]]; then set -a; source "$ENV_FILE"; set +a; fi
 
 APP="${REACHY_DANCE:-$HOME/Downloads/reachy-dance}"
 DAEMON="$APP/.venv/bin/reachy-mini-daemon"

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build Assets/Reachoreo/Robots/Gita/gitamini.glb from a KIRI Engine photo scan of a gitamini.
+"""Build Assets/Reachoreo/Robots/Companions/Gita/gitamini.glb from a KIRI Engine photo scan of a gitamini.
 
 Input: the folder KIRI exports (3DModel.obj, 3DModel.mtl, 3DModel.jpg). The scan is metric (phone AR scale).
 
@@ -29,7 +29,7 @@ from PIL import Image
 from scipy import ndimage as nd
 import fast_simplification
 
-OUT = Path(__file__).resolve().parent.parent / "Assets/Reachoreo/Robots/Gita/gitamini.glb"
+OUT = Path(__file__).resolve().parent.parent / "Assets/Reachoreo/Robots/Companions/Gita/gitamini.glb"
 TEX_SIZE = 2048
 FLIP_FRONT = False        # set True if the built model faces backwards (sensor bump must be at +Z)
 WHEEL_WIDTH = 0.05       # metres; the scan shows about 5 cm of tyre between body and side panel

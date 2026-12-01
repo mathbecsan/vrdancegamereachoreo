@@ -620,7 +620,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 4617f929cbb04461a93d08939503b9d0, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Reachoreo.EncendidoRobotPlayer
+  m_EditorClassIdentifier: Assembly-CSharp::Reachoreo.ReachyDancePlayer
   score: {fileID: 4900000, guid: 5048dd6001d274875830205dbd4f15c0, type: 3}
   reachyA: {fileID: 3398315341556015337}
   reachyB: {fileID: 2573418272745234380}

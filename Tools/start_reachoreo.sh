@@ -5,7 +5,10 @@
 #   2. the headset: linked to the robots over its USB cable, volume up, and the game opened.
 # Safe to run again at any time: robots already running fine are left alone.
 cd "$(dirname "$0")/.."
-APP="$HOME/Downloads/reachy-dance"
+# Your own settings (copy Tools/reachy.env.example to Tools/reachy.env): its values replace the defaults below.
+ENV_FILE="$(cd "Tools" && pwd)/reachy.env"
+if [[ -f $ENV_FILE ]]; then set -a; source "$ENV_FILE"; set +a; fi
+APP="${REACHY_DANCE:-$HOME/Downloads/reachy-dance}"
 DAEMON="$APP/.venv/bin/reachy-mini-daemon"
 ADB="${ADB:-/Applications/Unity/Hub/Editor/6000.3.28f1/PlaybackEngines/AndroidPlayer/SDK/platform-tools/adb}"
 LOGS="$APP/logs"; mkdir -p "$LOGS"

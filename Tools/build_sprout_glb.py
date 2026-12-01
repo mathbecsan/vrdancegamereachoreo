@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build Assets/Reachoreo/Robots/Sprout/sprout.glb: Fauna Robotics' Sprout as rigid links on a joint tree.
+"""Build Assets/Reachoreo/Robots/Companions/Sprout/sprout.glb: Fauna Robotics' Sprout as rigid links on a joint tree.
 
 Input: a single-mesh Sprout glb (here: TRELLIS image-to-3D from Fauna's own front and side views,
 References/Robots/sprout_front.png + sprout_side.png, CC BY 4.0, arXiv:2601.18963 Fig. 2).
@@ -29,7 +29,7 @@ from pathlib import Path
 import numpy as np
 from PIL import Image
 
-OUT = Path(__file__).resolve().parent.parent / "Assets/Reachoreo/Robots/Sprout/sprout.glb"
+OUT = Path(__file__).resolve().parent.parent / "Assets/Reachoreo/Robots/Companions/Sprout/sprout.glb"
 HEIGHT = 1.07
 
 # Joint places (metres, Sprout's frame, x for its left side; the right side mirrors x). From the lime caps.

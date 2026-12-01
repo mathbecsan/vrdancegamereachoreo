@@ -42,7 +42,7 @@ the headset: `/sdcard/Android/data/com.reachoreo.vr/files/Dances/<id>/` (`dance.
 
 ## Credits
 
-Stretch 3 model from Hello Robot's stretch_urdf (Clear BSD, `Assets/Reachoreo/Robots/Stretch/NOTICE.txt`).
+Stretch 3 model from Hello Robot's stretch_urdf (Clear BSD, `Assets/Reachoreo/Robots/Companions/Stretch/NOTICE.txt`).
 Reachy Mini 3D model and rig by Clément Plays, published by Pollen Robotics (Apache-2.0,
-`Assets/Reachoreo/Robots/NOTICE.txt`). Built on Unity's Mixed Reality template, XR Interaction Toolkit and the Meta XR
+`Assets/Reachoreo/Robots/Reachy/NOTICE.txt`). Built on Unity's Mixed Reality template, XR Interaction Toolkit and the Meta XR
 SDKs.

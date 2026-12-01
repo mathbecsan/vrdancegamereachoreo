@@ -526,7 +526,7 @@ namespace Reachoreo.Levels.EditorTools
             return Mathf.Clamp01(1f - since / (half * 0.25f));
         }
 
-        /// <summary>SDK-unit pose -> the dance file's robot units (the inverse of EncendidoRobotPlayer.ToSdk with its
+        /// <summary>SDK-unit pose -> the dance file's robot units (the inverse of ReachyDancePlayer.ToSdk with its
         /// default calibration: yaw 40, body 30, pitch 25 deg per unit, 0.5 mm per unit of bob, antennas in radians
         /// as seen from the front: antL is the robot's right antenna).</summary>
         static void WriteRobot(float[] a, int f, float bodyDegRight, float headRelRight, float pitchDown, float rollRightDown, float zMm, float outLeft, float outRight)

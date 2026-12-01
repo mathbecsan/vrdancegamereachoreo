@@ -63,3 +63,6 @@ References/Robots/gita_blueprint_red.png
 References/Robots/gita_front.png
 References/Robots/gita_side.png
 References/Robots/sprout_ref.png
+
+# Your real-robot settings (Tools/reachy.env.example shows the format)
+Tools/reachy.env
