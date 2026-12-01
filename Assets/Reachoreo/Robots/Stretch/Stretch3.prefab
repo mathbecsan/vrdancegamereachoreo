@@ -1,0 +1,141 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &2439918052304838956
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 3768241430475083377}
+  - component: {fileID: 8096316079166210997}
+  - component: {fileID: 37253948102430499}
+  m_Layer: 0
+  m_Name: Stretch3
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &3768241430475083377
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2439918052304838956}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 7885474938851985324}
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &8096316079166210997
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2439918052304838956}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 806dbccdc269449ad97edd2d9637dbf1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Reachoreo.StretchRig
+  model: {fileID: 7885474938851985324}
+  profile: 1
+  driveFromInspector: 0
+  liftM: 0.6
+  armM: 0.1
+  wristYawRad: 0
+  wristPitchRad: 0
+  wristRollRad: 0
+  gripper: 0.3
+  headPanRad: 0
+  headTiltRad: 0
+  baseGoal: {x: 0, y: 0, z: 0}
+--- !u!114 &37253948102430499
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2439918052304838956}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7a5ce264c7f4a4f3983324922f8fccb2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Reachoreo.StretchDancer
+  routine: 0000000001000000030000000400000000000000050000000200000004000000
+  phraseOffset: 0
+  playStandalone: 0
+  standaloneBpm: 110
+  leadSec: 0.12
+  homeLift: 0.8
+  lookAt: {fileID: 0}
+--- !u!1001 &3260469558056074581
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 3768241430475083377}
+    m_Modifications:
+    - target: {fileID: -4588791556350362887, guid: 6bd8fb5461e96416686dd4a6a3f0efdf, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -4588791556350362887, guid: 6bd8fb5461e96416686dd4a6a3f0efdf, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -4588791556350362887, guid: 6bd8fb5461e96416686dd4a6a3f0efdf, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -4588791556350362887, guid: 6bd8fb5461e96416686dd4a6a3f0efdf, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: -0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: -4588791556350362887, guid: 6bd8fb5461e96416686dd4a6a3f0efdf, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: -4588791556350362887, guid: 6bd8fb5461e96416686dd4a6a3f0efdf, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: -4588791556350362887, guid: 6bd8fb5461e96416686dd4a6a3f0efdf, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: -4588791556350362887, guid: 6bd8fb5461e96416686dd4a6a3f0efdf, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -4588791556350362887, guid: 6bd8fb5461e96416686dd4a6a3f0efdf, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -4588791556350362887, guid: 6bd8fb5461e96416686dd4a6a3f0efdf, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7911980462638395373, guid: 6bd8fb5461e96416686dd4a6a3f0efdf, type: 3}
+      propertyPath: m_Name
+      value: stretch3
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 3150474306388093854, guid: 6bd8fb5461e96416686dd4a6a3f0efdf, type: 3}
+--- !u!4 &7885474938851985324 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: -4588791556350362887, guid: 6bd8fb5461e96416686dd4a6a3f0efdf, type: 3}
+  m_PrefabInstance: {fileID: 3260469558056074581}
+  m_PrefabAsset: {fileID: 0}

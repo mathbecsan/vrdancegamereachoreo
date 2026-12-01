@@ -1,0 +1,120 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &2319523826378043303
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 3338278386199544086}
+  - component: {fileID: 9117745785924540765}
+  m_Layer: 0
+  m_Name: Gitamini
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &3338278386199544086
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2319523826378043303}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 4172515807635125678}
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &9117745785924540765
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2319523826378043303}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 32ac70b9d21e84aa3a8fd4739b1d8fed, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Reachoreo.GitaRig
+  model: {fileID: 4172515807635125678}
+  behaviour: 1
+  leader: {fileID: 0}
+  followGap: 1.2
+  leash: 4
+  driveSpeed: 0
+  driveTurn: 0
+  standaloneBpm: 110
+  startParked: 0
+  followLight: {r: 0.85, g: 0.95, b: 1, a: 1}
+  parkLight: {r: 0.15, g: 0.45, b: 1, a: 1}
+--- !u!1001 &457398070397263890
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 3338278386199544086}
+    m_Modifications:
+    - target: {fileID: 4449081232358049237, guid: 6b4925267968d4509a2c13591d143e59, type: 3}
+      propertyPath: m_Name
+      value: gitamini
+      objectReference: {fileID: 0}
+    - target: {fileID: 4593319887986841020, guid: 6b4925267968d4509a2c13591d143e59, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4593319887986841020, guid: 6b4925267968d4509a2c13591d143e59, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4593319887986841020, guid: 6b4925267968d4509a2c13591d143e59, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4593319887986841020, guid: 6b4925267968d4509a2c13591d143e59, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4593319887986841020, guid: 6b4925267968d4509a2c13591d143e59, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4593319887986841020, guid: 6b4925267968d4509a2c13591d143e59, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4593319887986841020, guid: 6b4925267968d4509a2c13591d143e59, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4593319887986841020, guid: 6b4925267968d4509a2c13591d143e59, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4593319887986841020, guid: 6b4925267968d4509a2c13591d143e59, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4593319887986841020, guid: 6b4925267968d4509a2c13591d143e59, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 3150474306388093854, guid: 6b4925267968d4509a2c13591d143e59, type: 3}
+--- !u!4 &4172515807635125678 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 4593319887986841020, guid: 6b4925267968d4509a2c13591d143e59, type: 3}
+  m_PrefabInstance: {fileID: 457398070397263890}
+  m_PrefabAsset: {fileID: 0}

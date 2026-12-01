@@ -55,3 +55,11 @@ crashlytics-build.properties
 # Screenshots from testing, Python caches
 /Captures/
 __pycache__/
+
+# Robot reference photos supplied by hand and not cleared for redistribution (see References/Robots/SOURCES.md)
+References/Robots/gita_ref.png
+References/Robots/gita_cutout.png
+References/Robots/gita_blueprint_red.png
+References/Robots/gita_front.png
+References/Robots/gita_side.png
+References/Robots/sprout_ref.png

@@ -15,6 +15,8 @@ dance; this game plays the dance files it exports (`reachoreo.dance/1`, see the 
   ready check, a small in-dance panel (phrase, time, rating, pause), and a performance summary.
 - **Coach**: dances the dance file's dancer part. "Back to you" (copy directly) or "Facing you" (mirror image).
 - **Reachy Minis**: Pollen Robotics' model, driven in the real robots' SDK units with the same limits.
+- **Stretch 3** (optional companion): Hello Robot's official model, with the real joint ranges, speeds and
+  two-wheel base; `StretchDancer` dances it on the beat within those limits. Add one with Reachoreo > Robots > Add Stretch 3.
 - **Mirror**: a reflected copy of the room behind a see-through mirror, with correct depth in each eye.
 - **Your body**: Meta Movement SDK full-body tracking drives a simple mannequin you see in the mirror.
 
@@ -40,6 +42,7 @@ the headset: `/sdcard/Android/data/com.reachoreo.vr/files/Dances/<id>/` (`dance.
 
 ## Credits
 
+Stretch 3 model from Hello Robot's stretch_urdf (Clear BSD, `Assets/Reachoreo/Robots/Stretch/NOTICE.txt`).
 Reachy Mini 3D model and rig by Clément Plays, published by Pollen Robotics (Apache-2.0,
 `Assets/Reachoreo/Robots/NOTICE.txt`). Built on Unity's Mixed Reality template, XR Interaction Toolkit and the Meta XR
-SDKs. No AI-generated assets.
+SDKs.

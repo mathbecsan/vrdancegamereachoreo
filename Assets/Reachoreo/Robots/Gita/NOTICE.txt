@@ -1,0 +1,12 @@
+gitamini.glb is a photo scan of a real Piaggio Fast Forward gitamini, captured by the project author with the
+KIRI Engine app (2026-12-01) and processed by Tools/build_gita_glb.py:
+  - the robot cut out of the scan (floor and other objects removed), stood upright, front = the sensor side;
+  - kept at the scan's real scale (0.41 x 0.47 x 0.51 m; spec 16.5 x 18.9 x 17.9 in);
+  - the scanned wheels (the camera only saw their outer rings) replaced by clean wheels of the measured size
+    (0.378 m across, 0.246 m apart centre to centre) on one axle, so they can spin; texture resized to 2048 px.
+
+GitaRig.cs motion: top speed 6 mph, zero turning radius from two independently driven wheels, and the
+self-balancing lean (forward before it takes off, back before it stops) are from Piaggio Fast Forward's
+published descriptions (https://knowledge.mygita.com). Acceleration, turn rate and lean angle are estimates.
+
+gita and gitamini are trademarks of Piaggio Fast Forward. Reachoreo is not affiliated with or endorsed by them.

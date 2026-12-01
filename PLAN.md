@@ -34,7 +34,7 @@ The community is the places: dancing somewhere you know at Stanford. The first s
 - **Everything far away is a 360° photo you take yourself** at that exact spot (phone panorama, or a 360 camera), used as the skybox. That's cheap on the Quest and 100% real.
 - **The lighting is matched to the photo.** Meyer Green at golden hour, the studio under its real overheads.
 - Every place is a **separate scene** with the same `PlaceRig` prefab (dance mark, mirror spot, Reachy A/B spots, light setup), so adding a new place is a small, repeatable job.
-- No AI-generated assets (same rule as the app's `ASSETS.md`). Take photos, scans and 360s yourself. Ask permission before shooting inside SRC rooms, and don't use Stanford logos or the Tree as branding unless the university approves it.
+- For places, take the photos, scans and 360s yourself. Ask permission before shooting inside SRC rooms, and don't use Stanford logos or the Tree as branding unless the university approves it.
 
 ## Seeing yourself: body tracking and the mirror
 

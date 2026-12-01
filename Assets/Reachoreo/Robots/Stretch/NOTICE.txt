@@ -1,0 +1,14 @@
+stretch3.glb is derived from Hello Robot's Stretch 3 URDF and meshes:
+  https://github.com/hello-robot/stretch_urdf (commit c8c6e27)
+  stretch_urdf/SE3/stretch_description_SE3_eoa_wrist_dw3_tool_sg3.urdf (Stretch 3, DexWrist 3, SG3 gripper)
+  Copyright (c) 2021-2024 Hello Robot Inc. Licensed under the Clear BSD License (LICENSE-ClearBSD.txt in this folder).
+
+Changes (Tools/build_stretch_glb.py): meshes decimated (about 265k -> 55k triangles) and flat-shaded; parts given
+flat colors matched to photos of Stretch 3 (the URDF colors every part the same); the head camera (d435.dae) replaced
+by a plain box of its size; frame links with no mesh kept as empty nodes.
+
+StretchRig.cs joint ranges come from the URDF above; speeds and accelerations from Hello Robot's stretch_body
+(https://github.com/hello-robot/stretch_body, body/stretch_body/robot_params_SE3.py, same license). The gripper
+finger swing is an estimate (the URDF keeps the fingers fixed).
+
+Reachoreo is not affiliated with or endorsed by Hello Robot Inc.
