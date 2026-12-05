@@ -27,7 +27,28 @@ This repository is the game you play in the headset. The companion web app,
 [![Watch: a full swing level, from three camera angles (42 s, with sound)](docs/media/videos/level-zazie-swing-preview.jpg)](docs/media/videos/level-zazie-swing.mp4)
 
 ▶ **[Watch a whole level: Zazie, swing (42 s, with sound)](docs/media/videos/level-zazie-swing.mp4)**: a wide view,
-then first person, then from the side. More screenshots and credits are in [docs/media](docs/media/README.md).
+then first person, then from the side.
+
+## In real life
+
+| | |
+|---|---|
+| ![Playtesting Reachoreo on a Quest 3 in the lab](docs/media/gifs/user-testing-real-headset.gif) | ![A real Reachy Mini dancing and reacting](docs/media/gifs/real-reachy-minis.gif) |
+| *Playtesting on a real Quest 3 in the lab ([39 s video](docs/media/videos/user-testing-real-headset.mp4)).* | *A real Reachy Mini moving with the game ([36 s video](docs/media/videos/real-reachy-minis.mp4)).* |
+
+## More gameplay
+
+| | |
+|---|---|
+| ![Lagoa, a samba level with capoeira steps](docs/media/gifs/level-lagoa-samba.gif) | ![Vicious, a hip-hop level](docs/media/gifs/level-vicious-hip-hop.gif) |
+| *Lagoa (samba, with capoeira steps).* | *Vicious (hip-hop).* |
+| ![Freestyle with Reachy: improvising, rated on every beat](docs/media/gifs/freestyle-with-reachy.gif) | ![A tour of the places at Stanford](docs/media/gifs/places-at-stanford.gif) |
+| *Freestyle with Reachy, to Reachoreo's own track.* | *The places: SRC studio, Hoover Tower, Memorial Church, McMurtry.* |
+
+▶ Videos with sound: [four levels in 36 s](docs/media/videos/gameplay-four-levels.mp4) ·
+[freestyle with Reachy](docs/media/videos/freestyle-with-reachy.mp4) ·
+[places at Stanford](docs/media/videos/places-at-stanford.mp4).
+More screenshots and the music credits are in [docs/media](docs/media/README.md).
 
 ## Get it running
 
