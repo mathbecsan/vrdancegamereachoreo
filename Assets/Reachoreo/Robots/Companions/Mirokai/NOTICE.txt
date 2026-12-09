@@ -1,0 +1,9 @@
+mirokai.glb is Reachoreo's own model of Enchanted Tools' Mirokai, built from simple shapes by
+Tools/build_mirokai_glb.py. No CAD, meshes or images from Enchanted Tools are included: shapes, proportions
+(1.23 m tall) and colours were matched by eye to photos of the real robot. The face on its screen is a simple
+cartoon fox face drawn for Reachoreo, not Enchanted Tools' character art.
+
+MirokaiRig.cs gives it a body that leans and turns on its ball, a 3 DoF neck, two ears, and arms with shoulder
+pitch and roll, an elbow and a wrist. Joint ranges and speeds are estimates (Enchanted Tools doesn't publish them).
+
+Mirokai is a product of Enchanted Tools. Reachoreo is not affiliated with or endorsed by Enchanted Tools.

@@ -8,7 +8,7 @@ using UnityEngine;
 namespace Reachoreo.EditorTools
 {
     /// <summary>
-    /// Reachoreo > Test > Companion sync check (Play mode): plays a stretch of every song with Stretch 3, Sprout and
+    /// Reachoreo > Test > Companion sync check (Play mode): plays a stretch of every song with Stretch 3, Sprout, Mirokai and
     /// gitamini joined, with the simulated player, and reports for each robot whether it follows the level's coach,
     /// how much it moves, and how strongly its motion pulses with the music's beat (motion binned by beat phase).
     /// Also reports how far a plain-BPM clock would drift from the song's tracked beats.
@@ -16,7 +16,7 @@ namespace Reachoreo.EditorTools
     static class CompanionSyncCheck
     {
         const float SampleSeconds = 14f;
-        static readonly string[] Ids = { "stretch", "sprout", "gita" };
+        static readonly string[] Ids = { "stretch", "sprout", "gita", "mirokai" };
 
         class Track
         {
