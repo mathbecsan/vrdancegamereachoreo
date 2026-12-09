@@ -31,3 +31,9 @@ MonoBehaviour:
       with the dance.'
     prefab: {fileID: 2319523826378043303, guid: 239ee9ff25b0848eea7f9eb8a3e36611, type: 3}
     spot: {x: -0.8, y: 0, z: 1.1}
+  - id: mirokai
+    displayName: Mirokai
+    blurb: 'Enchanted Tools'' character robot: it balances on a ball, sways, waves
+      and flicks its ears.'
+    prefab: {fileID: 6171827629270045297, guid: ff146ed0f5e63483a8273aae04a520a1, type: 3}
+    spot: {x: 2.2, y: 0, z: 0.9}
